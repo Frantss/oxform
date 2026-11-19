@@ -63,5 +63,26 @@ serves the new tree.
 
 ## Evidence
 
-Record the pull request, the command results, the registry output, the consumer install and the site check
-here.
+Local part, 2026-11-19. The owner said to keep every change local: no push, merge, publish or deploy.
+
+- Pull request: https://github.com/Frantss/oxform/pull/1, opened from `c8d2149`. GitHub marks it conflicting:
+  `origin/main` has the five 0.x commits `93a61ac`..`55feb9e`, which the branch holds as copies with other SHAs.
+  A local rebase onto `origin/main` had no conflict, dropped the five copies and gave the same tree
+  (`git diff --quiet` with the pushed branch). The local branch now holds that history; the remote branch is
+  still `c8d2149`. Deviation from D01: the owner chose a rebase merge (linear history), so `main` is not merged
+  into the branch; the rebase replaces that step.
+- "(planned)" is gone from the comparison (`2cc0d2b`). The generator switch is deleted, not set to `false`,
+  because nothing reads it after the release. The built `llms-full.txt` and `/docs/comparison` hold no
+  "planned"; the page has no horizontal page scroll and no console error at 1280x800 and 390x844 on
+  `vp preview`.
+- On the branch (not `main`): `pnpm run prepublish` and `pnpm run test` (14 suites) exit 0.
+- Consumer install: `pnpm pack` of the three packages, then `npm install` of the tarballs with `react@19`,
+  `react-dom@19`, `solid-js@1` and `zod@4` in an empty ESM project. `npm ls @oxform/core --all` shows one
+  `@oxform/core@0.7.0`, deduped under both adapters. Each manifest is `"type": "module"` with no `require`
+  export, and each adapter's peer range on core is `^0.7.0`. A Node script builds the quick-start chain from the
+  tarballs: `validation.run()` resolves `[false, { error: [...] }]` with the email issue, and both adapters
+  export `createParts` and `usePart`.
+- Open, for the owner: update the remote branch and merge PR #1 by rebase; run `prepublish` and `publish` on
+  `main`; `cf deploy --dry-run --prebuilt --mode production`, then `pnpm run docs:deploy` (bundle about
+  4.3 MiB gzip, so the Workers Paid plan); push the tag `spike/extension-api`; check the registry and the live
+  site.
