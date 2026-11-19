@@ -10,7 +10,7 @@ export type StateSlice<Value> = {
   set(next: Updater<Value>): void;
 };
 
-/** What the `api` of an extension gets. TK-013 makes the public `FormContext` from it. */
+/** What the `api` of an extension gets. The public `FormContext` is made from it. */
 export type ExtensionContext<Options> = {
   /** The form state, with the derived slices computed. */
   readonly store: ReadonlyStore<State>;
