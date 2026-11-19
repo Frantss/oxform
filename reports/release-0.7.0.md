@@ -56,3 +56,4 @@ The plan of the extension API rebuild is removed (TK-074), so this report holds 
   `branches: [codex/extension-api-rebuild]`). The `push` trigger runs on every branch.
 - Why it matters: after the merge, a pull request into `main` from a fork gets no CI run. Set the branch to
   `main` (or remove the filter) with the release.
+- Fixed: `8960cc3` sets the `pull_request` branch to `main`.
