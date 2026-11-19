@@ -12,6 +12,7 @@ Findings from `examples/stress`, a joint mortgage application built with the pub
   adds the warning id.
 - **Why it matters**: every form with a second check (warning, hint) needs the same `render` code on each field.
 - **In `limits.mdx`**: no. `#field-slot-groups` covers two groups with one key, not a second check.
+- **Fixed**: `5d8d265`. The `field` slot joins the ids of an `aria-describedby` prop with the error id. The stress `Control` passes the warning id as a prop and has no `render` function for an input.
 
 ## No API replaces a sub-tree as a user change
 
@@ -22,6 +23,7 @@ Findings from `examples/stress`, a joint mortgage application built with the pub
   from the path type.
 - **Why it matters**: discriminated unions are common. The intent ("replace") is hidden in a reset call.
 - **In `limits.mdx`**: no.
+- **Fixed**: `6808f19`. `events.replace(path, value)` writes with the reason `input`, drops the entries and the field state below the path, and marks the path dirty and touched. `TypeSelect` uses it with no cast.
 
 ## An event validates its own path only
 
@@ -31,6 +33,7 @@ Findings from `examples/stress`, a joint mortgage application built with the pub
   were blurred or show a message, with three `as never` casts on paths built from strings.
 - **Why it matters**: each form with cross-field rules writes this extension again.
 - **In `limits.mdx`**: no.
+- **Fixed**: `741c02b`. The `events` option `revalidate: 'seen'` adds to an event run the paths that the user left or that have an entry. The stress `dependents` extension is gone.
 
 ## `reset.all({ values })` keeps the first default values
 
@@ -38,6 +41,8 @@ Findings from `examples/stress`, a joint mortgage application built with the pub
 - **What**: "Discard changes" must restore the last saved draft. The `drafts` extension keeps the saved values in
   its own state and calls `reset.all({ values: saved })`.
 - **In `limits.mdx`**: yes, `#reset-baseline`.
+- **Open**: a baseline that changes only at a reset does not help a draft form. A save must move the baseline with
+  no reset, so that "Unsaved changes" compares with the saved values.
 
 ## No deep equality helper in the public API
 
@@ -46,6 +51,7 @@ Findings from `examples/stress`, a joint mortgage application built with the pub
   `isDeepEqual`, but only in `#internal/paths`.
 - **Why it matters**: small, but every app that compares values writes its own helper.
 - **In `limits.mdx`**: no.
+- **Fixed**: `cd3fec3`. `@oxform/core` exports `isDeepEqual`.
 
 ## Paths built at runtime need casts
 
@@ -55,6 +61,7 @@ Findings from `examples/stress`, a joint mortgage application built with the pub
 - **Why it matters**: server issues and step lists are always runtime strings. A checked `isPath` guard or a
   string overload would remove the casts.
 - **In `limits.mdx`**: no.
+- **Fixed**: `5ffa8ca`. `@oxform/core` exports `isPath(values, path)`. The step paths are typed `Path<Application>[]`, and the server issues go through `isPath`.
 
 ## Two `register` shapes
 
@@ -63,6 +70,7 @@ Findings from `examples/stress`, a joint mortgage application built with the pub
   Passing `field.register` as a `ref` also triggers the `unbound-method` lint rule, so the form wraps it in an
   arrow function.
 - **In `limits.mdx`**: no.
+- **Fixed**: `d856504`, in part. `register` is a function property, so `unbound-method` no longer fires. In React, `ref={field.register}` now gets the `react(refs)` lint warning, because the linter then reads `field` as a ref. The stress form keeps the arrow function.
 
 ## A discarded run reads as valid
 
@@ -72,6 +80,7 @@ Findings from `examples/stress`, a joint mortgage application built with the pub
   internal. The app runs again when the values changed during the run. A submit that the fill discards does nothing.
 - **Why it matters**: any `onRun` or async write can make a caller of `validation.run` act on a false "valid".
 - **In `limits.mdx`**: no. `validation.mdx` documents the discard, not that the result reads as valid.
+- **Fixed**: `a71a0c6`. `validation.run` runs a stale run again on the current values, up to 3 times, or resolves the result of the newer run of the same targets and events. A run that a reset ends, or that runs 3 times, resolves not valid. `events` and `submit` keep the single run. The retry loop in `next()` is gone.
 
 ## The status cost on 500 rows
 
