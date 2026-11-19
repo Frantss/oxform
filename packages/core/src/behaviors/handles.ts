@@ -24,7 +24,8 @@ export type FieldHandle<Values, At extends Path<Values>, Checks extends string =
   change(updater: Updater<PathValue<Values, At>>, options?: FieldChangeOptions): void;
   focus(options?: FieldFocusOptions): void;
   blur(options?: FieldFocusOptions): void;
-  register(element: HTMLElement | null): void;
+  /** A ref callback; it can be passed as `ref` with no wrapper. */
+  readonly register: (element: HTMLElement | null) => void;
   unregister(): void;
   reset(options?: { readonly value?: PathValue<Values, At> }): void;
 } & CheckSugar<Checks>;

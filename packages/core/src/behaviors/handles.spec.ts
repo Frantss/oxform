@@ -98,6 +98,14 @@ describe('field handles', () => {
     expect([city.get(), city.state.ref, subject.instance.status.at('address.city').blurred]).toEqual(['Rome', null, false]);
   });
 
+  it('register works as a detached ref callback', () => {
+    using subject = setup();
+    const { register } = subject.instance.field('address.city');
+    register(element);
+
+    expect(subject.instance.field('address.city').state.ref).toBe(element);
+  });
+
   it('mark the field blurred', () => {
     using subject = setup();
     subject.instance.field('name').blur();
