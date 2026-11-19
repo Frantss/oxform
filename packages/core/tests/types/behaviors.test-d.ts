@@ -32,6 +32,7 @@ import {
   type FieldChangeOptions,
   type FieldFocusOptions,
   type EventErrorDetails,
+  type EventsOptions,
   status,
   submit,
   validation,
@@ -614,6 +615,21 @@ describe('EventErrorDetails', () => {
   it('rejects an event that does not validate', () => {
     // @ts-expect-error The events that validate are change, focus, blur and submit.
     accepts<EventErrorDetails>({ path: 'name', event: 'hover' });
+  });
+});
+
+describe('EventsOptions', () => {
+  const eventful = form.extend(values).extend(status).extend(events);
+
+  it('gives configure the revalidate option', () => {
+    type Revalidate = NonNullable<Parameters<typeof eventful.configure>[0]>['revalidate'];
+
+    expectTypeOf<Revalidate>().toEqualTypeOf<EventsOptions['revalidate']>();
+  });
+
+  it('rejects a revalidate value other than seen', () => {
+    // @ts-expect-error revalidate takes 'seen' only.
+    accepts<EventsOptions>({ revalidate: 'all' });
   });
 });
 

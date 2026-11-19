@@ -1,6 +1,7 @@
 import {
   get,
   idPart,
+  isDeepEqual,
   isPath,
   type ArrayItem,
   type ArrayPath,
@@ -59,6 +60,22 @@ describe('isPath', () => {
   it('narrows a string to a path of the values', () => {
     const path: string = 'address.city';
     if (isPath(profile, path)) expectTypeOf(path).toEqualTypeOf<Path<Profile>>();
+  });
+
+  it('takes a path string', () => {
+    // @ts-expect-error A path is a string.
+    isPath(profile, 1);
+  });
+});
+
+describe('isDeepEqual', () => {
+  it('takes two values of any type and returns a boolean', () => {
+    expectTypeOf(isDeepEqual(profile, 'a')).toEqualTypeOf<boolean>();
+  });
+
+  it('takes two values', () => {
+    // @ts-expect-error It compares two values.
+    isDeepEqual(profile);
   });
 });
 
