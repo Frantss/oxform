@@ -60,19 +60,20 @@ After `onValueChange`, `role` is `'admin'`, dirty and touched, and a `change` ru
 
 ## Adds
 
-| Addition     | Name      | What it is                                                                                                               |
-| ------------ | --------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Option       | `onError` | `(error, form, { path, event })`: gets a validation run of an event that rejected                                        |
-| State key    | None      | The element refs stay in memory                                                                                          |
-| Api member   | `events`  | `change(path, updater, options?)`, `focus(path, options?)`, `blur(path, options?)`, `register(path)`, `unregister(path)` |
-| Slot         | None      | `fieldSlots` and `fieldErrorSlots` call `events`                                                                         |
-| Field member | None      | `handles` gives `change`, `focus`, `blur`, `register` and `unregister` on each field handle                              |
+| Addition     | Name      | What it is                                                                                                                                                 |
+| ------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Option       | `onError` | `(error, form, { path, event })`: gets a validation run of an event that rejected                                                                          |
+| State key    | None      | The element refs stay in memory                                                                                                                            |
+| Api member   | `events`  | `change(path, updater, options?)`, `replace(path, value, options?)`, `focus(path, options?)`, `blur(path, options?)`, `register(path)`, `unregister(path)` |
+| Slot         | None      | `fieldSlots` and `fieldErrorSlots` call `events`                                                                                                           |
+| Field member | None      | `handles` gives `change`, `focus`, `blur`, `register` and `unregister` on each field handle                                                                |
 
-| Method   | Writes    | Marks                 | Validates on |
-| -------- | --------- | --------------------- | ------------ |
-| `change` | The value | `dirty` and `touched` | `change`     |
-| `focus`  | Nothing   | `touched`             | `focus`      |
-| `blur`   | Nothing   | `blurred`             | `blur`       |
+| Method    | Writes                           | Marks                                                                                | Validates on |
+| --------- | -------------------------------- | ------------------------------------------------------------------------------------ | ------------ |
+| `change`  | The value                        | `dirty` and `touched`                                                                | `change`     |
+| `replace` | The value, in place of the block | `dirty` and `touched`, after it drops the field state and the entries below the path | `change`     |
+| `focus`   | Nothing                          | `touched`                                                                            | `focus`      |
+| `blur`    | Nothing                          | `blurred`                                                                            | `blur`       |
 
 ## Order
 
@@ -88,6 +89,9 @@ observe a write, use `values.onChange`, where `details.reason` is `'input'` for 
 
 - `change` writes with the reason `'input'`. When the write is refused or equal, it marks nothing and validates
   nothing.
+- `replace` is a `change` for a new block, such as another member of a union (a freehold for a leasehold). The
+  entries and the field state of the old block go, so its messages do not show on the new one. `reset.at` restores
+  a block and is not a change: the path is not dirty after it.
 - `options.should` turns off a step: `{ dirty: false }`, `{ touch: false }` or `{ validate: false }`.
   `{ validate: true }` requests the run even when no check has a validator for the event.
 - An event validates only its own path, and only when a check has a validator for the event.

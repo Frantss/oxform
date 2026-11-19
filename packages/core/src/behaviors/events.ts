@@ -24,6 +24,11 @@ export interface EventsApi<Values> {
     updater: Updater<PathValue<Values, At>>,
     options?: FieldChangeOptions,
   ): void;
+  /**
+   * Writes a new value in place of a block, such as another member of a union. The entries and the field state
+   * below the path go, then it acts as `change`: the path is dirty and touched, and change validation runs.
+   */
+  replace<At extends Path<Values>>(path: At, value: PathValue<Values, At>, options?: FieldChangeOptions): void;
   /** Focuses the registered element, marks the field touched, and requests focus validation. */
   focus(path: Path<Values>, options?: FieldFocusOptions): void;
   /** Blurs the registered element, marks the field blurred, and requests blur validation. */
@@ -55,7 +60,7 @@ export const eventsInternals = (events: object): EventsInternals => {
 };
 
 /** What `events` reads of a check through the validation link. */
-type LinkedCheck = { validates(event: ValidationEvent): boolean };
+type LinkedCheck = { validates(event: ValidationEvent): boolean; clear(path?: string): void };
 
 /** Field events. It touches an element only in `focus`, `blur` and `register`. */
 export const createEvents = <Values>(
@@ -98,13 +103,20 @@ export const createEvents = <Values>(
     }
   };
 
+  const write = (path: string, updater: unknown, { should = {} }: FieldChangeOptions, replace: boolean) => {
+    const { dirty = true, touch = true } = should;
+    if (!deps.values.set(path as never, updater as never, { reason: 'input' })) return;
+    if (replace) {
+      status.reset({ path });
+      for (const check of contextInternals(context).validation().checks as readonly LinkedCheck[]) check.clear(path);
+    }
+    status.mark(path, { ...(dirty ? { dirty: true } : {}), ...(touch ? { touched: true } : {}) });
+    validate(path, 'change', should.validate);
+  };
+
   const events: EventsApi<Values> = {
-    change(path, updater, { should = {} } = {}) {
-      const { dirty = true, touch = true } = should;
-      if (!deps.values.set(path, updater, { reason: 'input' })) return;
-      status.mark(path, { ...(dirty ? { dirty: true } : {}), ...(touch ? { touched: true } : {}) });
-      validate(path, 'change', should.validate);
-    },
+    change: (path, updater, options = {}) => write(path, updater, options, false),
+    replace: (path, value, options = {}) => write(path, value, options, true),
     focus(path, options) {
       if (!move('focus', path)) return;
       status.mark(path, { touched: true });

@@ -1,4 +1,4 @@
-import { idPart, type Path } from '@oxform/core';
+import { idPart, type Path, type PathValue } from '@oxform/core';
 import { createElement, type ReactNode } from 'react';
 import { messageId } from './form';
 import { Field, FieldError, FieldWarning, useForm, useSelector } from './parts';
@@ -90,8 +90,8 @@ export const Group = ({
 };
 
 /**
- * A select that picks the type of a block and replaces the block (P5, E2, D2). `reset.at` writes the new block and
- * clears the status and the entries of the old one.
+ * A select that picks the type of a block and replaces the block (P5, E2, D2). `events.replace` writes the new block
+ * as a change and clears the status and the entries of the old one.
  */
 export const TypeSelect = <Type extends string>({
   label,
@@ -104,18 +104,14 @@ export const TypeSelect = <Type extends string>({
   readonly path: Key;
   readonly value: Type;
   readonly options: readonly (readonly [Type, string])[];
-  readonly replace: (type: Type) => unknown;
+  readonly replace: (type: Type) => PathValue<Application, Key>;
 }) => {
   const form = useForm();
   const id = fieldId(form.id, `${path}.type`);
   return (
     <div className='control'>
       <label htmlFor={id}>{label}</label>
-      <select
-        id={id}
-        value={value}
-        onChange={event => form.reset.at(path, { value: replace(event.target.value as Type) as never })}
-      >
+      <select id={id} value={value} onChange={event => form.events.replace(path, replace(event.target.value as Type))}>
         {options.map(([option, text]) => (
           <option key={option} value={option}>
             {text}

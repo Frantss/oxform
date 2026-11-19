@@ -97,6 +97,8 @@ reset, use `values.onChange`, where `details.reason` is `'reset'`.
 - `reset.all()` clears the entries of every check and the element refs, unless `keep` says otherwise.
 - `reset.at(path)` restores the value at the path from the default values, or `options.value`, and clears the field
   status and the entries at the path and below. It takes no `keep` and no `status`.
+- To write a new block as a user change, such as another member of a union, use `events.replace(path, value)`:
+  the path is dirty, and change validation runs.
 - `reset.all({ values })` does not change the default values. `status.at(path).default` still compares with them.
 
 ## Common mistakes

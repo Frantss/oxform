@@ -94,6 +94,56 @@ describe('change', () => {
   });
 });
 
+describe('replace', () => {
+  it('drops the entries and the field state below the path, and marks the path dirty and touched', () => {
+    using subject = setup({ blur: reporting() });
+    subject.instance.events.blur('address.city');
+    subject.error.set('address.city', [{ message: 'Old' }]);
+    subject.instance.events.replace('address', { city: 'Paris' });
+
+    expect([
+      subject.error.at('address', { nested: true }),
+      subject.instance.status.at('address.city').blurred,
+      subject.instance.status.at('address'),
+    ]).toEqual([[], false, expect.objectContaining({ dirty: true, touched: true })]);
+  });
+
+  it('writes the value as input', () => {
+    using subject = setup();
+    const reasons: string[] = [];
+    subject.instance.values.onChange((_change, details) => reasons.push(details.reason));
+    subject.instance.events.replace('address', { city: 'Paris' });
+
+    expect([reasons, subject.instance.values.get('address.city')]).toEqual([['input'], 'Paris']);
+  });
+
+  it('keeps the entries of other paths', () => {
+    using subject = setup({ blur: reporting() });
+    subject.error.set('name', [{ message: 'Kept' }]);
+    subject.instance.events.replace('address', { city: 'Paris' });
+
+    expect(subject.error.at('name').map(entry => entry.message)).toEqual(['Kept']);
+  });
+
+  it('runs change validation for the path', async () => {
+    using subject = setup({ change: reporting({ message: 'Bad', path: ['address', 'city'] }) });
+    const ran = new Promise(resolve => subject.validation.onRun(resolve));
+    subject.instance.events.replace('address', { city: 'Paris' });
+    await ran;
+
+    expect(subject.error.at('address.city').map(entry => entry.message)).toEqual(['Bad']);
+  });
+
+  it('keeps everything for a refused write', () => {
+    using subject = setup({ blur: reporting() });
+    subject.error.set('address.city', [{ message: 'Old' }]);
+    subject.instance.values.intercept((_change, details) => details.cancel());
+    subject.instance.events.replace('address', { city: 'Paris' });
+
+    expect([subject.error.at('address.city').length, subject.instance.status.at('address').dirty]).toEqual([1, false]);
+  });
+});
+
 describe('focus and blur', () => {
   it('drive the registered element, and mark touched and blurred', () => {
     using subject = setup();
