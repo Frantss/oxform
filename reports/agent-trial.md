@@ -1,6 +1,8 @@
 # Agent trial of the documentation
 
-The trial of `plans/extension-api/04-documentation.md#7.5`, once per release, by hand.
+One trial by hand per release, not a CI check. An agent gets only `llms.txt` and the task "write the sign-in form
+as a lean chain, then add a `warning` check". Its output is type-checked, and the result goes in a new section
+here.
 
 ## 0.7.0, 2026-11-18
 

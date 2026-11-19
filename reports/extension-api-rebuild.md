@@ -284,3 +284,30 @@
   rule: `apps/docs/src/styles/app.css:194` sets `overflow-wrap: normal` and `word-break: normal` on every docs
   table cell, with no `min-width`. At 390x844 the matrix keeps each word whole and scrolls in its wrapper.
 - Why it matters: a reader of the report looks for a rule that does not exist.
+
+## 2026-11-19: open follow-ups at the close of the plan (TK-074)
+
+The plan files are removed. Release steps are in `reports/release-0.7.0.md`, and stage B of the in-package docs
+is in `reports/in-package-docs.md`. These items were open in the ticket Evidence and are still open in the code.
+
+- Where the judgement cells live now: the finding "Comparison cells that rest on a judgement" names plan paths.
+  The cells are the records of rows 9, 10, 12, 13 and 15 in `apps/docs/data/comparison-features.json`.
+  Corrections come through `.github/ISSUE_TEMPLATE/comparison-correction.yml`.
+- `normalizeEmail` (E08) does not clean a write of a parent path. `examples/kit/src/normalize-email.ts:3` matches
+  only a path that is `email` or ends in `.email`, so `values.set('members', [...])` keeps the raw emails. The
+  page `apps/docs/content/docs/extend/intercept-a-change.mdx` does not state it. Why it matters: a reader who
+  copies the extension expects every email to be clean. State the limit on the page, or walk the written value.
+- The `compose/*` and `extend/*` pages link no `core/*` reference page. Their "Related" lists were written
+  before the `core/*` pages existed (TK-063), for example `apps/docs/content/docs/compose/lean-form.mdx:249`.
+  Why it matters: a reader of a guide cannot reach the reference of `defineForm`, `extend` or
+  `defineExtension` from it.
+- The introduction has no example. `apps/docs/content/docs/index.mdx:7` has `examples: []`; the site map asked
+  for E06 there, and no ticket owned it (TK-060). Why it matters: the first page shows no code of the extension
+  model. Add a block from `examples/kit/src/autosave.ts`, or accept prose and tables only.
+- `check:terms` does not read the root or package readmes. `scripts/check-terms.ts:107-113` scans source,
+  tests, example Markdown and `docs/*.md`. A one-off scan of the readmes found no forbidden term (TK-067). Why it
+  matters: the readmes are the npm page of each package, and a forbidden term there is not caught.
+- The Solid peer range pins a release candidate: `packages/solid/package.json:49` has
+  `"solid-js": "^1.9.0 || 2.0.0-rc.19"` and `:48` has `"@solidjs/web": "2.0.0-rc.19"` (D35). Why it matters: an
+  app on a later Solid 2 release candidate or on Solid 2.0.0 gets a peer warning, though the adapter may work.
+  Widen the range in a patch release after a run of the Solid 2 tests on the new version.
