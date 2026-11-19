@@ -1,3 +1,4 @@
+import type { Path } from '@oxform/core';
 import { steps, type Application, type Step } from './values';
 
 /** The steps that show: the deposit step only for a purchase (L7). */
@@ -5,9 +6,9 @@ export const visibleSteps = (purpose: Application['loan']['purpose']): Step[] =>
   steps.filter(step => step !== 'deposit' || purpose === 'purchase');
 
 /** S1: the paths that "Next" validates on each step. */
-export const pathsOf = (step: Step, values: Application): string[] => {
-  const each = (keys: string[]) =>
-    values.applicants.flatMap((_, index) => keys.map(key => `applicants.${index}.${key}`));
+export const pathsOf = (step: Step, values: Application): Path<Application>[] => {
+  const each = <const Key extends keyof Application['applicants'][number]>(keys: Key[]) =>
+    values.applicants.flatMap((_, index) => keys.map(key => `applicants.${index}.${key}` as const));
   switch (step) {
     case 'loan':
       return ['loan', 'property'];

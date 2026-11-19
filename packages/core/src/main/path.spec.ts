@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { get, idPart } from './path';
+import { get, idPart, isPath } from './path';
 
 /** The input of one case, beside new values to read. */
 const setup = <const Input extends object>(input: Input) => ({
@@ -20,6 +20,23 @@ describe('get', () => {
 
     expect(get(subject.values, subject.at)).toBeUndefined();
   });
+});
+
+describe('isPath', () => {
+  it.each(['address.city', 'tags.1', 'tags', ''])('accepts %j, which the values hold', path => {
+    using subject = setup({ path });
+
+    expect(isPath(subject.values, subject.path)).toBe(true);
+  });
+
+  it.each(['address.zip', 'tags.2', 'tags.length', 'address.city.0', 'address.toString', 'tags.01'])(
+    'rejects %j, which the values do not hold',
+    path => {
+      using subject = setup({ path });
+
+      expect(isPath(subject.values, subject.path)).toBe(false);
+    },
+  );
 });
 
 describe('idPart', () => {

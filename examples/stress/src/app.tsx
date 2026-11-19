@@ -1,4 +1,4 @@
-import { isDeepEqual } from '@oxform/core';
+import { isDeepEqual, isPath } from '@oxform/core';
 import { useEffect, useRef, useState } from 'react';
 import { ApplicantsStep } from './applicants-step';
 import { LoanStep } from './loan-step';
@@ -66,7 +66,7 @@ const Steps = ({ step, open }: { readonly step: Step; readonly open: (step: Step
     let valid = false;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const before = form.values.get();
-      [valid] = await form.validation.run(pathsOf(step, before) as never, { type: 'submit' });
+      [valid] = await form.validation.run(pathsOf(step, before), { type: 'submit' });
       if (form.values.get() === before) break;
     }
     if (!valid) return focusFirstError();
@@ -137,7 +137,8 @@ export const App = ({ draft }: { readonly draft: Draft | null }) => {
     if (response?.status !== 422) return;
     const { issues } = (await response.json()) as { issues: { path: string; message: string }[] };
     for (const issue of issues)
-      form.error.set(issue.path as never, [{ message: issue.message, path: issue.path.split('.'), type: 'submit' }]);
+      if (isPath(values, issue.path))
+        form.error.set(issue.path, [{ message: issue.message, path: issue.path.split('.'), type: 'submit' }]);
     showErrors(form);
   };
 

@@ -40,7 +40,7 @@ export type {
   ValuesOf,
 } from '#main/types';
 export { createEffect } from '#main/effect';
-export { get, idPart, isDeepEqual } from '#main/path';
+export { get, idPart, isDeepEqual, isPath } from '#main/path';
 export { defineScope } from '#main/scopes';
 export type { ScopeDefinition, ScopedValues } from '#main/scopes';
 export type {

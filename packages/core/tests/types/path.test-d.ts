@@ -1,6 +1,7 @@
 import {
   get,
   idPart,
+  isPath,
   type ArrayItem,
   type ArrayPath,
   type ArrayValue,
@@ -51,6 +52,13 @@ describe('idPart', () => {
   it('takes a path string', () => {
     // @ts-expect-error A path is a string.
     idPart(1);
+  });
+});
+
+describe('isPath', () => {
+  it('narrows a string to a path of the values', () => {
+    const path: string = 'address.city';
+    if (isPath(profile, path)) expectTypeOf(path).toEqualTypeOf<Path<Profile>>();
   });
 });
 

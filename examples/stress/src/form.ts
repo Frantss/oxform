@@ -7,6 +7,7 @@ import {
   optionTypes,
   slots,
   type Extendable,
+  type Path,
   type Needs,
   type SlotFactory,
 } from '@oxform/core';
@@ -85,13 +86,13 @@ const postcodeAddress = (form: Extendable<Application, Needs<Application, 'value
   });
 
 /** The paths whose rules read other paths: a change elsewhere runs them again once the user has seen them. */
-const crossPaths = (values: Application) => [
+const crossPaths = (values: Application): Path<Application>[] => [
   'loan.amount',
   'loan.termYears',
   'loan.purpose',
   'deposit.sources',
   'applicants.1.email',
-  ...values.liabilities.map((_, index) => `liabilities.${index}.owner`),
+  ...values.liabilities.map((_, index) => `liabilities.${index}.owner` as const),
 ];
 
 /** L3, L4, A4, C2, D1 and F: an event validates only its own path, so this runs the dependent paths on each change. */
@@ -105,11 +106,9 @@ const dependents = (form: Extendable<Application, Needs<Application, 'values' | 
         const seen = crossPaths(values.get()).filter(
           path =>
             path !== change.path &&
-            (status.at(path as never).blurred ||
-              error.at(path as never).length > 0 ||
-              warning.at(path as never).length > 0),
+            (status.at(path).blurred || error.at(path).length > 0 || warning.at(path).length > 0),
         );
-        if (seen.length > 0) void validation.run(seen as never, { type: 'blur' });
+        if (seen.length > 0) void validation.run(seen, { type: 'blur' });
       });
       return {};
     },

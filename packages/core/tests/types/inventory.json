@@ -28,6 +28,7 @@
     "Instance",
     "InstanceOf",
     "isDeepEqual",
+    "isPath",
     "KeyProp",
     "MaybePromise",
     "Needs",
