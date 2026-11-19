@@ -28,7 +28,8 @@ nothing: a check option does.
 - An exclusive check replaces every entry in the scope of a run, also the entries set by hand. A check that is not
   exclusive replaces only the entries of the events that ran.
 - A run is stale when a change writes one of its paths, when a newer run has the same targets and event, or when a
-  reset discards it. A stale run applies nothing and resolves valid, with an empty list for each check.
+  reset discards it. A stale run applies nothing. `validation.run` then runs again on the new values, or resolves
+  the result of the newer run. After a reset, it resolves not valid with an empty list for each check.
 - The empty path `''` holds the issues of the whole form: `form.error.at('')`.
 
 ## Rules

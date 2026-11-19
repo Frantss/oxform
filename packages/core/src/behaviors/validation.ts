@@ -36,8 +36,9 @@ export interface ValidationRun<Checks extends string> {
 
 export interface ValidationApi<Values, Checks extends string = string> {
   /**
-   * Resolves `[valid, issues]`. `valid` covers this run only. A run that a change or a newer run made stale is
-   * discarded: it applies nothing and resolves valid, with an empty list per check (G3).
+   * Resolves `[valid, issues]` for the current values. `valid` covers this run only. A change that makes the run
+   * stale runs it again, up to 3 times. A newer run of the same targets and event gives its result to the older run.
+   * A run that a reset ends, or that runs 3 times, resolves not valid with an empty list per check (G3).
    */
   run(
     targets?: Path<Values> | readonly Path<Values>[],
@@ -65,14 +66,34 @@ export interface RegisteredCheck {
   ): void;
 }
 
-type Run = { readonly targets: readonly string[] | undefined; readonly lanes: readonly string[]; stale: boolean };
+type Result = readonly [boolean, IssuesByCheck<string>];
+
+type Run = {
+  readonly targets: readonly string[] | undefined;
+  readonly lanes: readonly string[];
+  stale: boolean;
+  /** A reset made the run stale. It does not run again. */
+  ended: boolean;
+  /** The newer run of the same targets and events that made this run stale. */
+  successor?: Run;
+  /** The result of the run, or `undefined` when it rejects. */
+  readonly settled: Promise<Result | undefined>;
+};
+
+/** The attempts of a public run before it gives up on values that keep changing. */
+const MAXIMUM_ATTEMPTS = 3;
 
 const EVENTS: readonly ValidationEvent[] = ['change', 'blur', 'focus', 'submit'];
 
 const registries = new WeakMap<object, Set<RegisteredCheck>>();
-/** Marks the pending runs that a write at the path would make stale. `reset` uses it through the link. */
+/** Ends the pending runs that a write at the path would make stale. `reset` uses it through the link. */
 const discarders = new WeakMap<object, (path: string) => void>();
 const discarded = new WeakSet<object>();
+/** Each api's single run, which `submit` and `events` use: a stale run of theirs stays discarded. */
+const onceRunners = new WeakMap<
+  object,
+  (targets: string | readonly string[] | undefined, options?: ValidationRunOptions) => Promise<Result>
+>();
 
 /** Adds a check to the runs of a validation api. Only an api that `validation` created takes one. */
 export const registerCheck = (validation: object, entry: RegisteredCheck) => {
@@ -113,8 +134,12 @@ export const createValidation = <Values, Checks extends string = string>(
   const pending = new Set<Run>();
   const counter = context.state.validating;
 
-  const discard = (path: string) => {
-    for (const run of pending) if (overlaps(path, run.targets)) run.stale = true;
+  const discard = (path: string, { end = false } = {}) => {
+    for (const run of pending)
+      if (overlaps(path, run.targets)) {
+        run.stale = true;
+        run.ended ||= end;
+      }
   };
   deps.values.onChange(change => discard(change.path));
 
@@ -135,15 +160,27 @@ export const createValidation = <Values, Checks extends string = string>(
     return { check: entry.check, event, incoming };
   };
 
-  const validation: ValidationApi<Values, Checks> = {
-    async run(targets, options) {
-      const scoped = targets === undefined ? undefined : ([] as string[]).concat(targets);
-      const events = options?.type ? [options.type] : EVENTS;
-      const run: Run = { targets: scoped, lanes: events.map(event => laneOf(scoped, event)), stale: false };
-      for (const other of pending) if (other.lanes.some(lane => run.lanes.includes(lane))) other.stale = true;
-      pending.add(run);
-      counter.set(count => count + 1);
+  /** One run. A stale run applies nothing and resolves valid, with an empty list per check, and is discarded. */
+  const runOnce = (targets: string | readonly string[] | undefined, options: ValidationRunOptions | undefined) => {
+    const scoped = targets === undefined ? undefined : ([] as string[]).concat(targets);
+    const events = options?.type ? [options.type] : EVENTS;
+    let settle!: (result: Result | undefined) => void;
+    const run: Run = {
+      targets: scoped,
+      lanes: events.map(event => laneOf(scoped, event)),
+      stale: false,
+      ended: false,
+      settled: new Promise(resolve => (settle = resolve)),
+    };
+    for (const other of pending)
+      if (other.lanes.some(lane => run.lanes.includes(lane))) {
+        other.stale = true;
+        if (other.lanes.join() === run.lanes.join()) other.successor = run;
+      }
+    pending.add(run);
+    counter.set(count => count + 1);
 
+    const result = (async (): Promise<readonly [boolean, IssuesByCheck<Checks>]> => {
       try {
         const registered = [...checks];
         const results = await Promise.all(
@@ -179,6 +216,25 @@ export const createValidation = <Values, Checks extends string = string>(
         pending.delete(run);
         counter.set(count => count - 1);
       }
+    })();
+    result.then(settle, () => settle(undefined));
+    return { run, result };
+  };
+
+  const validation: ValidationApi<Values, Checks> = {
+    async run(targets, options) {
+      for (let attempt = 1; ; attempt += 1) {
+        const { run, result } = runOnce(targets, options);
+        const outcome = await result;
+        if (!isDiscarded(outcome)) return outcome;
+        if (run.ended) break;
+        for (let next = run.successor; next; next = next.successor) {
+          const replaced = await next.settled;
+          if (replaced && !isDiscarded(replaced)) return replaced as typeof outcome;
+        }
+        if (attempt === MAXIMUM_ATTEMPTS) break;
+      }
+      return [false, emptyIssues() as unknown as IssuesByCheck<Checks>] as const;
     },
     onRun(listener) {
       listeners.add(listener);
@@ -197,7 +253,8 @@ export const createValidation = <Values, Checks extends string = string>(
   };
 
   registries.set(validation, checks);
-  discarders.set(validation, discard);
+  discarders.set(validation, path => discard(path, { end: true }));
+  onceRunners.set(validation, (targets, options) => runOnce(targets, options).result);
   return validation;
 };
 
@@ -210,8 +267,9 @@ export const validation = <Values>(form: Extendable<Values, Needs<Values, 'value
     api: (context, { values }) => {
       const api = createValidation<Values>(context, { values });
       const discard = discarders.get(api)!;
+      const runOnce = onceRunners.get(api)!;
       contextInternals(context).registerValidation({
-        run: (targets, options) => api.run(targets as never, options),
+        run: (targets, options) => runOnce(targets, options) as never,
         onRun: listener => api.onRun(listener),
         issues: path => api.issues(path as never),
         get checks() {

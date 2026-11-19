@@ -125,8 +125,11 @@ The order of registration is the order of the chain, because each extension subs
 - A run has lanes: one per event, keyed by its sorted targets and the event. A new run marks each pending run that
   shares a lane as stale. A change marks each pending run whose targets overlap the changed path as stale. `reset`
   calls `discard` through the link.
-- A stale run applies nothing. It resolves `[true, issues]` with an empty list per check, and the result goes in a
-  `WeakSet`, so `isDiscarded` lets `submit` tell it from a valid run. `onRun` listeners do not run.
+- A stale run applies nothing. `runOnce` resolves it `[true, issues]` with an empty list per check, and the result
+  goes in a `WeakSet`, so `isDiscarded` lets `submit` tell it from a valid run. `onRun` listeners do not run.
+- The link gives `events` and `submit` `runOnce`. The public `run` follows the newer runs of the same targets and
+  events (`successor`), or runs again after a change, up to 3 times. A run that `reset` ended (`ended`), or that ran
+  3 times, resolves `[false, issues]` with an empty list per check.
 - An applied run calls `refresh` of each check that ran: an exclusive check replaces every entry in scope, and
   another check replaces the entries of the events that ran. A blocking check with issues makes the run invalid.
 - The `validating` slice counts the pending runs.

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import { defineExtension, defineForm } from '#main/form';
 import type { Extendable, Needs } from '#main/types';
 import { isWithin } from '#internal/paths';
-import { reporting, schemaOf, type TestIssue } from '../../tests/helpers';
+import { reporting, requiredAt, schemaOf, type TestIssue } from '../../tests/helpers';
 import { isInScope, registerCheck, validation, type CheckValidators } from './validation';
 import { values } from './values';
 import type { CheckApi, CheckEntry } from './check';
@@ -236,44 +236,48 @@ describe('validation events', () => {
 });
 
 describe('stale runs', () => {
-  it('discard a run when an overlapping value changes, with an empty list per check', async () => {
-    const gate = deferred({ message: 'Required', path: ['email'] });
-    using subject = setup({ name: 'error', validators: { blur: gate.schema } });
-    const pending = subject.run('email', { type: 'blur' });
+  it('run again when an overlapping value changes, and resolve for the new value', async () => {
+    const gate = deferred();
+    const schemas = [gate.schema, requiredAt('email', 'Required')];
+    using subject = setup({ name: 'error', validators: { blur: () => schemas.shift()! } });
     subject.instance.values.set('email', 'a');
-    gate.release();
-
-    expect([await pending, subject.checkOf('error').at('email')]).toEqual([[true, { error: [] }], []]);
-  });
-
-  it('discard a whole-form run for any change', async () => {
-    const gate = deferred({ message: 'Required', path: ['email'] });
-    using subject = setup({ name: 'error', validators: { blur: gate.schema } });
-    const pending = subject.run(undefined, { type: 'blur' });
-    subject.instance.values.set('name', 'a');
-    gate.release();
-
-    await expect(pending).resolves.toEqual([true, { error: [] }]);
-  });
-
-  it('discard a run when an ancestor of the target changes', async () => {
-    const gate = deferred({ message: 'Bad', path: ['tags', 0] });
-    using subject = setup({ name: 'error', validators: { blur: gate.schema } });
-    const pending = subject.run('tags.0', { type: 'blur' });
-    subject.instance.values.set('tags', ['b']);
-    gate.release();
-
-    await expect(pending).resolves.toEqual([true, { error: [] }]);
-  });
-
-  it('discard a targeted run when the root changes', async () => {
-    const gate = deferred({ message: 'Required', path: ['email'] });
-    using subject = setup({ name: 'error', validators: { blur: gate.schema } });
     const pending = subject.run('email', { type: 'blur' });
-    subject.instance.values.set('' as never, { ...defaultValues } as never);
+    subject.instance.values.set('email', '');
     gate.release();
 
-    await expect(pending).resolves.toEqual([true, { error: [] }]);
+    expect([(await pending)[0], messages(subject.checkOf('error').at('email'))]).toEqual([false, ['Required']]);
+  });
+
+  it.each([
+    ['any change, for a whole-form run', undefined, 'name', 'a'],
+    ['a change of an ancestor of the target', 'tags.0', 'tags', ['b']],
+    ['a change of the root, for a targeted run', 'email', '', { ...defaultValues, email: 'a' }],
+  ] as const)('run again for %s', async (_title, target, changed, value) => {
+    const gate = deferred({ message: 'Stale', path: ['email'] });
+    const schemas: StandardSchemaV1<never>[] = [gate.schema, reporting()];
+    using subject = setup({ name: 'error', validators: { blur: () => schemas.shift() ?? reporting() } });
+    const pending = subject.run(target as never, { type: 'blur' });
+    subject.instance.values.set(changed as never, value as never);
+    gate.release();
+
+    expect(await pending).toEqual([true, { error: [] }]);
+  });
+
+  it('resolve not valid with an empty list per check when the values change during 3 runs', async () => {
+    using subject = setup({ name: 'error', validators: { blur: () => changing() } });
+    let writes = 0;
+    const changing = (): StandardSchemaV1<never> => ({
+      '~standard': {
+        version: 1,
+        vendor: 'test',
+        validate: async () => {
+          subject.instance.values.set('name', `write ${(writes += 1)}`);
+          return { issues: [] };
+        },
+      },
+    });
+
+    expect([await subject.run(undefined, { type: 'blur' }), writes]).toEqual([[false, { error: [] }], 3]);
   });
 
   it('keep a targeted run when an unrelated value changes', async () => {
@@ -287,7 +291,7 @@ describe('stale runs', () => {
     expect(valid).toBe(false);
   });
 
-  it('discard an older run when a newer one starts for the same targets and event', async () => {
+  it('give the result of a newer run of the same targets and event to the older run', async () => {
     const older = deferred({ message: 'Old', path: ['email'] });
     const newer = deferred({ message: 'New', path: ['email'] });
     const queue = [older.schema, newer.schema];
@@ -297,11 +301,23 @@ describe('stale runs', () => {
     newer.release();
     older.release();
 
-    expect([await first, messages((await second)[1].error!), messages(subject.checkOf('error').at('email'))]).toEqual([
-      [true, { error: [] }],
+    expect([messages((await first)[1].error!), messages((await second)[1].error!), messages(subject.checkOf('error').at('email'))]).toEqual([
+      ['New'],
       ['New'],
       ['New'],
     ]);
+  });
+
+  it('run the older run again when the newer run of its lane rejects', async () => {
+    const older = deferred({ message: 'Old', path: ['email'] });
+    const queue = [older.schema, failing, reporting({ message: 'Again', path: ['email'] })];
+    using subject = setup({ name: 'error', validators: { blur: () => queue.shift()! } });
+    const first = subject.run('email', { type: 'blur' });
+    const second = subject.run('email', { type: 'blur' });
+    older.release();
+
+    await expect(second).rejects.toThrow('boom');
+    expect(messages((await first)[1].error!)).toEqual(['Again']);
   });
 
   it('keep the runs of other events and other targets side by side', async () => {
@@ -385,7 +401,7 @@ describe('onRun', () => {
     });
   });
 
-  it('does not observe a discarded run', async () => {
+  it('observes the run again, not the discarded run', async () => {
     const gate = deferred();
     using subject = setup({ name: 'error', validators: { blur: gate.schema } });
     const listener = vi.fn();
@@ -395,7 +411,7 @@ describe('onRun', () => {
     gate.release();
     await pending;
 
-    expect(listener).not.toHaveBeenCalled();
+    expect(listener).toHaveBeenCalledOnce();
   });
 
   it('stops observing after it unsubscribes', async () => {

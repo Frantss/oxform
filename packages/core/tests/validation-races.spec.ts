@@ -26,34 +26,34 @@ const setup = ({ twoChecks = false } = {}) => {
 };
 
 describe('validation lanes and races', () => {
-  it('drop a run when its value changes during the run', async () => {
+  it('run again when its value changes during the run, and resolve for the new value', async () => {
     using subject = setup();
     const run = subject.instance.validation.run('email', { type: 'blur' });
     subject.instance.values.set('email', 'ada@example.com');
     subject.gate.release();
-    await run;
+    const [valid] = await run;
 
-    expect(subject.instance.error.at('email')).toEqual([]);
+    expect([valid, subject.instance.error.at('email').map(entry => entry.message)]).toEqual([false, ['Late']]);
   });
 
-  it('keep the newer of two runs of one lane', async () => {
+  it('give the result of the newer of two runs of one lane to both', async () => {
     using subject = setup();
     const older = subject.instance.validation.run('email', { type: 'blur' });
     const newer = subject.instance.validation.run('email', { type: 'blur' });
     subject.gate.release();
     const results = await Promise.all([older, newer]);
 
-    expect(results.map(([valid]) => valid)).toEqual([true, false]);
+    expect(results.map(([valid]) => valid)).toEqual([false, false]);
   });
 
-  it('drop a run when the form resets during the run', async () => {
+  it('end a run when the form resets during the run: it applies nothing and resolves not valid', async () => {
     using subject = setup();
     const run = subject.instance.validation.run('email', { type: 'blur' });
     subject.instance.reset.all();
     subject.gate.release();
-    await run;
+    const [valid] = await run;
 
-    expect([subject.instance.error.at('email'), subject.instance.status.form.validating]).toEqual([[], false]);
+    expect([valid, subject.instance.error.at('email'), subject.instance.status.form.validating]).toEqual([false, [], false]);
   });
 
   it('abort a submit when a value changes during its validation', async () => {

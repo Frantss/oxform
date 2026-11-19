@@ -95,7 +95,7 @@ this (`examples/kit/src/funnel.spec.ts`).
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Counting the orders in `validation.onRun` with `type === 'submit'` | A run of `validation.run(undefined, { type: 'submit' })` from other code counts too       | Count in `submit.onResult`                                                 |
 | Expecting `submit.onResult` after a canceled submit                | The listener does not run: a canceled or aborted submit has no result                     | Observe the cancel where it happens, in the `submit.intercept` interceptor |
-| Expecting `validation.onRun` for a stale run                       | A run that a change or a newer run made stale is discarded, and the listener does not run | Read the next run                                                          |
+| Expecting `validation.onRun` for a stale run                       | A run that a change or a newer run made stale is discarded, and the listener does not run | Read the next run: the run again, or the newer run                         |
 | `onTrack` read once in the body of `api`                           | The extension keeps the option of creation                                                | Call `context.options()` in the listener                                   |
 
 ## Related

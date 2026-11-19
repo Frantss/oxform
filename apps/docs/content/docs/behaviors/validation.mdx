@@ -87,8 +87,12 @@ A custom extension names `validation` in `Needs` and in `needs.api`, reads `vali
 - `run` resolves the tuple `[valid, issues]`, so read it as `const [valid, issues] = await form.validation.run()`.
   `valid` is false when a blocking check found an issue in this run. `issues.error` is the list of the `error` check.
 - A change at a target, at a descendant or an ancestor of a target, or at the root makes a pending run stale. A newer
-  run of the same targets and event also makes it stale. A stale run applies nothing, and resolves valid with an empty
-  list per check.
+  run of the same targets and event also makes it stale. A stale run applies nothing.
+- `run` resolves for the values as they are when it ends:
+  - A run that a change made stale runs again on the new values, up to 3 times.
+  - A run that a newer run of the same targets and events made stale resolves the result of the newer run.
+  - A run that a reset made stale, or that ran 3 times, resolves not valid with an empty list per check.
+- `events` and `submit` do not run again. A change during a submit aborts it.
 - `onRun` sees each applied run, also the runs of `events` and `submit`. It does not see a stale run or a run that
   rejected.
 - `issues(path)` reads the state. It never validates.
@@ -101,7 +105,7 @@ A custom extension names `validation` in `Needs` and in `needs.api`, reads `vali
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------- |
 | `defineForm(init).extend(validation)`                                        | Type error at `.extend`: the form lacks `values`. Throws at `create` | Extend `values` first                                           |
 | `defineForm({ schema, ... }).extend(values).extend(validation)` and no check | Each run resolves valid: the `schema` only types the values          | Add `check('error')` and the option `error: { submit: schema }` |
-| `run()` and then read the result of an older run                             | The older run is stale. It resolves valid and applies nothing        | Read the result of the newest run, or read `issues()`           |
+| Act on `valid` of a run that a reset ended                                   | It resolves not valid with no issues, so nothing shows               | Read `issues()`, or run again after the reset                   |
 
 The type error of the first row:
 

@@ -62,13 +62,7 @@ const Steps = ({ step, open }: { readonly step: Step; readonly open: (step: Step
   const index = steps.indexOf(step);
 
   const next = async () => {
-    // A write during the run (the address fill of P1) discards it, and a discarded run reads valid: run again.
-    let valid = false;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      const before = form.values.get();
-      [valid] = await form.validation.run(pathsOf(step, before), { type: 'submit' });
-      if (form.values.get() === before) break;
-    }
+    const [valid] = await form.validation.run(pathsOf(step, form.values.get()), { type: 'submit' });
     if (!valid) return focusFirstError();
     const following = steps[index + 1];
     if (following) open(following);
