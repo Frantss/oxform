@@ -133,7 +133,15 @@ export const views: { readonly [Name in ViewName]?: ComponentType<ViewProps & Vi
       {show && (
         <label>
           Name{' '}
-          <profile.Field name='name' className='author' data-author='yes' id='author-id' ref={ref} onInput={onInput} />
+          <profile.Field
+            name='name'
+            className='author'
+            data-author='yes'
+            id='author-id'
+            aria-describedby='name-hint'
+            ref={ref}
+            onInput={onInput}
+          />
         </label>
       )}
     </profile.Root>

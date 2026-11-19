@@ -105,6 +105,8 @@ earlier one replaces it.
 - A form with no `submit` spreads no root group. Its `Root` part renders no element and only provides the instance.
 - The ids of the `field` and `fieldError` slots are the form id and the path, so `aria-describedby` points to the
   error of the same field.
+- The `field` slot keeps the ids of an `aria-describedby` prop, such as a hint or a warning, and adds the error id
+  after them.
 - `text`, `present`, `state` and `attrs` are pure functions of the state, so they run on a server. `on` and `bind`
   run in a browser only.
 - A slot cannot be wrapped. To change a built-in part, write a slot with the same key after the group.

@@ -8,14 +8,14 @@ type Key = Path<Application>;
 
 const join = (...ids: (string | false | undefined)[]) => ids.filter(Boolean).join(' ') || undefined;
 
+type Check = 'error' | 'warning';
+
 /** The ids of the messages of `path` that show, for `aria-describedby`. */
-const useDescribedBy = (path: string) => {
+const useDescribedBy = (path: string, checks: readonly Check[] = ['error', 'warning']) => {
   const form = useForm();
-  const [error, warning] = useSelector(
-    state => [(state.error[path] ?? []).length > 0, (state.warning[path] ?? []).length > 0] as const,
-    { compare: (left, right) => left[0] === right[0] && left[1] === right[1] },
+  return useSelector(state =>
+    join(...checks.map(check => (state[check][path] ?? []).length > 0 && messageId(form.id, path, check))),
   );
-  return join(error && messageId(form.id, path, 'error'), warning && messageId(form.id, path, 'warning'));
 };
 
 export const fieldId = (formId: string, path: string) => `${formId}-${idPart(path)}`;
@@ -34,29 +34,29 @@ type ControlProps = {
   readonly options?: readonly (readonly [value: string, label: string])[];
 };
 
-/**
- * One field with its label, its error and its warning. The `field` part describes the field by its error only, so
- * the render function adds the warning to `aria-describedby`.
- */
+/** One field with its label, its error and its warning. The `field` part adds the error id to the warning id. */
 export const Control = ({ label, path, type, options }: ControlProps) => {
   const form = useForm();
-  const describedBy = useDescribedBy(path);
+  const warningId = useDescribedBy(path, ['warning']);
   return (
     <div className='control'>
       <label htmlFor={fieldId(form.id, path)}>{label}</label>
       <Field
         name={path}
         type={type}
-        render={props =>
-          createElement(
-            options ? 'select' : 'input',
-            { ...props, 'aria-describedby': describedBy },
-            options?.map(([value, text]) => (
-              <option key={value} value={value}>
-                {text}
-              </option>
-            )),
-          )
+        aria-describedby={warningId}
+        render={
+          options &&
+          (props =>
+            createElement(
+              'select',
+              props,
+              options.map(([value, text]) => (
+                <option key={value} value={value}>
+                  {text}
+                </option>
+              )),
+            ))
         }
       />
       <Messages path={path} />

@@ -255,6 +255,16 @@ describe('fieldErrorSlots', () => {
     expect([before['aria-describedby'], after['aria-describedby'], after['aria-invalid']]).toEqual([undefined, 'sign-in-name-error', true]);
   });
 
+  it.each([
+    ['keep the ids of the author while the path has no error', [], 'name-hint name-warning'],
+    ['add the error id after the ids of the author', [{ message: 'Taken' }], 'name-hint name-warning sign-in-name-error'],
+  ])('%s', (_title, errors, describedBy) => {
+    using subject = setup();
+    subject.instance.error.set('name', errors);
+
+    expect(subject.attrs('field', 'name', { 'aria-describedby': ' name-hint  name-warning ' })['aria-describedby']).toBe(describedBy);
+  });
+
   it('give the error part no message for a path with no entries', () => {
     using subject = setup();
 

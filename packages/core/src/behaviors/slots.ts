@@ -38,6 +38,10 @@ const valueAttributes = (value: unknown, { type, value: own }: PartDomProps) => 
   return { value: (value ?? '') as string };
 };
 
+/** The ids of a space-separated list such as `aria-describedby`, each once, or `undefined` for none. */
+const joinIds = (...lists: (string | undefined)[]) =>
+  [...new Set(lists.flatMap(list => list?.split(/\s+/u) ?? []).filter(Boolean))].join(' ') || undefined;
+
 /** The id of a field element: the form id and the path, as `FieldState.id` gives it (G10). */
 const fieldId = (part: PartHandle<unknown, unknown>) => `${part.id}-${idPart(part.key)}`;
 
@@ -46,7 +50,8 @@ type FieldState = { readonly values: unknown; readonly status: StatusState };
 
 /**
  * The `field` slot of `fieldSlots` and `fieldErrorSlots`. `describedBy` gives the id of the element that describes
- * the field, or `undefined`. The `type` of the part, and the `value` of a radio, reach `attrs` through `part.props`.
+ * the field, or `undefined`. The `type` of the part, the `value` of a radio and the author's `aria-describedby` reach
+ * `attrs` through `part.props`; the author's ids come first.
  */
 const fieldSlot = <State extends FieldState>(
   slot: SlotFactory<FieldApi, State>,
@@ -62,7 +67,7 @@ const fieldSlot = <State extends FieldState>(
         name: part.key,
         ...valueAttributes(getAt(state.values, part.key), part.props),
         'aria-invalid': status?.valid === false || undefined,
-        'aria-describedby': describedBy(state, part),
+        'aria-describedby': joinIds(part.props['aria-describedby'], describedBy(state, part)),
         'data-dirty': status?.dirty ? '' : undefined,
         'data-touched': status?.touched ? '' : undefined,
         'data-blurred': status?.blurred ? '' : undefined,

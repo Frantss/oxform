@@ -139,6 +139,7 @@ export const views: { readonly [Name in ViewName]?: Component<ViewProps & Views[
             class='author'
             data-author='yes'
             id='author-id'
+            aria-describedby='name-hint'
             ref={props.ref}
             onInput={props.onInput}
           />

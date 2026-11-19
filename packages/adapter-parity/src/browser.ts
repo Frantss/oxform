@@ -91,7 +91,8 @@ export const browserScenarios = {
     },
   },
   P4: {
-    title: 'author props and handlers merge with those of the slot, and the element registers and unregisters',
+    title:
+      'author props and handlers merge with those of the slot, the described-by ids join, and the element registers and unregisters',
     run: async driver => {
       const ref = vi.fn();
       const onInput = vi.fn();
@@ -109,6 +110,11 @@ export const browserScenarios = {
         ref.mock.calls[0]?.[0],
         view.instance.field('name').state.ref,
       ]).toEqual(['author', 'yes', view.instance.field('name').state.id, true, 'Ada', element, element]);
+      await expect.element(name).toHaveAttribute('aria-describedby', 'name-hint');
+      view.instance.error.set('name', [{ message: 'Taken' }]);
+      await expect
+        .element(name)
+        .toHaveAttribute('aria-describedby', `name-hint ${view.instance.field('name').state.id}-error`);
 
       await view.rerender({ ref, onInput, show: false });
       expect(view.instance.field('name').state.ref).toBeNull();

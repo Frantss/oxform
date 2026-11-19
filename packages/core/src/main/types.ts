@@ -276,6 +276,7 @@ export interface PartSpec<Props = {}, State = {}, Tag extends ElementTag = 'div'
 export interface PartDomProps {
   readonly type?: string;
   readonly value?: string | number | readonly string[];
+  readonly 'aria-describedby'?: string;
 }
 
 /** The part as a slot function sees it: the form id, the `key` prop, the props and the api of the form. */

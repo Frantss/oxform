@@ -33,7 +33,7 @@ export interface Views {
   readonly bare: {};
   /**
    * `profile`. `<Root {...root}>`, then, while `show` is not false, the Field `name` labelled `Name`, with the
-   * author props `class="author"`, `data-author="yes"` and `id="author-id"`, the ref `ref`, and an `input`
+   * author props `class="author"`, `data-author="yes"`, `id="author-id"` and `aria-describedby="name-hint"`, the ref `ref`, and an `input`
    * handler `onInput`.
    */
   readonly profileName: {
