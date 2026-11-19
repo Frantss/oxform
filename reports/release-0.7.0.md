@@ -6,26 +6,25 @@ The plan of the extension API rebuild is removed (TK-074), so this report holds 
 
 ### State
 
-- What: the local `codex/extension-api-rebuild` holds the release: the three packages are at 0.7.0
-  (`chore: version the packages for 0.7.0`), "(planned)" is gone from the comparison, and `pnpm run prepublish`
-  and `pnpm run test` pass on it. It is rebased onto `origin/main` (`55feb9e`), so the five 0.x commits that it
-  held as copies are dropped. Nothing is pushed, merged, published or deployed.
-- Where: pull request https://github.com/Frantss/oxform/pull/1. The remote branch is still `c8d2149`, the
-  pre-rebase history, so GitHub marks the pull request conflicting. The local and remote trees are equal.
-- Why it matters: the release needs the steps below, in order, each with the owner's approval (`AGENTS.md`,
-  "Autonomy"). A consumer install of the packed tarballs already resolved one `@oxform/core@0.7.0` under both
-  adapters, with adapter peer ranges `^0.7.0` and ESM-only manifests.
+- What: local `main` (`c48674d`) holds the release, the plan removal and every fix of the rebuild, with linear
+  history on top of `origin/main` (`55feb9e`). The three packages are at 0.7.0, "(planned)" is gone from the
+  comparison, and `pnpm run build`, `pnpm run check:all`, `pnpm run test`, `pnpm run docs:build` and
+  `pnpm run docs:check:agents` pass on `main`. Nothing is pushed, published or deployed.
+- Where: `origin/main` is an ancestor of local `main`, so the push is a fast-forward. Pull request
+  https://github.com/Frantss/oxform/pull/1 still points at `c8d2149`, the pre-rebase history of
+  `codex/extension-api-rebuild`; the push of `main` makes it obsolete.
+- Why it matters: the release needs the steps below, in order. A consumer install of the packed tarballs already
+  resolved one `@oxform/core@0.7.0` under both adapters, with adapter peer ranges `^0.7.0` and ESM-only manifests.
+- The uncommitted work that the main checkout had before the merge (the 0.x Cloudflare migration and the 0.x
+  copy of `93a61ac`) is kept on the local branch `backup/main-uncommitted-2026-11-19`. Both are superseded.
 
 ### Remaining steps
 
-1. Drift from `main`: if `origin/main` has new commits, rebase `codex/extension-api-rebuild` onto it again and
-   rerun `pnpm run prepublish`. The owner chose a rebase merge (linear history), so `main` is not merged into
-   the branch.
-2. Update the remote branch (a force push, because the history changed) and merge pull request #1 by rebase.
+1. Drift: if `origin/main` has new commits, rebase `main` onto it and rerun `pnpm run prepublish`.
+2. Push `main` (a fast-forward), close pull request #1 and delete the remote `codex/extension-api-rebuild`.
    CI runs on the push (`.github/workflows/ci.yml:4`). A GitHub billing lock stopped CI before
-   (`reports/github-actions-billing.md`), so read the job status, not only the merge state.
-3. On `main`: `pnpm run build`, `pnpm run check:all`, `pnpm run test` and `pnpm run docs:check:agents`, then
-   `pnpm run prepublish` and `pnpm run publish` (`changeset publish`, needs npm authentication).
+   (`reports/github-actions-billing.md`), so read the job status.
+3. On `main`: `pnpm run prepublish`, then `pnpm run publish` (`changeset publish`, needs npm authentication).
 4. Check the registry: `@oxform/core`, `@oxform/react` and `@oxform/solid` at 0.7.0, each `"type": "module"`
    with no `require` export. A consumer install of `@oxform/react` and `@oxform/solid` in an empty project
    resolves one copy of `@oxform/core` (`npm ls @oxform/core --all`).
@@ -35,11 +34,8 @@ The plan of the extension API rebuild is removed (TK-074), so this report holds 
    built). It exists only locally.
 7. Check the live site at desktop and mobile sizes, with no runtime, SSR or hydration error in the console:
    `/docs` returns 200 (the health check), `/docs/core` serves the Main APIs page, `/docs/react` and
-   `/docs/solid` redirect (307) to `/docs`, and `/llms.txt` and `/docs.md` answer.
-8. Confirm the domain `oxform.frantss.uy`. The root and package readmes link it (`readme.md:66`,
-   `packages/core/readme.md:45`) and `apps/docs/cloudflare.config.ts:10` declares it, but the owner has not
-   confirmed it.
-9. Land the plan removal (`codex/P9-05-close-plan`) on `main` after the release.
+   `/docs/solid` redirect (307) to `/docs`, and `/llms.txt` and `/docs.md` answer. The domain is
+   `oxform.frantss.uy` (`apps/docs/cloudflare.config.ts:10`, confirmed by the owner on 2026-11-18).
 
 ### The docs Worker needs the Workers Paid plan
 
