@@ -24,7 +24,6 @@ const generatedDirectory = join(appDirectory, 'content/docs/generated');
 const sourceBaseUrl = 'https://github.com/frantss/oxform/blob/main/';
 const staleAfterDays = 90;
 const millisecondsPerDay = 24 * 60 * 60 * 1000;
-const showPlannedSuffix = true;
 
 const records: FeatureRecord[] = JSON.parse(readFileSync(featuresFile, 'utf8'));
 const libraries = [...new Set(records.map(record => record.library))];
@@ -39,8 +38,6 @@ const recordOf = (row: string, library: string) => {
   if (!record) throw new Error(`Missing record: ${row} / ${library}`);
   return record;
 };
-const plannedSuffix = (record: FeatureRecord) =>
-  showPlannedSuffix && record.note.startsWith('(planned)') ? ' (planned)' : '';
 
 const matrix = [
   `| Row | ${libraries.join(' | ')} |`,
@@ -48,7 +45,7 @@ const matrix = [
   ...rows.map(row => {
     const cells = libraries.map(library => {
       const record = recordOf(row, library);
-      return `[${escapeCell(record.value)}](${sourceUrl(record)})${plannedSuffix(record)}`;
+      return `[${escapeCell(record.value)}](${sourceUrl(record)})`;
     });
     return `| ${escapeCell(row)} | ${cells.join(' | ')} |`;
   }),
@@ -58,8 +55,7 @@ const sources = [
   '| Row | Library | Value | Note | Version | Read on |',
   '| --- | --- | --- | --- | --- | --- |',
   ...records.map(record => {
-    const note = record.note.replace(/^\(planned\)\s*/, '');
-    return `| ${escapeCell(record.row)} | ${record.library} | [${escapeCell(record.value)}](${sourceUrl(record)})${plannedSuffix(record)} | ${escapeCell(note)} | ${escapeCell(record.version)} | ${record.readAt} |`;
+    return `| ${escapeCell(record.row)} | ${record.library} | [${escapeCell(record.value)}](${sourceUrl(record)}) | ${escapeCell(record.note)} | ${escapeCell(record.version)} | ${record.readAt} |`;
   }),
 ];
 

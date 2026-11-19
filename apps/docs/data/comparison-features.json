@@ -3,9 +3,9 @@
     "row": "Frameworks",
     "library": "Oxform",
     "value": "React, Solid 1, Solid 2",
-    "note": "(planned)",
+    "note": "",
     "source": "/docs/adapters#the-import-that-changes",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -39,9 +39,9 @@
     "row": "Uncontrolled inputs",
     "library": "Oxform",
     "value": "Not available",
-    "note": "(planned) Values live in the store",
+    "note": "Values live in the store",
     "source": "/docs#model",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -75,9 +75,9 @@
     "row": "Types without a hand-written generic",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) From the schema and the chain",
+    "note": "From the schema and the chain",
     "source": "/docs#principles",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -111,9 +111,9 @@
     "row": "The schema validates without more setup",
     "library": "Oxform",
     "value": "Not available",
-    "note": "(planned) A schema only types Values",
+    "note": "A schema only types Values",
     "source": "/docs/limits#schema-validates-nothing",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -147,9 +147,9 @@
     "row": "Schema libraries",
     "library": "Oxform",
     "value": "Standard Schema",
-    "note": "(planned)",
+    "note": "",
     "source": "/docs/behaviors/check#adds",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -183,9 +183,9 @@
     "row": "Validation without a schema library",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) Validator functions per check",
+    "note": "Validator functions per check",
     "source": "/docs/behaviors/check#adds",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -219,9 +219,9 @@
     "row": "Validation timing per validator",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) Per event in each check",
+    "note": "Per event in each check",
     "source": "/docs/behaviors/check#adds",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -255,9 +255,9 @@
     "row": "Async validation",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) A newer run discards a stale one",
+    "note": "A newer run discards a stale one",
     "source": "/docs/behaviors/validation#rules",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -291,9 +291,9 @@
     "row": "Debounce of async validation",
     "library": "Oxform",
     "value": "User code",
-    "note": "(planned) No debounce option on a check",
+    "note": "No debounce option on a check",
     "source": "/docs/behaviors/check#adds",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -327,9 +327,9 @@
     "row": "More than one named set of issues (warnings)",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) check(name)",
+    "note": "check(name)",
     "source": "/docs/extend/second-check",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -363,9 +363,9 @@
     "row": "Array fields",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) arrays",
+    "note": "arrays",
     "source": "/docs/behaviors/arrays",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -399,9 +399,9 @@
     "row": "Reusable field group at more than one path",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) defineScope",
+    "note": "defineScope",
     "source": "/docs/compose/repeated-block",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -435,9 +435,9 @@
     "row": "Shared form set-up for a team",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) A preset",
+    "note": "A preset",
     "source": "/docs/compose/your-own-preset",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -471,9 +471,9 @@
     "row": "Server rendering with a meta-framework",
     "library": "Oxform",
     "value": "User code",
-    "note": "(planned) The rules are documented. No integration package",
+    "note": "The rules are documented. No integration package",
     "source": "/docs/concepts/server-rendering",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -507,9 +507,9 @@
     "row": "Devtools",
     "library": "Oxform",
     "value": "Not available",
-    "note": "(planned) No devtools package",
+    "note": "No devtools package",
     "source": "readme.md#packages",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -543,9 +543,9 @@
     "row": "Runtime dependencies",
     "library": "Oxform",
     "value": "@tanstack/store",
-    "note": "(planned)",
+    "note": "",
     "source": "packages/core/package.json",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -579,9 +579,9 @@
     "row": "Extension mechanism for new behavior",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) defineExtension",
+    "note": "defineExtension",
     "source": "/docs/core/define-extension",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -615,9 +615,9 @@
     "row": "First stable major release",
     "library": "Oxform",
     "value": "None",
-    "note": "(planned) 0.7.0 is a breaking 0.x release",
+    "note": "0.7.0 is a breaking 0.x release",
     "source": "/docs/migration",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -651,9 +651,9 @@
     "row": "npm downloads in one week",
     "library": "Oxform",
     "value": "To be read at release",
-    "note": "(planned)",
+    "note": "",
     "source": "https://www.npmjs.com/package/@oxform/core",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -687,9 +687,9 @@
     "row": "Documentation for coding agents",
     "library": "Oxform",
     "value": "Built-in",
-    "note": "(planned) llms.txt, page Markdown",
+    "note": "llms.txt, page Markdown",
     "source": "/llms.txt",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
@@ -723,9 +723,9 @@
     "row": "Licence",
     "library": "Oxform",
     "value": "MIT",
-    "note": "(planned) Licence field of the package manifest",
+    "note": "Licence field of the package manifest",
     "source": "packages/core/package.json",
-    "version": "0.7.0 (planned)",
+    "version": "0.7.0",
     "readAt": "2026-11-18"
   },
   {
