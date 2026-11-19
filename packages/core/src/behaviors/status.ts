@@ -74,6 +74,8 @@ export interface StatusInternals {
   /** Moves the field flags under an array path as the items move. `undefined` drops the flags of an item. */
   remap(path: string, to: (index: number) => number | undefined): void;
   generation(): number;
+  /** The paths marked blurred, ancestors included. */
+  blurred(): string[];
 }
 
 const internals = new WeakMap<object, StatusInternals>();
@@ -215,6 +217,10 @@ export const createStatus = <Values>(
         fields: Object.fromEntries(Object.entries(state.fields).filter(([key]) => !isWithin(key, path))),
       }));
     },
+    blurred: () =>
+      Object.entries(slice.get().fields)
+        .filter(([, flags]) => flags.blurred)
+        .map(([path]) => path),
     remap(path, to) {
       const prefix = `${path}.`;
       slice.set(state => {

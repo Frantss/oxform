@@ -84,6 +84,7 @@
     "DefaultFieldStatus",
     "EventErrorDetails",
     "EventsApi",
+    "EventsOptions",
     "FieldChangeOptions",
     "FieldFocusOptions",
     "FieldHandle",

@@ -51,6 +51,8 @@ The region select starts the listener in an effect and stops it when it leaves t
 - To change a value before it is written, such as to trim it, use `values.intercept` in an extension. See
   [Change a value before it is written](/docs/extend/intercept-a-change).
 - To start the listener for every instance, write it in the `api` of an extension instead of a component.
+- To update the messages of a rule that reads other paths, set the `events` option `revalidate: 'seen'`. See
+  [`events`](/docs/behaviors/events).
 
 ## Related
 

@@ -1,9 +1,11 @@
+import { isWithin } from '#internal/paths';
 import { contextInternals } from '#main/context';
 import { defineExtension, optionTypes } from '#main/form';
 import type { Path, PathValue, Updater } from '#main/path-types';
 import type { Extendable, FormContext, Needs, Self } from '#main/types';
 import { statusInternals } from './status';
 import type { StatusApi } from './status';
+import type { CheckEntry } from './check';
 import type { ValidationEvent } from './validation';
 import type { ValuesApi } from './values';
 
@@ -60,11 +62,33 @@ export const eventsInternals = (events: object): EventsInternals => {
 };
 
 /** What `events` reads of a check through the validation link. */
-type LinkedCheck = { validates(event: ValidationEvent): boolean; clear(path?: string): void };
+type LinkedCheck = {
+  validates(event: ValidationEvent): boolean;
+  clear(path?: string): void;
+  at(path: string, options: { readonly nested: true }): readonly CheckEntry[];
+};
+
+export type EventsOptions = {
+  readonly onError?: (error: unknown, form: Self, details: EventErrorDetails) => void;
+  /**
+   * `'seen'`: an event also validates the paths that the user left or that have an entry, so a rule that reads
+   * other paths updates their messages. Without it, an event validates its own path only.
+   */
+  readonly revalidate?: 'seen';
+};
+
+const entryPath = (entry: CheckEntry) =>
+  (entry.path ?? []).map(key => String(typeof key === 'object' ? key.key : key)).join('.');
+
+/** The paths with no other path below them, after `own`, which stays. */
+const deepest = (own: string, paths: readonly string[]) => {
+  const unique = [...new Set(paths)].filter(path => path !== '' && !isWithin(path, own));
+  return [own, ...unique.filter(path => !unique.some(other => other !== path && isWithin(other, path)))];
+};
 
 /** Field events. It touches an element only in `focus`, `blur` and `register`. */
 export const createEvents = <Values>(
-  context: FormContext<{ readonly onError?: (error: unknown, form: Self, details: EventErrorDetails) => void }>,
+  context: FormContext<EventsOptions>,
   deps: { readonly values: ValuesApi<Values>; readonly status: StatusApi<Values> },
 ): EventsApi<Values> => {
   const refs = new Map<string, HTMLElement>();
@@ -94,8 +118,14 @@ export const createEvents = <Values>(
    */
   const validate = (path: string, event: ValidationEvent, should?: boolean) => {
     const validation = contextInternals(context).validation();
-    if (should ?? (validation.checks as readonly LinkedCheck[]).some(check => check.validates(event))) {
-      validation.run(path, { type: event }).catch((error: unknown) => {
+    const checks = validation.checks as readonly LinkedCheck[];
+    if (should ?? checks.some(check => check.validates(event))) {
+      const seen = () => [
+        ...status.blurred(),
+        ...checks.flatMap(check => check.at('', { nested: true }).map(entryPath)),
+      ];
+      const targets = context.options().revalidate === 'seen' ? deepest(path, seen()) : path;
+      validation.run(targets, { type: event }).catch((error: unknown) => {
         const { onError } = context.options();
         if (!onError) throw error;
         onError(error, context.instance(), { path, event });
@@ -142,6 +172,6 @@ export const events = <Values>(form: Extendable<Values, Needs<Values, 'values' |
   defineExtension(form, {
     name: 'events',
     needs: { api: ['values', 'status'] },
-    options: optionTypes<{ onError: (error: unknown, form: Self, details: EventErrorDetails) => void }>(),
+    options: optionTypes<Required<EventsOptions>>(),
     api: (context, deps) => ({ events: createEvents<Values>(context, deps) }),
   });

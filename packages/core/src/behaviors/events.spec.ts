@@ -24,11 +24,11 @@ const failing = (error: Error): StandardSchemaV1<never> => ({
  * `values`, `status` and `events`, or with `validation` and an `error` check that takes `error` as validators.
  * `onError` is the option of `events`.
  */
-const setup = (error?: CheckValidators<Profile>, onError?: (...args: unknown[]) => void) => {
+const setup = (error?: CheckValidators<Profile>, onError?: (...args: unknown[]) => void, revalidate?: 'seen') => {
   const base = defineForm({ schema: schemaOf<Profile>(), defaultValues }).extend(values);
   const checked = base.extend(validation).extend(check('error')).extend(status).extend(events);
   const plain = base.extend(status).extend(events);
-  const instance = error ? checked.create({ error, onError }) : plain.create();
+  const instance = error ? checked.create({ error, onError, revalidate }) : plain.create();
   const validated = instance as ReturnType<typeof checked.create>;
 
   return {
@@ -236,6 +236,56 @@ describe('requested validation', () => {
     subject.instance.events.change('name', 'a');
 
     expect([subject.instance.values.get('name'), subject.validation.validating]).toEqual(['a', true]);
+  });
+});
+
+describe('revalidate seen', () => {
+  /** `name` is required, and `address.city` must not be the name. */
+  const rules = ({ values }: { values: Profile }) =>
+    reporting(
+      ...(values.name === '' ? [{ message: 'Required', path: ['name'] }] : []),
+      ...(values.name !== '' && values.name === values.address.city ? [{ message: 'Same', path: ['address', 'city'] }] : []),
+    );
+
+  /** Blurs the city, then writes `name` and blurs it, and waits for the runs. */
+  const blurBoth = async (subject: ReturnType<typeof setup>, name: string) => {
+    subject.instance.events.change('address.city', 'Rome');
+    subject.instance.events.blur('address.city');
+    subject.instance.events.change('name', name);
+    subject.instance.events.blur('name');
+    await vi.waitFor(() => expect(subject.validation.validating).toBe(false));
+  };
+
+  it('validates a path that the user left when another path changes', async () => {
+    using subject = setup({ blur: rules }, undefined, 'seen');
+    await blurBoth(subject, 'Rome');
+
+    expect(subject.error.at('address.city').map(entry => entry.message)).toEqual(['Same']);
+  });
+
+  it('clears the entry of a path that has one when the rule passes', async () => {
+    using subject = setup({ blur: rules }, undefined, 'seen');
+    await blurBoth(subject, 'Rome');
+    subject.instance.events.change('name', 'Ada');
+    subject.instance.events.blur('name');
+    await vi.waitFor(() => expect(subject.validation.validating).toBe(false));
+
+    expect(subject.error.at('address.city')).toEqual([]);
+  });
+
+  it('leaves a path that the user did not leave and that has no entry', async () => {
+    using subject = setup({ blur: rules }, undefined, 'seen');
+    subject.instance.events.blur('address.city');
+    await vi.waitFor(() => expect(subject.validation.validating).toBe(false));
+
+    expect(subject.error.at('name')).toEqual([]);
+  });
+
+  it('validates the own path only without the option', async () => {
+    using subject = setup({ blur: rules });
+    await blurBoth(subject, 'Rome');
+
+    expect(subject.error.at('address.city')).toEqual([]);
   });
 });
 

@@ -7,7 +7,6 @@ import {
   optionTypes,
   slots,
   type Extendable,
-  type Path,
   type Needs,
   type SlotFactory,
 } from '@oxform/core';
@@ -24,7 +23,6 @@ import {
   submitSlots,
   validation,
   values,
-  type CheckApi,
   type CheckState,
   type ValidationApi,
 } from '@oxform/core/behaviors';
@@ -62,11 +60,9 @@ const normalize = <Values>(form: Extendable<Values, Needs<Values, 'values'>>) =>
     },
   });
 
-type Checks = { readonly error: CheckApi<Application, 'error'>; readonly warning: CheckApi<Application, 'warning'> };
-
 /**
- * P1: after a run, a known postcode fills the address once, so the user can edit it after. The write discards the
- * runs that are pending on `property`, so a caller that reads `valid` runs again when the values changed.
+ * P1: after a run, a known postcode fills the address once, so the user can edit it after. The write makes the
+ * runs that are pending on `property` stale, and `validation.run` runs them again.
  */
 const postcodeAddress = (form: Extendable<Application, Needs<Application, 'values' | 'validation'>>) =>
   defineExtension(form, {
@@ -80,35 +76,6 @@ const postcodeAddress = (form: Extendable<Application, Needs<Application, 'value
         if (postcode === filledFor || lookup?.status !== 'known') return;
         filledFor = postcode;
         if (values.get('property.address') !== lookup.address) values.set('property.address', lookup.address);
-      });
-      return {};
-    },
-  });
-
-/** The paths whose rules read other paths: a change elsewhere runs them again once the user has seen them. */
-const crossPaths = (values: Application): Path<Application>[] => [
-  'loan.amount',
-  'loan.termYears',
-  'loan.purpose',
-  'deposit.sources',
-  'applicants.1.email',
-  ...values.liabilities.map((_, index) => `liabilities.${index}.owner` as const),
-];
-
-/** L3, L4, A4, C2, D1 and F: an event validates only its own path, so this runs the dependent paths on each change. */
-const dependents = (form: Extendable<Application, Needs<Application, 'values' | 'validation' | 'status'> & Checks>) =>
-  defineExtension(form, {
-    name: 'dependents',
-    needs: { api: ['values', 'validation', 'status', 'error', 'warning'] },
-    api: (_context, { values, validation, status, error, warning }) => {
-      values.onChange((change, { reason }) => {
-        if (reason !== 'input' && reason !== 'array' && reason !== 'reset') return;
-        const seen = crossPaths(values.get()).filter(
-          path =>
-            path !== change.path &&
-            (status.at(path).blurred || error.at(path).length > 0 || warning.at(path).length > 0),
-        );
-        if (seen.length > 0) void validation.run(seen, { type: 'blur' });
       });
       return {};
     },
@@ -209,7 +176,6 @@ export const mortgage = defineForm({ schema: errorSchema, defaultValues: emptyAp
   .extend(reset)
   .extend(submit)
   .extend(postcodeAddress)
-  .extend(dependents)
   .extend(drafts)
   .extend(handles)
   .extend(
@@ -218,6 +184,7 @@ export const mortgage = defineForm({ schema: errorSchema, defaultValues: emptyAp
   .configure({
     error: { blur: errorSchema, submit: errorSchema },
     warning: { blur: warningSchema, submit: warningSchema },
+    revalidate: 'seen',
   });
 
 export type MortgageValidation = ValidationApi<Application>;

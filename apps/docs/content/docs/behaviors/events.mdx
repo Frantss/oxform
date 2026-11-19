@@ -60,13 +60,14 @@ After `onValueChange`, `role` is `'admin'`, dirty and touched, and a `change` ru
 
 ## Adds
 
-| Addition     | Name      | What it is                                                                                                                                                 |
-| ------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Option       | `onError` | `(error, form, { path, event })`: gets a validation run of an event that rejected                                                                          |
-| State key    | None      | The element refs stay in memory                                                                                                                            |
-| Api member   | `events`  | `change(path, updater, options?)`, `replace(path, value, options?)`, `focus(path, options?)`, `blur(path, options?)`, `register(path)`, `unregister(path)` |
-| Slot         | None      | `fieldSlots` and `fieldErrorSlots` call `events`                                                                                                           |
-| Field member | None      | `handles` gives `change`, `focus`, `blur`, `register` and `unregister` on each field handle                                                                |
+| Addition     | Name         | What it is                                                                                                                                                 |
+| ------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Option       | `onError`    | `(error, form, { path, event })`: gets a validation run of an event that rejected                                                                          |
+| Option       | `revalidate` | `'seen'`: an event also validates the paths that the user left or that have an entry                                                                       |
+| State key    | None         | The element refs stay in memory                                                                                                                            |
+| Api member   | `events`     | `change(path, updater, options?)`, `replace(path, value, options?)`, `focus(path, options?)`, `blur(path, options?)`, `register(path)`, `unregister(path)` |
+| Slot         | None         | `fieldSlots` and `fieldErrorSlots` call `events`                                                                                                           |
+| Field member | None         | `handles` gives `change`, `focus`, `blur`, `register` and `unregister` on each field handle                                                                |
 
 | Method    | Writes                           | Marks                                                                                | Validates on |
 | --------- | -------------------------------- | ------------------------------------------------------------------------------------ | ------------ |
@@ -94,7 +95,10 @@ observe a write, use `values.onChange`, where `details.reason` is `'input'` for 
   a block and is not a change: the path is not dirty after it.
 - `options.should` turns off a step: `{ dirty: false }`, `{ touch: false }` or `{ validate: false }`.
   `{ validate: true }` requests the run even when no check has a validator for the event.
-- An event validates only its own path, and only when a check has a validator for the event.
+- An event validates only its own path, and only when a check has a validator for the event. With
+  `revalidate: 'seen'`, the run also holds each path that the user left (blurred) or that has an entry of a check.
+  Use it for a rule that reads other paths, such as two emails that must differ: a change of one email updates the
+  message of the other. A path that the user did not leave and that has no entry stays without a message.
 - `focus` and `blur` move the focus of the registered element. The DOM event that this causes calls the same
   method again, and that second call does nothing.
 - `register(path)` returns a ref callback. `null` keeps the registered element. `unregister(path)` forgets the

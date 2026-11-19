@@ -12,7 +12,13 @@ export type {
 export { check } from '#behaviors/check';
 export type { CheckApi, CheckEntry, CheckOptions, CheckSetMode, CheckState, CheckSugar } from '#behaviors/check';
 export { events } from '#behaviors/events';
-export type { EventErrorDetails, EventsApi, FieldChangeOptions, FieldFocusOptions } from '#behaviors/events';
+export type {
+  EventErrorDetails,
+  EventsApi,
+  EventsOptions,
+  FieldChangeOptions,
+  FieldFocusOptions,
+} from '#behaviors/events';
 export { handles } from '#behaviors/handles';
 export type { ArrayHandle, FieldHandle, FieldState } from '#behaviors/handles';
 export { reset } from '#behaviors/reset';
