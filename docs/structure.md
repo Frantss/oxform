@@ -21,7 +21,6 @@ See [Commands Reference](./commands.md) for navigation commands.
 │   ├── solid/           # Solid 1 example app and browser specs
 │   └── solid-v2/        # Solid 2 example app and browser specs
 ├── docs/                # contributor guides
-├── plans/               # design records of the extension API rebuild
 ├── reports/             # findings log
 ├── scripts/             # root scripts: check-terms.ts, type-coverage.ts
 ├── pnpm-workspace.yaml  # workspace globs and shared dependency catalog
