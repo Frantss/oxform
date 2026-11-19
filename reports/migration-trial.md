@@ -1,4 +1,4 @@
-# Migration guide trial (TK-066)
+# Migration guide trial
 
 ## The trial
 
@@ -20,7 +20,8 @@
 
 ## Gaps and what changed
 
-References are to `plans/extension-api/05-migration-guide.md`. The page has the same text.
+Line references are to the plan copy of the guide, removed in `090f5eb`. The page
+`apps/docs/content/docs/migration/index.mdx` has the same text.
 
 | #   | Gap                                                                | Checked fact                                                                                                                                                                                                            | Change                                                         |
 | --- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |

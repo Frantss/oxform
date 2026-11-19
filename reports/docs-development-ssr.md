@@ -7,7 +7,3 @@
   those boundaries to client rendering. Production preview SSR and subsequent
   development React-page loads did not show this error. It matters for cold
   development-server SSR and hydration verification; the cause is unconfirmed.
-
-- `apps/docs/src/routes/__root.tsx:24` declares a stylesheet link but no favicon.
-  Requests for `/favicon.ico` returned 404 in both development and production
-  preview, adding a resource error to otherwise successful browser checks.
