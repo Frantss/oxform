@@ -27,6 +27,7 @@
     "idPart",
     "Instance",
     "InstanceOf",
+    "isDeepEqual",
     "KeyProp",
     "MaybePromise",
     "Needs",

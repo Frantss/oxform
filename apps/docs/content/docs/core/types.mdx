@@ -1,6 +1,6 @@
 ---
 title: Types and utilities
-description: Read the types of a form back, type paths, and use the get and idPart helpers.
+description: Read the types of a form back, type paths, and use the get, idPart and isDeepEqual helpers.
 type: reference
 entry: ['@oxform/core', '@oxform/core/behaviors', '@oxform/core/presets']
 principles: [type-safe]
@@ -16,7 +16,7 @@ read it back from the form.
 ## Import
 
 ```ts twoslash
-import { get, idPart, type AnyForm, type Form, type InstanceOf, type ValuesOf } from '@oxform/core';
+import { get, idPart, isDeepEqual, type AnyForm, type Form, type InstanceOf, type ValuesOf } from '@oxform/core';
 ```
 
 ## Minimal example
@@ -52,22 +52,26 @@ import type { Path, PathValue } from '@oxform/core';
 export declare function get<Values, const At extends Path<Values>>(values: Values, at: At): PathValue<Values, At>;
 
 export declare function idPart(path: string): string;
+
+export declare function isDeepEqual(left: unknown, right: unknown): boolean;
 ```
 
 ## Parameters
 
-| Function | Name     | Type           | Required | Meaning                                                   |
-| -------- | -------- | -------------- | -------- | --------------------------------------------------------- |
-| `get`    | `values` | `Values`       | Yes      | Plain values, such as the `values` key of the store state |
-| `get`    | `at`     | `Path<Values>` | Yes      | A dotted path: `'members.0.email'`                        |
-| `idPart` | `path`   | `string`       | Yes      | A path to put in an element id                            |
+| Function      | Name            | Type           | Required | Meaning                                                   |
+| ------------- | --------------- | -------------- | -------- | --------------------------------------------------------- |
+| `get`         | `values`        | `Values`       | Yes      | Plain values, such as the `values` key of the store state |
+| `get`         | `at`            | `Path<Values>` | Yes      | A dotted path: `'members.0.email'`                        |
+| `idPart`      | `path`          | `string`       | Yes      | A path to put in an element id                            |
+| `isDeepEqual` | `left`, `right` | `unknown`      | Yes      | Two values to compare                                     |
 
 ## Returns
 
-| Function | Type                    | Meaning                                                                                                                               |
-| -------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `get`    | `PathValue<Values, At>` | The value at the path. Use it in a slot, which reads plain state: `get(state.values, part.key)`                                       |
-| `idPart` | `string`                | Letters and digits stay, a dot becomes `-`, any other character becomes `_<hex code>_`. `'members.0.email'` gives `'members-0-email'` |
+| Function      | Type                    | Meaning                                                                                                                                                                                                          |
+| ------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get`         | `PathValue<Values, At>` | The value at the path. Use it in a slot, which reads plain state: `get(state.values, part.key)`                                                                                                                  |
+| `idPart`      | `string`                | Letters and digits stay, a dot becomes `-`, any other character becomes `_<hex code>_`. `'members.0.email'` gives `'members-0-email'`                                                                            |
+| `isDeepEqual` | `boolean`               | The comparison that core uses for a change. Plain objects and arrays compare by their own keys, dates by their time, maps and sets by their entries. Any other object, such as a `File`, is equal to itself only |
 
 The exported types:
 
@@ -88,6 +92,7 @@ The exported types:
 - A preset is generic in its `Form` parameter, so it keeps the types of the chain that it gets.
 - `get` reads plain values. On an instance, use `form.values.get(path)`.
 - Two different paths never give the same `idPart`.
+- `isDeepEqual` gives `true` for the values that make no change when written. Use it to compare values with the default values or a saved copy.
 - There is no `AnyInstance` type. Use one of the three patterns below.
 
 ### Any form, typed by its instance [#instance-of-any-form]

@@ -1,4 +1,6 @@
 import { getAt } from '#internal/paths';
+
+export { isDeepEqual } from '#internal/paths';
 import type { Path, PathValue } from './path-types';
 
 /** Reads a path from plain values, for example from the state in a slot. */

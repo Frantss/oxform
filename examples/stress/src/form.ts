@@ -3,6 +3,7 @@ import {
   defineForm,
   defineSlots,
   idPart,
+  isDeepEqual,
   optionTypes,
   slots,
   type Extendable,
@@ -54,9 +55,7 @@ const normalize = <Values>(form: Extendable<Values, Needs<Values, 'values'>>) =>
     api: (_context, { values }) => {
       values.intercept(change => {
         const cleaned = clean(change.value, String(change.path).split('.').at(-1) ?? '');
-        return JSON.stringify(cleaned) === JSON.stringify(change.value)
-          ? undefined
-          : { ...change, value: cleaned as never };
+        return isDeepEqual(cleaned, change.value) ? undefined : { ...change, value: cleaned as never };
       });
       return {};
     },

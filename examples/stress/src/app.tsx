@@ -1,3 +1,4 @@
+import { isDeepEqual } from '@oxform/core';
 import { useEffect, useRef, useState } from 'react';
 import { ApplicantsStep } from './applicants-step';
 import { LoanStep } from './loan-step';
@@ -39,7 +40,7 @@ const focusFirstError = () =>
 const DraftStatus = () => {
   const form = useForm();
   const status = useSelector(state => state.draft.status);
-  const unsaved = useSelector(state => JSON.stringify(state.values) !== JSON.stringify(state.draft.saved));
+  const unsaved = useSelector(state => !isDeepEqual(state.values, state.draft.saved));
   const text = { idle: '', saving: 'Saving', saved: 'Saved', failed: 'Not saved' }[status];
   return (
     <aside>
