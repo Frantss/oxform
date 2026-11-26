@@ -4,6 +4,9 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { baseOptions } from '@/lib/layout.shared';
 
 export const Route = createFileRoute('/')({
+  head: () => ({
+    links: [{ rel: 'canonical', href: 'https://oxform.frantss.uy/' }],
+  }),
   component: Home,
 });
 

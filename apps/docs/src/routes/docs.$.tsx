@@ -26,6 +26,21 @@ export const Route = createFileRoute('/docs/$')({
 
     return data;
   },
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return { meta: [{ name: 'robots', content: 'noindex' }] };
+    }
+
+    const canonicalUrl = new URL(loaderData.url, 'https://oxform.frantss.uy').href;
+
+    return {
+      meta: [
+        { title: `${loaderData.title} | Oxform` },
+        ...(loaderData.description ? [{ name: 'description', content: loaderData.description }] : []),
+      ],
+      links: [{ rel: 'canonical', href: canonicalUrl }],
+    };
+  },
 });
 
 const legacyRoots = new Set(['react', 'solid', 'core']);
@@ -38,13 +53,16 @@ const serverLoader = createServerFn({
     const page = source.getPage(slugs);
 
     if (!page) {
-      if (slugs.length === 1 && legacyRoots.has(slugs[0])) throw redirect({ href: '/docs' });
+      if (slugs.length === 1 && legacyRoots.has(slugs[0])) throw redirect({ href: '/docs', statusCode: 301 });
 
       throw notFound();
     }
 
     return {
       path: page.path,
+      url: page.url,
+      title: page.data.title,
+      description: page.data.description,
       markdownUrl: markdownUrlOf(page.url),
       pageTree: await source.serializePageTree(source.getPageTree()),
     };

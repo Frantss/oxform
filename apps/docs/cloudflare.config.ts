@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => ({
     compatibilityDate: '2026-11-06',
     compatibilityFlags: ['nodejs_compat'],
     domains: mode === 'production' ? ['oxform.frantss.uy'] : [],
-    workersDev: true,
+    workersDev: mode !== 'production',
     assets: {
       htmlHandling: 'none',
       notFoundHandling: 'none',

@@ -13,7 +13,10 @@ export const Route = createFileRoute('/playground')({
     </main>
   ),
   validateSearch: playgroundSearch,
-  head: () => ({ meta: [{ title: 'Playground | Oxform' }] }),
+  head: () => ({
+    meta: [{ title: 'Playground | Oxform' }],
+    links: [{ rel: 'canonical', href: 'https://oxform.frantss.uy/playground' }],
+  }),
   component: PlaygroundPage,
 });
 
