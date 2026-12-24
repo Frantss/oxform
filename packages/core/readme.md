@@ -1,6 +1,6 @@
 # @oxform/core
 
-The main APIs, the built-in extensions and the presets of [Oxform](https://github.com/frantss/oxform), a
+The main APIs, the built-in extensions and the presets of [Oxform](https://source.tanstack.com/@frantss/oxform), a
 framework-agnostic form library. A form is a chain of extensions. An adapter renders it.
 
 ## Install

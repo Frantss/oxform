@@ -21,7 +21,7 @@ interface FeatureRecord {
 const appDirectory = join(import.meta.dirname, '..');
 const featuresFile = join(appDirectory, 'data/comparison-features.json');
 const generatedDirectory = join(appDirectory, 'content/docs/generated');
-const sourceBaseUrl = 'https://github.com/frantss/oxform/blob/main/';
+const sourceBaseUrl = 'https://source.tanstack.com/@frantss/oxform/blob/main/';
 const staleAfterDays = 90;
 const millisecondsPerDay = 24 * 60 * 60 * 1000;
 

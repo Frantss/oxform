@@ -21,8 +21,8 @@ export function baseOptions(): BaseLayoutProps {
         active: 'nested-url',
       },
       {
-        text: 'GitHub',
-        url: 'https://github.com/frantss/oxform',
+        text: 'Source',
+        url: 'https://source.tanstack.com/@frantss/oxform',
         icon: <GitFork />,
         external: true,
       },

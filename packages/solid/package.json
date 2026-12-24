@@ -4,6 +4,11 @@
   "description": "Solid bindings for Oxform.",
   "license": "MIT",
   "author": "Frantss <frantss.bongiovanni@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://source.tanstack.com/@frantss/oxform.git",
+    "directory": "packages/solid"
+  },
   "files": [
     "dist"
   ],

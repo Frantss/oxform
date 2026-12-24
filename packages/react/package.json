@@ -4,6 +4,11 @@
   "description": "Oxform is a lean and flexible framework-agnostic form library.",
   "license": "MIT",
   "author": "Frantss <frantss.bongiovanni@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://source.tanstack.com/@frantss/oxform.git",
+    "directory": "packages/react"
+  },
   "files": [
     "dist"
   ],

@@ -1,6 +1,6 @@
 # @oxform/solid
 
-The Solid adapters of [Oxform](https://github.com/frantss/oxform), a framework-agnostic form library. They
+The Solid adapters of [Oxform](https://source.tanstack.com/@frantss/oxform), a framework-agnostic form library. They
 turn the slots of a form into Solid components and hooks. They know no extension.
 
 ## Install

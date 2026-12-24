@@ -80,11 +80,11 @@ See [Testing Patterns](./testing.md) for file placement, assertions and type tes
   `check:type-coverage` fails when an export has no type test, or is missing from
   `tests/types/inventory.json`.
 - `pnpm run check:parity` needs a build. It fails when the built adapters do not export the same names.
-- `pnpm run check:all` runs `check`, `check:terms`, `check:package` and `check:parity`.
+- `pnpm run verify` builds the workspaces, runs static checks and tests, and validates terms, packages, adapter parity and docs.
 
 ## Before Finishing
 
-For code or configuration changes, run `pnpm run build`, `pnpm run check:all` and `pnpm run test`. For a
+For code or configuration changes, run `pnpm run verify`. For a
 change to the docs content, also run `pnpm run docs:build` and `pnpm run docs:check:agents`. Format only the
 files that you changed. Browser-facing changes also need desktop and mobile flow checks and a look at the
 browser console. Report blocked or skipped checks.
@@ -93,6 +93,5 @@ browser console. Report blocked or skipped checks.
 
 - `pnpm run version:add` adds a changeset (interactive).
 - `pnpm run version:bump` applies the changesets to the package versions and changelogs.
-- `pnpm run publish` publishes to npm. `pnpm run prepublish` runs first: `build`, `check:all` and
-  `docs:check:agents`. `@oxform/core`, `@oxform/react` and `@oxform/solid` are versioned together
+- `pnpm run publish` publishes to npm. `pnpm run prepublish` runs first: `verify`. `@oxform/core`, `@oxform/react` and `@oxform/solid` are versioned together
   (`.changeset/config.json`).

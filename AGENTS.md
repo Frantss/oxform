@@ -1,67 +1,6 @@
-# Agents
+# oxform
 
-## Coding standards
-
-1. **YAGNI**: Do not build it until it is needed.
-2. **DIE**: Extract duplicated patterns when a shared implementation simplifies maintenance.
-3. **KISS**: Build the obvious solution first. Optimize when measurements or explicit requirements show a need.
-4. **SOLID**: Check your solutions against the 5 SOLID principles.
-5. **Delete aggressively**: Remove code that you can verify is unused or unnecessary for required behavior. Aim for simplicity.
-6. **The Boy Scout Rule**: Refactor as needed. If the refactor is out of scope, report the opportunity.
-7. **Semantic naming**: Use self-documenting names. Prefer descriptive, unambiguous names over abbreviated names.
-8. When these coding standards conflict, prefer the simplest approach. Justify added complexity in terms of task requirements or project constraints.
-
-## Communicating
-
-- Use clear English guided by ASD-STE100.
-- Avoid preamble.
-- Start each response with a direct answer to the user's request.
-- End each response with brief **Goal**, **Done**, **Next**, and **Needs you**. Drop each if nothing to show.
-
-## Autonomy
-
-- Weigh blast radius. After approval, proceed with small, reversible changes. Present a proposal before requesting approval for architectural or cross-cutting changes.
-- Request approval before running any action with side effects.
-- After approval, fix encountered bugs directly related to your work and report the fixes afterwards. Apply the same proposal requirement to architectural or cross-cutting bug fixes.
-
-## Orchestration
-
-- Before starting or resuming project work, read [ORCHESTRATION.md](ORCHESTRATION.md).
-
-## Proposing solutions
-
-- Propose at least two viable approaches.
-- For each viable approach, state how the change can be verified once implemented.
-- For each viable approach, state the **risks** it poses and how to mitigate them.
-- Briefly state rejected approaches.
-- When only one viable approach exists, present that approach without manufacturing alternatives. Still explain verification and risks, and check the approach against our coding standards.
-- Check your proposal against our [coding standards](#coding-standards).
-
-## Before changing code
-
-- Read the relevant module documentation and code.
-- Identify the intended behavior and constraints that must remain as is.
-
-## Before reporting completion
-
-- If code was written, check it against our [coding standards](#coding-standards).
-- Run checks proportional to the change. Report their results and explain any skipped checks.
-- Collect evidence of the changed behavior and identify any remaining limitations.
-- Apply the [documentation rules](#writing-documentation) to the change.
-
-## Writing documentation
-
-- Create or change documentation only when the user explicitly asks for it.
-- Include only what enables that task. Keep implementation summaries, test inventories, and run results in the task report unless needed for continued use or maintenance.
-- Prefer updating the relevant existing document. Keep each fact in one place and avoid restating details already clear from code or configuration.
-- Remove obsolete or redundant text in documentation you touch.
-
-## Git & GitHub
-
-- Use conventional commits (`feat:`, `chore:`, `docs:`, ...).
-- Keep the commit's subject on one line.
-- When committing, give each commit one purpose. Include the implementation, tests, and documentation required for that purpose. Put independent changes in separate commits.
-- When both tools support the operation, prefer `gh` over `git`.
+Read [the Home Repo instructions](../AGENTS.md) first. For a standalone checkout, use [frantss/oss](https://source.tanstack.com/@frantss/oss/blob/main/AGENTS.md).
 
 ## Oxform-specific guidance
 
@@ -112,7 +51,7 @@ Vite+ (`vp`); lint and formatting use Oxlint and Oxfmt, not ESLint or Prettier.
 pnpm run build           # build all workspaces
 pnpm run build:dev       # watch mode
 pnpm run check:types     # type-check all workspaces
-pnpm run check:all       # lint, format, types, terms, package validation, and adapter parity
+pnpm run verify          # build, check, test and validate packages and docs
 pnpm run test            # run core, React, Solid, and all example tests once
 pnpm run fix:all         # auto-fix lint and format
 pnpm run fix:format AGENTS.md  # format a specific file
@@ -128,8 +67,7 @@ pnpm --dir examples/react run dev
 
 ### Validation
 
-- For code or configuration changes, run `pnpm run build`, `pnpm run check:all`,
-  and `pnpm run test`, unless a command is irrelevant or blocked. Build before
+- For code or configuration changes, run `pnpm run verify`, unless a command is irrelevant or blocked. Build before
   package validation so it can inspect the generated exports.
 - For a change to documentation content, also run `pnpm run docs:build` and
   `pnpm run docs:check:agents`. Run `pnpm run check:terms` for any document or code.

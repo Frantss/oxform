@@ -1,6 +1,6 @@
 # @oxform/react
 
-The React adapter of [Oxform](https://github.com/frantss/oxform), a framework-agnostic form library. It
+The React adapter of [Oxform](https://source.tanstack.com/@frantss/oxform), a framework-agnostic form library. It
 turns the slots of a form into React components and hooks. It knows no extension.
 
 ## Install

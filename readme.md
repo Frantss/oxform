@@ -67,7 +67,7 @@ The packages are ESM only. An adapter lists `@oxform/core` as a peer dependency.
 - Examples: [`examples/`](./examples) (React, Solid 1, Solid 2 and the shared kit). The docs
   [playground](./apps/docs/README.md#playground) runs them.
 - Contributors: [`AGENTS.md`](./AGENTS.md) and the guides in [`docs/`](./docs).
-- Source: [github.com/frantss/oxform](https://github.com/frantss/oxform).
+- Source: [source.tanstack.com/@frantss/oxform](https://source.tanstack.com/@frantss/oxform).
 
 ## License
 
