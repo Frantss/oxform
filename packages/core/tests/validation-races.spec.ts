@@ -56,6 +56,25 @@ describe('validation lanes and races', () => {
     expect([valid, subject.instance.error.at('email'), subject.instance.status.form.validating]).toEqual([false, [], false]);
   });
 
+  it('end a run that waits for a newer run when the form resets: it does not run again', async () => {
+    const [older, newer] = [deferred(issue), deferred(issue)];
+    const queue = [older, newer];
+    let started = 0;
+    const instance = defineForm({ schema: schemaOf<Login>(), defaultValues: { email: '', password: '' } })
+      .extend(standard)
+      .create({ error: { blur: () => (queue[started++] ?? newer).schema } });
+    const waiting = instance.validation.run('email', { type: 'blur' });
+    const replacement = instance.validation.run('email', { type: 'blur' });
+    older.release();
+    await settled();
+    instance.reset.all();
+    newer.release();
+    const results = await Promise.all([waiting, replacement]);
+
+    expect([results.map(([valid]) => valid), started, instance.error.at('email')]).toEqual([[false, false], 2, []]);
+    instance.destroy();
+  });
+
   it('abort a submit when a value changes during its validation', async () => {
     using subject = setup();
     const submitting = subject.instance.submit.run();

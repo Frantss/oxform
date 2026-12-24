@@ -227,12 +227,13 @@ export const createValidation = <Values, Checks extends string = string>(
         const { run, result } = runOnce(targets, options);
         const outcome = await result;
         if (!isDiscarded(outcome)) return outcome;
-        if (run.ended) break;
-        for (let next = run.successor; next; next = next.successor) {
+        let { ended } = run;
+        for (let next = run.successor; next && !ended; next = next.successor) {
           const replaced = await next.settled;
           if (replaced && !isDiscarded(replaced)) return replaced as typeof outcome;
+          ended = next.ended;
         }
-        if (attempt === MAXIMUM_ATTEMPTS) break;
+        if (ended || attempt === MAXIMUM_ATTEMPTS) break;
       }
       return [false, emptyIssues() as unknown as IssuesByCheck<Checks>] as const;
     },
