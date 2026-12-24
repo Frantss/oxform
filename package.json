@@ -32,7 +32,13 @@
     "prepare": "lefthook install",
     "test:coverage": "vp run @oxform/core#test:coverage",
     "check:parity": "vp run @oxform/adapter-parity#check:parity",
-    "check:terms": "node scripts/check-terms.ts"
+    "check:terms": "node scripts/check-terms.ts",
+    "bench": "vp run @oxform/core#build && node --expose-gc bench/benchmark.ts",
+    "bench:bundle": "vp run @oxform/core#build && vp run @oxform/react#build && vp run @oxform/solid#build && node bench/bundle.ts",
+    "bench:browser": "vp run @oxform/core#build && vp run @oxform/react#build && vp run @oxform/solid#build && node bench/browser.ts",
+    "bench:types": "vp run @oxform/core#build && vp run @oxform/react#build && node bench/types.ts",
+    "bench:all": "vp run @oxform/core#build && vp run @oxform/react#build && vp run @oxform/solid#build && node --expose-gc bench/run.ts",
+    "bench:graph": "node bench/graph.ts"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

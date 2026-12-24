@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "emitDeclarationOnly": false,
+    "declaration": false,
+    "jsx": "react-jsx",
+    "paths": {
+      "@oxform/core": ["../packages/core/dist/index.d.ts"],
+      "@oxform/core/behaviors": ["../packages/core/dist/behaviors.d.ts"],
+      "@oxform/core/presets": ["../packages/core/dist/presets.d.ts"],
+      "@oxform/core/adapter": ["../packages/core/dist/adapter.d.ts"],
+      "@oxform/react": ["../packages/react/dist/index.d.ts"],
+      "@standard-schema/spec": ["../packages/core/node_modules/@standard-schema/spec/dist/index.d.ts"],
+      "react": ["../packages/react/node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": ["../packages/react/node_modules/@types/react/jsx-runtime.d.ts"]
+    }
+  },
+  "include": ["./**/*.ts"]
+}

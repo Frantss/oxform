@@ -1,0 +1,413 @@
+{
+  "meta": {
+    "timestamp": "2026-12-23T21:11:58.318Z",
+    "commit": "0bd907a",
+    "branch": "codex/close-stress-gaps",
+    "dirty": true,
+    "node": "v26.13.1",
+    "os": "darwin 25.6.0",
+    "cpu": "Apple M2 Pro",
+    "browser": "156.0.8078.4"
+  },
+  "bundle": [
+    {
+      "name": "@oxform/core (minimal: values)",
+      "category": "Core",
+      "withDeps": {
+        "raw": 12968,
+        "gzip": 4373,
+        "brotli": 3966
+      },
+      "oxformOnly": {
+        "raw": 6784,
+        "gzip": 2532,
+        "brotli": 2286
+      }
+    },
+    {
+      "name": "@oxform/core (sign-in chain)",
+      "category": "Core",
+      "withDeps": {
+        "raw": 30566,
+        "gzip": 9545,
+        "brotli": 8633
+      },
+      "oxformOnly": {
+        "raw": 24344,
+        "gzip": 7750,
+        "brotli": 6989
+      }
+    },
+    {
+      "name": "@oxform/core (standard preset)",
+      "category": "Core",
+      "withDeps": {
+        "raw": 37001,
+        "gzip": 11241,
+        "brotli": 10127
+      },
+      "oxformOnly": {
+        "raw": 30777,
+        "gzip": 9486,
+        "brotli": 8519
+      }
+    },
+    {
+      "name": "@oxform/react + sign-in chain",
+      "category": "Adapters",
+      "withDeps": {
+        "raw": 43266,
+        "gzip": 13197,
+        "brotli": 11750
+      },
+      "oxformOnly": {
+        "raw": 29351,
+        "gzip": 9495,
+        "brotli": 8533
+      }
+    },
+    {
+      "name": "@oxform/react + standard preset",
+      "category": "Adapters",
+      "withDeps": {
+        "raw": 49606,
+        "gzip": 14886,
+        "brotli": 13214
+      },
+      "oxformOnly": {
+        "raw": 35691,
+        "gzip": 11141,
+        "brotli": 9995
+      }
+    },
+    {
+      "name": "@oxform/solid (v1) + standard preset",
+      "category": "Adapters",
+      "withDeps": {
+        "raw": 42371,
+        "gzip": 13010,
+        "brotli": 11699
+      },
+      "oxformOnly": {
+        "raw": 36141,
+        "gzip": 11178,
+        "brotli": 10037
+      }
+    },
+    {
+      "name": "@oxform/solid/v2 + standard preset",
+      "category": "Adapters",
+      "withDeps": {
+        "raw": 42845,
+        "gzip": 13134,
+        "brotli": 11808
+      },
+      "oxformOnly": {
+        "raw": 36613,
+        "gzip": 11313,
+        "brotli": 10169
+      }
+    }
+  ],
+  "core": {
+    "benchmarks": [
+      {
+        "suite": "1. Instantiation",
+        "name": "create: sign-in (5 fields, lean)",
+        "opsPerSec": 23188.335424311103,
+        "avgUs": 43.125130877293614,
+        "iterations": 6976
+      },
+      {
+        "suite": "1. Instantiation",
+        "name": "create: sign-in (5 fields, standard)",
+        "opsPerSec": 13310.04783598842,
+        "avgUs": 75.1312100694444,
+        "iterations": 4032
+      },
+      {
+        "suite": "1. Instantiation",
+        "name": "create: nested-50 (standard)",
+        "opsPerSec": 3089.8558402009016,
+        "avgUs": 323.63969444444376,
+        "iterations": 936
+      },
+      {
+        "suite": "1. Instantiation",
+        "name": "create: list-500 (standard)",
+        "opsPerSec": 50.589639480237864,
+        "avgUs": 19766.893187500104,
+        "iterations": 16
+      },
+      {
+        "suite": "2. Writes & Status Derivation",
+        "name": "values.set: nested-50 (values only)",
+        "opsPerSec": 2176609.8856648654,
+        "avgUs": 0.4594300552368119,
+        "iterations": 655360
+      },
+      {
+        "suite": "2. Writes & Status Derivation",
+        "name": "values.set: nested-50 (standard, subscribed)",
+        "opsPerSec": 24167.706552685722,
+        "avgUs": 41.37752987938657,
+        "iterations": 7296
+      },
+      {
+        "suite": "2. Writes & Status Derivation",
+        "name": "values.set: list-500 (values only, subscribed)",
+        "opsPerSec": 1197258.7011429085,
+        "avgUs": 0.8352413718483696,
+        "iterations": 360448
+      },
+      {
+        "suite": "2. Writes & Status Derivation",
+        "name": "values.set: list-500 (standard, subscribed)",
+        "opsPerSec": 362.4971961253784,
+        "avgUs": 2758.6420272727455,
+        "iterations": 110
+      },
+      {
+        "suite": "3. Events & Replace",
+        "name": "events.change: sign-in (5 fields, subscribed)",
+        "opsPerSec": 136833.66961107185,
+        "avgUs": 7.308142819251595,
+        "iterations": 41472
+      },
+      {
+        "suite": "3. Events & Replace",
+        "name": "events.change: nested-50 (standard, subscribed)",
+        "opsPerSec": 11902.623824159416,
+        "avgUs": 84.01508900669822,
+        "iterations": 3584
+      },
+      {
+        "suite": "3. Events & Replace",
+        "name": "events.change: list-500 (standard, subscribed)",
+        "opsPerSec": 168.25109936588024,
+        "avgUs": 5943.497568627422,
+        "iterations": 51
+      },
+      {
+        "suite": "3. Events & Replace",
+        "name": "events.replace: union block (subscribed)",
+        "opsPerSec": 58770.22173152326,
+        "avgUs": 17.015419893568623,
+        "iterations": 17664
+      },
+      {
+        "suite": "4. Arrays",
+        "name": "arrays.append+remove: list-50 (subscribed)",
+        "opsPerSec": 718.4291427056394,
+        "avgUs": 1391.925717592623,
+        "iterations": 216
+      },
+      {
+        "suite": "4. Arrays",
+        "name": "arrays.move: list-50 (0 -> last, subscribed)",
+        "opsPerSec": 1088.9837471200763,
+        "avgUs": 918.2873506097749,
+        "iterations": 328
+      },
+      {
+        "suite": "4. Arrays",
+        "name": "arrays.append+remove: list-500 (subscribed)",
+        "opsPerSec": 55.84729397143991,
+        "avgUs": 17905.970529411796,
+        "iterations": 17
+      },
+      {
+        "suite": "4. Arrays",
+        "name": "arrays.move: list-500 (0 -> last, subscribed)",
+        "opsPerSec": 81.10808832080397,
+        "avgUs": 12329.226599999929,
+        "iterations": 25
+      },
+      {
+        "suite": "5. Validation",
+        "name": "validation.run: sign-in (5 fields, sync)",
+        "opsPerSec": 501170.718356065,
+        "avgUs": 1.9953280656144274,
+        "iterations": 151552
+      },
+      {
+        "suite": "5. Validation",
+        "name": "validation.run: nested-50 (sync)",
+        "opsPerSec": 480467.8172017901,
+        "avgUs": 2.081304853723456,
+        "iterations": 144384
+      },
+      {
+        "suite": "5. Validation",
+        "name": "validation.run: nested-50 (async)",
+        "opsPerSec": 714647.1279093258,
+        "avgUs": 1.3992919875372112,
+        "iterations": 215040
+      },
+      {
+        "suite": "5. Validation",
+        "name": "events.change + revalidate:seen (nested-50)",
+        "opsPerSec": 203905.53235900155,
+        "avgUs": 4.904231819661338,
+        "iterations": 61440
+      },
+      {
+        "suite": "5. Validation",
+        "name": "validation.run: list-500 (sync)",
+        "opsPerSec": 470878.97508648847,
+        "avgUs": 2.123687938745461,
+        "iterations": 141312
+      }
+    ],
+    "memory": {
+      "instanceCount": 500,
+      "heapBeforeBytes": 51910768,
+      "heapLiveBytes": 65467552,
+      "heapAfterDestroyBytes": 51664560,
+      "bytesPerLiveInstance": 27114,
+      "retainedBytesAfterDestroy": -246208
+    }
+  },
+  "browser": {
+    "browserVersion": "156.0.8078.4",
+    "benchmarks": [
+      {
+        "suite": "Browser — React 19",
+        "name": "browser(react): mount nested-50",
+        "samples": 10,
+        "medianMs": 1.600000023841858,
+        "p95Ms": 3.300000011920929,
+        "iqrMs": 0.5999999642372131,
+        "rsdPct": 35.42238042976989,
+        "opsPerSec": 624.9999906867744
+      },
+      {
+        "suite": "Browser — React 19",
+        "name": "browser(react): keystroke nested-50",
+        "samples": 25,
+        "medianMs": 0.30000001192092896,
+        "p95Ms": 0.5,
+        "iqrMs": 0.19999998807907104,
+        "rsdPct": 45.23809559377422,
+        "opsPerSec": 3333.3332008785724
+      },
+      {
+        "suite": "Browser — React 19",
+        "name": "browser(react): mount list-500",
+        "samples": 5,
+        "medianMs": 23,
+        "p95Ms": 23.900000035762787,
+        "iqrMs": 0.5999999642372131,
+        "rsdPct": 1.8886984534522617,
+        "opsPerSec": 43.47826086956522
+      },
+      {
+        "suite": "Browser — React 19",
+        "name": "browser(react): keystroke list-500",
+        "samples": 15,
+        "medianMs": 11,
+        "p95Ms": 16.600000023841858,
+        "iqrMs": 1.4999999403953552,
+        "rsdPct": 14.115802271869466,
+        "opsPerSec": 90.9090909090909
+      },
+      {
+        "suite": "Browser — React 19",
+        "name": "browser(react): remove row 0 (list-500)",
+        "samples": 10,
+        "medianMs": 18.250000029802322,
+        "p95Ms": 22.099999964237213,
+        "iqrMs": 0.800000011920929,
+        "rsdPct": 7.48065673699962,
+        "opsPerSec": 54.794520458465534
+      },
+      {
+        "suite": "Browser — Solid 1",
+        "name": "browser(solid): mount nested-50",
+        "samples": 10,
+        "medianMs": 1.75,
+        "p95Ms": 2.199999988079071,
+        "iqrMs": 0.3999999761581421,
+        "rsdPct": 12.849161588165872,
+        "opsPerSec": 571.4285714285714
+      },
+      {
+        "suite": "Browser — Solid 1",
+        "name": "browser(solid): keystroke nested-50",
+        "samples": 25,
+        "medianMs": 0.30000001192092896,
+        "p95Ms": 0.5,
+        "iqrMs": 5.960464477539063e-8,
+        "rsdPct": 27.9508490523485,
+        "opsPerSec": 3333.3332008785724
+      },
+      {
+        "suite": "Browser — Solid 1",
+        "name": "browser(solid): mount list-500",
+        "samples": 5,
+        "medianMs": 27.900000035762787,
+        "p95Ms": 41.19999998807907,
+        "iqrMs": 1.5,
+        "rsdPct": 17.602553425676973,
+        "opsPerSec": 35.842293860866654
+      },
+      {
+        "suite": "Browser — Solid 1",
+        "name": "browser(solid): keystroke list-500",
+        "samples": 15,
+        "medianMs": 6.699999988079071,
+        "p95Ms": 8.399999976158142,
+        "iqrMs": 1.2999999523162842,
+        "rsdPct": 10.516605069494963,
+        "opsPerSec": 149.25373160884226
+      },
+      {
+        "suite": "Browser — Solid 1",
+        "name": "browser(solid): remove row 0 (list-500)",
+        "samples": 10,
+        "medianMs": 25.05000001192093,
+        "p95Ms": 26.30000001192093,
+        "iqrMs": 2.0000000596046448,
+        "rsdPct": 5.090802142408813,
+        "opsPerSec": 39.9201596616413
+      }
+    ],
+    "renderCountInvariant": {
+      "framework": "react",
+      "editedField": "s2.f5",
+      "editedFieldRenders": 1,
+      "siblingFieldsChecked": 49,
+      "siblingFieldsRendered": 0,
+      "passed": true
+    }
+  },
+  "types": [
+    {
+      "name": "small (5-field sign-in + react)",
+      "runs": 3,
+      "medianCheckMs": 11,
+      "medianTotalMs": 39,
+      "instantiations": 17989,
+      "types": 5662,
+      "memoryKb": 39107
+    },
+    {
+      "name": "nested-50 (50-field standard + react)",
+      "runs": 3,
+      "medianCheckMs": 27,
+      "medianTotalMs": 58,
+      "instantiations": 50543,
+      "types": 6288,
+      "memoryKb": 39381
+    },
+    {
+      "name": "complex (arrays + scopes + union + warning + react)",
+      "runs": 3,
+      "medianCheckMs": 21,
+      "medianTotalMs": 53,
+      "instantiations": 30359,
+      "types": 6897,
+      "memoryKb": 39658
+    }
+  ]
+}
