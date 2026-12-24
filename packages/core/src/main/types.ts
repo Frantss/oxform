@@ -19,7 +19,9 @@ export interface OptionTypes<Options> {
 }
 
 /** The option names that `Next` declares and `Options` already has. */
-type ClashingOptions<Options, Next> = keyof Next & keyof Options & string;
+type ClashingOptions<Options, Next> =
+  | Extract<keyof Next, keyof Options & string>
+  | (keyof Next & Extract<keyof Options, string>);
 
 /**
  * What `extend` returns for an extension that declares an option the form already has. It has no form member, so

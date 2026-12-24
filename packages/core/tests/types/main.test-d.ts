@@ -207,6 +207,12 @@ describe('optionTypes, OptionTypes', () => {
     form.extend(limitedAgain).create();
   });
 
+  it('detects a clash when the extension accepts every string key', () => {
+    const indexed = <Values>(input: Extendable<Values>) =>
+      defineExtension(input, { name: 'indexed', options: optionTypes<Record<string, number>>(), api: () => ({}) });
+    expectTypeOf(form.extend(indexed).error).toExtend<string>();
+  });
+
   it('rejects an option that every form has', () => {
     // @ts-expect-error The option "id" is declared twice.
     login.extend(withId).create();
