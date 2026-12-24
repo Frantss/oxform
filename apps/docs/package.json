@@ -11,7 +11,7 @@
     "playground:build": "vp run example-oxform-react#build && vp run example-oxform-solid#build && vp run example-oxform-solid-v2#build",
     "preview": "vp preview",
     "deploy": "pnpm run build && cf deploy --prebuilt --mode production",
-    "check:types": "fumadocs-mdx && tsc --noEmit",
+    "check:types": "fumadocs-mdx && tsrs --noEmit",
     "postinstall": "pnpm run comparison:generate && fumadocs-mdx",
     "check:agents": "node scripts/check-agents.ts"
   },
@@ -46,6 +46,7 @@
     "example-oxform-solid": "workspace:*",
     "example-oxform-solid-v2": "workspace:*",
     "tailwindcss": "^4.3.3",
+    "tsrs": "catalog:",
     "typescript": "^7.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",

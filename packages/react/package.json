@@ -31,10 +31,10 @@
     "build": "vp pack",
     "test": "vp test && vp test --config vite.ssr.config.ts",
     "test:dev": "vp test --watch",
-    "check:types": "vp exec tsc --noEmit && vp exec tsc --noEmit -p tests/types",
+    "check:types": "tsrs --noEmit && tsrs --noEmit -p tests/types",
     "check:package": "publint --strict && attw --pack --no-emoji --profile esm-only && pnpm run check:types:dist && pnpm run check:type-coverage && pnpm run check:client-directive",
     "test:ssr": "vp test --config vite.ssr.config.ts",
-    "check:types:dist": "vp exec tsc --noEmit -p tests/types/tsconfig.dist.json",
+    "check:types:dist": "tsrs --noEmit -p tests/types/tsconfig.dist.json",
     "check:type-coverage": "node scripts/check-type-coverage.ts",
     "check:client-directive": "node scripts/check-client-directive.ts"
   },
@@ -53,6 +53,7 @@
     "publint": "^0.3.25",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "tsrs": "catalog:",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {

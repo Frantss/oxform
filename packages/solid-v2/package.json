@@ -24,9 +24,9 @@
     "build": "vp pack",
     "test": "vp test && vp test --config vite.ssr.config.ts",
     "test:dev": "vp test --watch",
-    "check:types": "vp exec tsc --noEmit && vp exec tsc --noEmit -p tests/types",
+    "check:types": "tsrs --noEmit && tsrs --noEmit -p tests/types",
     "test:ssr": "vp test --config vite.ssr.config.ts",
-    "check:types:dist": "vp exec tsc --noEmit -p tests/types/tsconfig.dist.json",
+    "check:types:dist": "tsrs --noEmit -p tests/types/tsconfig.dist.json",
     "check:type-coverage": "node scripts/check-type-coverage.ts"
   },
   "devDependencies": {
@@ -38,6 +38,7 @@
     "@standard-schema/spec": "^1.1.0",
     "@types/node": "26.6.5",
     "solid-js": "2.0.0-rc.19",
+    "tsrs": "catalog:",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {

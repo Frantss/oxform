@@ -48,8 +48,8 @@
     "test": "vp test --project unit --project integration",
     "test:coverage": "vp test --project unit --coverage.enabled",
     "test:dev": "vp test --project unit --project integration --watch",
-    "check:types": "vp exec tsc --noEmit && vp exec tsc --noEmit -p scripts && vp exec tsc --noEmit -p tests/types",
-    "check:types:dist": "vp exec tsc --noEmit -p tests/types/tsconfig.dist.json",
+    "check:types": "tsrs --noEmit && tsrs --noEmit -p scripts && tsrs --noEmit -p tests/types",
+    "check:types:dist": "tsrs --noEmit -p tests/types/tsconfig.dist.json",
     "check:type-coverage": "node scripts/check-type-coverage.ts",
     "check:package": "publint --strict && attw --pack --no-emoji --profile esm-only && pnpm run check:types:dist && pnpm run check:type-coverage"
   },
@@ -61,6 +61,7 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@types/node": "26.6.5",
     "publint": "^0.3.25",
+    "tsrs": "catalog:",
     "typescript": "^7.0.2",
     "zod": "^4.6.7"
   }
