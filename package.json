@@ -29,6 +29,7 @@
     "publish": "changeset publish",
     "prepublish": "pnpm run verify",
     "prepare": "lefthook install",
+    "test:packed": "sh scripts/test-packed.sh",
     "test:coverage": "vp run @oxform/core#test:coverage",
     "check:parity": "vp run @oxform/adapter-parity#check:parity",
     "check:terms": "node scripts/check-terms.ts",
