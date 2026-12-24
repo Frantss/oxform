@@ -1,4 +1,4 @@
-# Fast checks on the staged files. CI runs the full checks (.github/workflows/ci.yml).
+# Fast checks on the staged files. CI runs the full checks (.source/workflows/ci.ts).
 pre-commit:
   parallel: true
   jobs:
