@@ -46,6 +46,7 @@
   "scripts": {
     "build": "vp pack",
     "test": "vp test --project unit --project integration",
+    "test:integration": "vp test --project integration",
     "test:coverage": "vp test --project unit --coverage.enabled",
     "test:dev": "vp test --project unit --project integration --watch",
     "check:types": "tsrs --noEmit && tsrs --noEmit -p scripts && tsrs --noEmit -p tests/types",

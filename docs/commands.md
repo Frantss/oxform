@@ -1,10 +1,11 @@
 # Commands Reference
 
 Run commands from the repository root unless noted otherwise. Use the pnpm version in `package.json`
-(`12.15.0`). Node must satisfy `^22.18.0 || ^24.11.0 || >=26.0.0`. Root scripts use Vite+ (`vp`).
+(`12.15.0`). Node must satisfy `^22.18.0 || ^24.11.0 || >=26.0.0`. Use `.node-version` to match CI. Root scripts use Vite+ (`vp`).
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
+pnpm exec playwright install --only-shell chromium
 ```
 
 - Use `pnpm --filter <package_name> run <script>` or `pnpm --dir <path> run <script>` to run a script in one
@@ -64,8 +65,8 @@ See [Testing Patterns](./testing.md) for file placement, assertions and type tes
 - `pnpm run check:rules` lints with Oxlint, type-aware. `pnpm run fix:rules` applies fixes.
 - `pnpm run check:format` checks formatting with Oxfmt. `pnpm run fix:format <files>` formats the files that
   you pass. With no path it formats the whole repository.
-- `pnpm run check:types` type-checks every workspace. A package runs `tsc --noEmit` on its source and on its
-  type tests (`tests/types`).
+- `pnpm run check:types` type-checks every workspace. Packages use `tsrs --noEmit` for source and type tests.
+  The example kit and the React and Solid examples use `tsc --noEmit` because `tsrs` loses the form chain types.
 - `pnpm run check` runs the three checks above.
 - `pnpm run fix:all` fixes lint and format across the repository. Use it only when that scope is intended,
   and inspect the diff afterward.
@@ -80,7 +81,9 @@ See [Testing Patterns](./testing.md) for file placement, assertions and type tes
   `check:type-coverage` fails when an export has no type test, or is missing from
   `tests/types/inventory.json`.
 - `pnpm run check:parity` needs a build. It fails when the built adapters do not export the same names.
-- `pnpm run verify` builds the workspaces, runs static checks and tests, and validates terms, packages, adapter parity and docs.
+- `pnpm run test:packed` installs the built tarballs in temporary npm projects and checks imports and types with React and both Solid versions.
+- `pnpm run test:e2e` runs the stress example in Chromium on port 5190.
+- `pnpm run verify` builds the workspaces first. It runs core units with coverage, integration tests, adapters, examples and the stress suite. It also checks formatting, lint, types, terms, packages, adapter parity and docs. After a successful build, it reports all failing checks together.
 
 ## Before Finishing
 

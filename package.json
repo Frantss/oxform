@@ -15,7 +15,7 @@
     "docs:preview": "vp run @oxform/docs#preview",
     "docs:deploy": "vp run @oxform/docs#deploy",
     "docs:check:agents": "vp run @oxform/docs#check:agents",
-    "test": "vp run @oxform/core#test && vp run @oxform/adapter-parity#test && vp run @oxform/react#test && vp run @oxform/solid#test && vp run example-oxform-kit#test && vp run example-oxform-react#test && vp run example-oxform-solid#test && vp run example-oxform-solid-v2#test",
+    "test": "vp run @oxform/core#test && pnpm run test:adapters && pnpm run test:examples",
     "check:package": "vp run @oxform/core#check:package && vp run @oxform/react#check:package && vp run @oxform/solid#check:package",
     "check:types": "vp run -r check:types",
     "check:rules": "vp lint --type-aware",
@@ -39,7 +39,11 @@
     "bench:types": "vp run @oxform/core#build && vp run @oxform/react#build && node bench/types.ts",
     "bench:all": "vp run @oxform/core#build && vp run @oxform/react#build && vp run @oxform/solid#build && node --expose-gc bench/run.ts",
     "bench:graph": "node bench/graph.ts",
-    "verify": "pnpm run build && pnpm run check && pnpm run test && pnpm run check:package && pnpm run check:terms && pnpm run check:parity && pnpm run docs:check:agents"
+    "verify": "sh scripts/verify.sh",
+    "test:adapters": "vp run @oxform/adapter-parity#test && vp run @oxform/react#test && vp run @oxform/solid#test",
+    "test:examples": "vp run example-oxform-kit#test && vp run example-oxform-react#test && vp run example-oxform-solid#test && vp run example-oxform-solid-v2#test",
+    "test:e2e": "pnpm --dir examples/stress run test:e2e --workers=2 --reporter=dot",
+    "test:integration": "vp run @oxform/core#test:integration"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
