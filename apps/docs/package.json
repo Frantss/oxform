@@ -47,8 +47,8 @@
     "example-oxform-solid-v2": "workspace:*",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-    "vite-plus": "catalog:oxform",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
     "yaml": "^2.9.1"
   },
   "engines": {

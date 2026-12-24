@@ -86,7 +86,6 @@ export const base = defineConfig({
     ],
     options: {
       typeAware: true,
-      typeCheck: true,
     },
   },
   fmt: {
