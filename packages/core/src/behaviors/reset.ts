@@ -8,7 +8,7 @@ import { statusInternals, type FormStatusDefaults, type StatusApi } from './stat
 import type { ValuesApi } from './values';
 
 export interface ResetOptions<Values> {
-  /** The values to start from. The default values of the form do not change. */
+  /** The values to start from. The default values of the form do not change: see `rebase`. */
   readonly values?: Values;
   /** Overrides of the form status after the reset. */
   readonly status?: FormStatusDefaults;
@@ -27,6 +27,11 @@ export interface ResetApi<Values> {
   all(options?: ResetOptions<Values>): void;
   /** Restores one subtree: its value, its field state and its entries. It takes no status and no `keep` (01-public-api.md, 8). */
   at<At extends Path<Values>>(path: At, options?: { readonly value?: PathValue<Values, At> }): void;
+  /**
+   * Makes `values` the default values, for example after a save. A later reset, `reset.at`, the default values of
+   * the field handles and the `default` flags of the status use them. It writes no value and keeps the status.
+   */
+  rebase(values: Values): void;
 }
 
 /** What `reset` reads of a check through the validation link. */
@@ -47,7 +52,7 @@ export const createReset = <Values>(
 
   return {
     all({ values, status: override, keep = {} } = {}) {
-      deps.values.set('' as never, (values ?? context.options().defaultValues) as never, { reason: 'reset' });
+      deps.values.set('' as never, (values ?? status.defaultValues()) as never, { reason: 'reset' });
       // A reset to equal values writes nothing, so it discards the pending runs itself.
       contextInternals(context).validation().discard();
       status.reset({ status: override, keepFields: keep.fields });
@@ -56,12 +61,13 @@ export const createReset = <Values>(
       if (!keep.refs) eventsInternals(deps.events).clearRefs();
     },
     at(path, options = {}) {
-      const value = 'value' in options ? options.value : getAt(context.options().defaultValues, path);
+      const value = 'value' in options ? options.value : getAt(status.defaultValues(), path);
       deps.values.set(path, value as never, { reason: 'reset' });
       contextInternals(context).validation().discard(path);
       status.reset({ path });
       clearChecks(path);
     },
+    rebase: values => status.rebase(values),
   };
 };
 

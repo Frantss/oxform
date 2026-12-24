@@ -7,7 +7,7 @@ import type { CheckNamesOf, Extendable, FormContext, Needs, Scope } from '#main/
 import { arraysInternals, type ArrayOperations } from './arrays';
 import type { CheckEntry, CheckSetMode, CheckSugar } from './check';
 import { eventsInternals, type FieldChangeOptions, type FieldFocusOptions } from './events';
-import type { FieldStatus } from './status';
+import { statusInternals, type FieldStatus } from './status';
 
 export interface FieldState<Value> {
   /** The form id and the path, made safe by `idPart`, as in the ids of the slots. */
@@ -105,7 +105,7 @@ export const createHandles = <Values, Checks extends string = never>(
             // `create` always sets an id.
             id: `${context.options().id!}-${idPart(target)}`,
             value: deps.values.get(target),
-            defaultValue: getAt(context.options().defaultValues, target),
+            defaultValue: getAt(statusInternals(deps.status).defaultValues(), target),
             ref: refs.ref(target),
             status: deps.status.at(target),
           };

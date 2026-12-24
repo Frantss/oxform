@@ -98,6 +98,13 @@ describe('field handles', () => {
     expect([city.get(), city.state.ref, subject.instance.status.at('address.city').blurred]).toEqual(['Rome', null, false]);
   });
 
+  it('read the default value of the last rebase', () => {
+    using subject = setup();
+    subject.instance.reset.rebase({ ...defaultValues, address: { city: 'Paris', tags: [] } });
+
+    expect(subject.instance.field('address.city').state.defaultValue).toBe('Paris');
+  });
+
   it('register works as a detached ref callback', () => {
     using subject = setup();
     const { register } = subject.instance.field('address.city');

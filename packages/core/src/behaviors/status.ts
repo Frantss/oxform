@@ -18,6 +18,8 @@ export interface FieldStatus {
 export interface FormStatus {
   readonly dirty: boolean;
   readonly pristine: boolean;
+  /** Deep equality of the values with the default values, or with the values of the last `reset.rebase`. */
+  readonly default: boolean;
   readonly touched: boolean;
   readonly blurred: boolean;
   readonly valid: boolean;
@@ -52,6 +54,8 @@ type StatusSlice = {
   readonly fields: Readonly<Record<string, Interaction>>;
   /** Goes up at each whole-form reset, so a submit that started before it can tell. */
   readonly generation: number;
+  /** The values of the last `reset.rebase`. They replace the default values of the options. */
+  readonly baseline?: { readonly values: unknown };
 };
 
 type StatusOptions = {
@@ -74,6 +78,9 @@ export interface StatusInternals {
   /** Moves the field flags under an array path as the items move. `undefined` drops the flags of an item. */
   remap(path: string, to: (index: number) => number | undefined): void;
   generation(): number;
+  /** The default values: those of the last `rebase`, else those of the options. */
+  defaultValues(): unknown;
+  rebase(values: unknown): void;
   /** The paths marked blurred, ancestors included. */
   blurred(): string[];
 }
@@ -125,6 +132,10 @@ export const createStatus = <Values>(
     ...context.options().defaultFieldStatus?.['*'],
     ...context.options().defaultFieldStatus?.[path],
   });
+  const defaultValues = () => {
+    const { baseline } = slice.get();
+    return baseline ? baseline.values : context.options().defaultValues;
+  };
   const flagsOf = (path: string) => slice.get().fields[path] ?? fieldDefaults(path);
   const knownPaths = () => [
     ...new Set([
@@ -144,7 +155,7 @@ export const createStatus = <Values>(
       touched,
       blurred,
       valid: !blocked(path, false),
-      default: isDeepEqual(getAt(deps.values.get(), path), getAt(context.options().defaultValues, path)),
+      default: isDeepEqual(getAt(deps.values.get(), path), getAt(defaultValues(), path)),
     };
     const cached = cache.get(path);
     if (cached && sameField(cached, next)) return cached;
@@ -163,6 +174,7 @@ export const createStatus = <Values>(
     const form: FormStatus = {
       dirty: flags.dirty || anyDirty,
       pristine: !anyDirty,
+      default: isDeepEqual(deps.values.get(), defaultValues()),
       touched: marked.some(status => status.touched),
       blurred: marked.some(status => status.blurred),
       valid: !blocked('', true),
@@ -206,6 +218,7 @@ export const createStatus = <Values>(
     reset({ path, status: override, keepFields = false } = {}) {
       if (path === undefined || path === '') {
         slice.set(state => ({
+          ...state,
           form: formFlagsOf(context.options(), override),
           fields: keepFields ? state.fields : {},
           generation: state.generation + 1,
@@ -238,6 +251,8 @@ export const createStatus = <Values>(
       });
     },
     generation: () => slice.get().generation,
+    defaultValues,
+    rebase: values => slice.set(state => ({ ...state, baseline: { values } })),
   });
 
   return status;

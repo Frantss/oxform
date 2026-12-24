@@ -214,6 +214,57 @@ describe('reset.at', () => {
   });
 });
 
+describe('reset.rebase', () => {
+  const saved: Profile = { name: 'Ada', address: { city: 'Rome', zip: '00100' } };
+
+  it('keeps the values and the field state', () => {
+    using subject = setup();
+    subject.instance.events.change('name', 'Grace');
+    subject.instance.reset.rebase(saved);
+
+    expect([subject.instance.values.get('name'), subject.instance.status.at('name').dirty]).toEqual(['Grace', true]);
+  });
+
+  it('gives reset.all the new default values', () => {
+    using subject = setup();
+    subject.instance.reset.rebase(saved);
+    subject.instance.events.change('name', 'Grace');
+    subject.instance.reset.all();
+
+    expect(subject.instance.values.get()).toEqual(saved);
+  });
+
+  it('gives reset.at the new default value of the path', () => {
+    using subject = setup();
+    subject.instance.reset.rebase(saved);
+    subject.instance.events.change('address.city', 'Paris');
+    subject.instance.reset.at('address.city');
+
+    expect(subject.instance.values.get('address.city')).toBe('Rome');
+  });
+
+  it('makes the default flags compare with the new default values', () => {
+    using subject = setup();
+    subject.instance.values.set('' as never, saved as never);
+    const before = [subject.instance.status.form.default, subject.instance.status.at('name').default];
+    subject.instance.reset.rebase(saved);
+
+    expect([before, [subject.instance.status.form.default, subject.instance.status.at('name').default]]).toEqual([
+      [false, false],
+      [true, true],
+    ]);
+  });
+
+  it('keeps the new default values after a whole-form reset', () => {
+    using subject = setup();
+    subject.instance.reset.rebase(saved);
+    subject.instance.reset.all({ values: defaultValues });
+    subject.instance.reset.all();
+
+    expect(subject.instance.values.get('name')).toBe('Ada');
+  });
+});
+
 describe('reset and validation', () => {
   it('discards a pending run', async () => {
     const gate = deferred();

@@ -83,15 +83,13 @@ const postcodeAddress = (form: Extendable<Application, Needs<Application, 'value
 
 export type DraftStatus = 'idle' | 'saving' | 'saved' | 'failed';
 
-/** R1 to R4: saves the values 2 seconds after the last change, and keeps the last saved values as the baseline. */
+/** R1 to R4: saves the values 2 seconds after the last change. The last saved values become the default values. */
 const drafts = (form: Extendable<Application, Needs<Application, 'values' | 'reset'>>) =>
   defineExtension(form, {
     name: 'drafts',
     needs: { api: ['values', 'reset'] },
     options: optionTypes<{ saveDraft: (values: Application) => Promise<void> }>(),
-    state: (): { draft: { status: DraftStatus; saved: Application } } => ({
-      draft: { status: 'idle', saved: emptyApplication() },
-    }),
+    state: (): { draft: { status: DraftStatus } } => ({ draft: { status: 'idle' } }),
     api: (context, { values, reset }) => {
       let timer: ReturnType<typeof setTimeout> | undefined;
       // Each save, discard and destroy starts a new generation. Only the newest save writes its result.
@@ -101,7 +99,6 @@ const drafts = (form: Extendable<Application, Needs<Application, 'values' | 'res
         clearTimeout(timer);
         generation += 1;
       });
-      context.state.draft.set(current => ({ ...current, saved: values.get() }));
 
       const save = async () => {
         const own = (generation += 1);
@@ -109,9 +106,11 @@ const drafts = (form: Extendable<Application, Needs<Application, 'values' | 'res
         context.state.draft.set(current => ({ ...current, status: 'saving' }));
         try {
           await context.options().saveDraft?.(snapshot);
-          if (own === generation) context.state.draft.set({ status: 'saved', saved: snapshot });
+          if (own !== generation) return;
+          reset.rebase(snapshot);
+          context.state.draft.set({ status: 'saved' });
         } catch {
-          if (own === generation) context.state.draft.set(current => ({ ...current, status: 'failed' }));
+          if (own === generation) context.state.draft.set({ status: 'failed' });
         }
       };
 
@@ -129,14 +128,11 @@ const drafts = (form: Extendable<Application, Needs<Application, 'values' | 'res
             generation += 1;
             discarding = true;
             try {
-              reset.all({ values: context.state.draft.get().saved });
+              reset.all();
             } finally {
               discarding = false;
             }
-            context.state.draft.set(current => ({
-              ...current,
-              status: current.status === 'saving' ? 'idle' : current.status,
-            }));
+            context.state.draft.set(current => ({ status: current.status === 'saving' ? 'idle' : current.status }));
           },
         },
       };

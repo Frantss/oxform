@@ -60,23 +60,23 @@ After the save, the form is clean at `'Second draft'`. "Discard" returns to `'Se
 
 ## Adds
 
-| Addition     | Name    | What it is                                                         |
-| ------------ | ------- | ------------------------------------------------------------------ |
-| Option       | None    |                                                                    |
-| State key    | None    |                                                                    |
-| Api member   | `reset` | `all(options?)` for the form, `at(path, { value? })` for one field |
-| Slot         | None    | `resetSlots` gives the `reset` part, which calls `reset.all()`     |
-| Field member | None    | `handles` gives `reset({ value? })` on each field handle           |
+| Addition     | Name    | What it is                                                                                                  |
+| ------------ | ------- | ----------------------------------------------------------------------------------------------------------- |
+| Option       | None    |                                                                                                             |
+| State key    | None    |                                                                                                             |
+| Api member   | `reset` | `all(options?)` for the form, `at(path, { value? })` for one field, `rebase(values)` for new default values |
+| Slot         | None    | `resetSlots` gives the `reset` part, which calls `reset.all()`                                              |
+| Field member | None    | `handles` gives `reset({ value? })` on each field handle                                                    |
 
 The options of `reset.all`:
 
-| Option        | Meaning                                                                         |
-| ------------- | ------------------------------------------------------------------------------- |
-| `values`      | The values to start from. The default values of the form do not change          |
-| `status`      | Overrides of `dirty`, `submits` and `successful` of the form after the reset    |
-| `keep.checks` | `true` keeps the entries of every check. A list keeps the checks of those names |
-| `keep.refs`   | Keeps the element refs of `events`                                              |
-| `keep.fields` | Keeps the field status, the entries and the refs. It wins over the other flags  |
+| Option        | Meaning                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| `values`      | The values to start from. The default values of the form do not change: use `rebase` for that |
+| `status`      | Overrides of `dirty`, `submits` and `successful` of the form after the reset                  |
+| `keep.checks` | `true` keeps the entries of every check. A list keeps the checks of those names               |
+| `keep.refs`   | Keeps the element refs of `events`                                                            |
+| `keep.fields` | Keeps the field status, the entries and the refs. It wins over the other flags                |
 
 ## Order
 
@@ -100,6 +100,9 @@ reset, use `values.onChange`, where `details.reason` is `'reset'`.
 - To write a new block as a user change, such as another member of a union, use `events.replace(path, value)`:
   the path is dirty, and change validation runs.
 - `reset.all({ values })` does not change the default values. `status.at(path).default` still compares with them.
+- `reset.rebase(values)` makes `values` the default values, for example after a save. It writes no value and keeps
+  the status. Later, `reset.all()`, `reset.at(path)`, `field(path).state.defaultValue` and the `default` flags use
+  them. A whole-form reset keeps them.
 
 ## Common mistakes
 

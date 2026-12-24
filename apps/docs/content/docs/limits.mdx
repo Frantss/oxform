@@ -143,7 +143,8 @@ where a limit occurs also lists it in "Common mistakes".
   first loaded.
 - **Cause**: `reset.all({ values })` starts from the values that you give. The default values of the form do not
   change. `reset.at(path)` and the `default` flag of the status also use the first default values.
-- **What to do**: keep the last saved values, and pass them to each `reset.all({ values })`.
+- **What to do**: call `reset.rebase(values)` after each save. The saved values become the default values, so
+  `reset.all()` restores them and `status.form.default` is `false` while the values differ from them.
 
 ### The cost of the status grows with the number of fields [#status-cost]
 

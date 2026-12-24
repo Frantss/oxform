@@ -76,7 +76,8 @@ The status of a field:
 | `default`  | The value is deep equal to the default value                              |
 
 The status of the form has `dirty`, `pristine`, `touched` and `blurred` from its fields, and `valid`, `validating`,
-`submitting`, `submits`, `submitted` and `successful`.
+`submitting`, `submits`, `submitted` and `successful`. Its `default` is `true` while all the values are deep equal to
+the default values, or to the values of the last `reset.rebase`: read `!status.form.default` for "unsaved changes".
 
 ## Order
 
