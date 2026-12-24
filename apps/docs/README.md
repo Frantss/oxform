@@ -99,6 +99,7 @@ Other notes:
 Open [the playground](http://localhost:3002/playground) to try the five domain forms in
 React, Solid 1 or Solid 2. The page includes source files, a demo console,
 reset, and links that retain the framework and example.
+In development, turn on React Scan to highlight renders without resetting the React preview.
 
 Each example workspace builds a separate `playground.html` entry using its
 own compiler and runtime. The docs app serves these builds in iframes and
