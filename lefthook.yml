@@ -1,10 +1,4 @@
-# Fast checks on the staged files. CI runs the full checks (.source/workflows/ci.ts).
 pre-commit:
-  parallel: true
   jobs:
-    - name: format
-      run: pnpm exec vp fmt --no-error-on-unmatched-pattern {staged_files}
-      stage_fixed: true
-    - name: lint
-      glob: '*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}'
-      run: pnpm exec vp lint --type-aware --no-error-on-unmatched-pattern {staged_files}
+    - name: check
+      run: pnpm exec vp staged --hide-partially-staged --fail-on-changes

@@ -23,6 +23,9 @@ const restrictImports = (
 });
 
 export const base = defineConfig({
+  staged: {
+    '*': 'vp check --no-error-on-unmatched-pattern',
+  },
   lint: {
     ignorePatterns: ['dist/**', 'node_modules/**'],
     plugins: ['oxc', 'typescript', 'import', 'promise', 'react', 'react-perf'],
