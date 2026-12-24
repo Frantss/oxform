@@ -7,7 +7,7 @@
     "dev": "vp dev",
     "build": "vp build",
     "test": "vp test",
-    "check:types": "vp exec tsc --noEmit"
+    "check:types": "tsrs --noEmit"
   },
   "dependencies": {
     "@oxform/core": "workspace:*",
@@ -21,6 +21,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "react-scan": "0.5.7",
+    "tsrs": "catalog:",
     "typescript": "~7.0.2",
     "vitest-browser-react": "^2.3.0"
   }

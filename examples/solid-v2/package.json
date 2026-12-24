@@ -7,7 +7,7 @@
     "dev": "vp dev",
     "build": "vp build",
     "test": "vp test && vp test --config vite.ssr.config.ts",
-    "check:types": "vp exec tsc --noEmit"
+    "check:types": "tsrs --noEmit"
   },
   "dependencies": {
     "@oxform/core": "workspace:*",
@@ -19,6 +19,7 @@
   "devDependencies": {
     "@solidjs/compiler": "2.0.0-rc.19",
     "@solidjs/vite-plugin": "3.0.0-next.51",
+    "tsrs": "catalog:",
     "typescript": "^7.0.2"
   }
 }

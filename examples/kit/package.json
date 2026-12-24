@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test": "vp test",
-    "check:types": "vp exec tsc --noEmit"
+    "check:types": "tsrs --noEmit"
   },
   "dependencies": {
     "@standard-schema/spec": "^1.1.0",
@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@oxform/core": "workspace:*",
+    "tsrs": "catalog:",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {

@@ -65,8 +65,7 @@ See [Testing Patterns](./testing.md) for file placement, assertions and type tes
 - `pnpm run check:rules` lints with Oxlint, type-aware. `pnpm run fix:rules` applies fixes.
 - `pnpm run check:format` checks formatting with Oxfmt. `pnpm run fix:format <files>` formats the files that
   you pass. With no path it formats the whole repository.
-- `pnpm run check:types` type-checks every workspace. Packages use `tsrs --noEmit` for source and type tests.
-  The example kit and the React and Solid examples use `tsc --noEmit` because `tsrs` loses the form chain types.
+- `pnpm run check:types` runs `tsrs --noEmit` on source and type tests across all workspaces.
 - `pnpm run check` runs the three checks above.
 - `pnpm run fix:all` fixes lint and format across the repository. Use it only when that scope is intended,
   and inspect the diff afterward.
