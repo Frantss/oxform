@@ -63,7 +63,9 @@ const probe = <Values>(form: Extendable<Values>) =>
     name: 'probe',
     api: context => {
       let cleanups = 0;
-      context.onDestroy(() => void cleanups++);
+      context.onDestroy(() => {
+        cleanups++;
+      });
       return {
         probe: {
           get cleanups() {

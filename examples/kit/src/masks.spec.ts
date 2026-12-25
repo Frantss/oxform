@@ -27,7 +27,7 @@ describe('masks', () => {
   it('adds unmasked to string fields only', () => {
     using subject = setup();
     // @ts-expect-error A mask has no meaning on an object.
-    void subject.form.field('billing').unmasked;
+    expect(subject.form.field('billing').unmasked).toBeUndefined();
 
     expect(['unmasked' in subject.form.field('email'), 'unmasked' in subject.form.field('billing')]).toEqual([true, false]);
   });
