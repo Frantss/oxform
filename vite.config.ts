@@ -24,7 +24,7 @@ const restrictImports = (
 
 export const base = defineConfig({
   staged: {
-    '*': 'vp check --no-error-on-unmatched-pattern',
+    '*': 'vp check --no-error-on-unmatched-pattern --deny-warnings',
   },
   lint: {
     ignorePatterns: ['dist/**', 'node_modules/**'],
