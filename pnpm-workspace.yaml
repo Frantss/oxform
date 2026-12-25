@@ -5,7 +5,6 @@ packages:
 
 catalogs:
   oxform:
-    typescript: 7.0.2
     publint: 0.3.25
 
 catalog:
@@ -22,6 +21,7 @@ catalog:
   react: 19.3.1
   solid-js: 2.0.6
   tsrs: 7.1.0
+  typescript: 7.1.2
   vite-plus: 1.11.1
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vitest: 5.1.2

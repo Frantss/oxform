@@ -19,7 +19,7 @@
     "@oxform/core": "workspace:*",
     "@standard-schema/spec": "^1.1.0",
     "tsrs": "catalog:",
-    "typescript": "^7.0.2"
+    "typescript": "catalog:"
   },
   "peerDependencies": {
     "@oxform/core": "workspace:^"

@@ -47,7 +47,7 @@
     "example-oxform-solid": "workspace:*",
     "tailwindcss": "^4.3.3",
     "tsrs": "catalog:",
-    "typescript": "^7.0.2",
+    "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "yaml": "^2.9.1"

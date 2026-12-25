@@ -63,7 +63,7 @@
     "@types/node": "26.6.5",
     "publint": "^0.3.25",
     "tsrs": "catalog:",
-    "typescript": "^7.0.2",
+    "typescript": "catalog:",
     "zod": "^4.6.7"
   }
 }

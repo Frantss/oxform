@@ -20,6 +20,6 @@
     "@solidjs/compiler": "catalog:",
     "@solidjs/vite-plugin": "catalog:",
     "tsrs": "catalog:",
-    "typescript": "^7.0.2"
+    "typescript": "catalog:"
   }
 }
