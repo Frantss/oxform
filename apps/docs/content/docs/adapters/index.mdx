@@ -15,11 +15,11 @@ framework change.
 
 ## The import that changes [#the-import-that-changes]
 
-| Framework | Entry point        | Install                                  | Page                               |
-| --------- | ------------------ | ---------------------------------------- | ---------------------------------- |
-| React 19  | `@oxform/react`    | `npm install @oxform/core @oxform/react` | [React](/docs/adapters/react)      |
-| Solid 1   | `@oxform/solid`    | `npm install @oxform/core @oxform/solid` | [Solid 1](/docs/adapters/solid)    |
-| Solid 2   | `@oxform/solid/v2` | `npm install @oxform/core @oxform/solid` | [Solid 2](/docs/adapters/solid-v2) |
+| Framework | Entry point        | Install                                                            | Page                               |
+| --------- | ------------------ | ------------------------------------------------------------------ | ---------------------------------- |
+| React 19  | `@oxform/react`    | `npm install @oxform/core @oxform/react`                           | [React](/docs/adapters/react)      |
+| Solid 1   | `@oxform/solid`    | `npm install @oxform/core @oxform/solid solid-js@1`                | [Solid 1](/docs/adapters/solid)    |
+| Solid 2   | `@oxform/solid/v2` | `npm install @oxform/core @oxform/solid solid-js@2 @solidjs/web@2` | [Solid 2](/docs/adapters/solid-v2) |
 
 `@oxform/core` is a peer dependency of each adapter, so an application has one copy of it. An adapter does not
 export the APIs of `@oxform/core`: import the form APIs from the core entry points.

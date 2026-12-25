@@ -6,15 +6,15 @@ turn the slots of a form into Solid components and hooks. They know no extension
 ## Install
 
 ```bash
-npm install @oxform/core @oxform/solid solid-js
+npm install @oxform/core @oxform/solid solid-js@1
 ```
 
 `@oxform/core` and `solid-js` are peer dependencies. The package is ESM only.
 
-For Solid 2, install the Solid 2 release candidate that the package lists, and import from `@oxform/solid/v2`:
+`@oxform/solid` needs Solid 1. For Solid 2, install Solid 2 and import from `@oxform/solid/v2`:
 
 ```bash
-npm install @oxform/core @oxform/solid solid-js@2.0.0-rc.19 @solidjs/web@2.0.0-rc.19
+npm install @oxform/core @oxform/solid solid-js@2 @solidjs/web@2
 ```
 
 ## Entry points

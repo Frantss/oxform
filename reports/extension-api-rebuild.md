@@ -81,4 +81,5 @@ Release steps are in `reports/release-0.7.0.md`, and stage B of the in-package d
 - The Solid peer range pins a release candidate: `packages/solid/package.json:49` has
   `"solid-js": "^1.9.0 || 2.0.0-rc.19"` and `:48` has `"@solidjs/web": "2.0.0-rc.19"`. Why it matters: an
   app on a later Solid 2 release candidate or on Solid 2.0.0 gets a peer warning, though the adapter may work.
-  Widen the range in a patch release after a run of the Solid 2 tests on the new version.
+  Widen the range in a patch release after a run of the Solid 2 tests on the new version. Resolved on
+  2026-12-25: the suites pass on 2.0.6, and the peer ranges accept `^2.0.0`.
