@@ -19,7 +19,7 @@
     "test": "pnpm run build:packages && vp run @oxform/core#test && pnpm run test:adapters && pnpm run test:examples",
     "check:package": "vp run @oxform/core#check:package && vp run @oxform/react#check:package && vp run @oxform/solid#check:package",
     "check:types": "pnpm run build:packages && vp run --filter '!oxform-root' check:types",
-    "check:rules": "vp lint --type-aware",
+    "check:rules": "vp lint --type-aware --deny-warnings",
     "check:format": "vp fmt --check",
     "check": "pnpm run check:format && pnpm run check:types && pnpm run check:rules",
     "fix:rules": "vp lint --fix",
