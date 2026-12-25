@@ -59,9 +59,9 @@
     "@tanstack/store": "^0.11.2"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/cli": "catalog:",
     "@types/node": "26.6.5",
-    "publint": "^0.3.25",
+    "publint": "catalog:",
     "tsrs": "catalog:",
     "typescript": "catalog:",
     "zod": "^4.6.7"

@@ -48,11 +48,11 @@
     "test:integration": "vp run @oxform/core#test:integration"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "deno": "2.9.10",
-    "lefthook": "2.3.3",
+    "deno": "catalog:",
+    "lefthook": "catalog:",
     "playwright": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
