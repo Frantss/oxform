@@ -22,7 +22,9 @@ rule('S1', 'Next validates the current step only', () => {
   test('the next step shows no message until its own Next', async ({ page }) => {
     await using app = await open(page, invalidLoan());
     await app.button('Next').click();
-    await app.enter(app.field('Loan amount'), '240000');
+    const amount = app.field('Loan amount');
+    await expect(amount).toBeFocused();
+    await app.enter(amount, '240000');
     await app.next();
 
     await expect
