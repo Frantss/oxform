@@ -12,13 +12,13 @@
   "dependencies": {
     "@oxform/core": "workspace:*",
     "@oxform/solid": "workspace:*",
-    "@solidjs/web": "^2.0.6",
+    "@solidjs/web": "catalog:",
     "example-oxform-kit": "workspace:*",
-    "solid-js": "^2.0.6"
+    "solid-js": "catalog:"
   },
   "devDependencies": {
-    "@solidjs/compiler": "^2.0.5",
-    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/compiler": "catalog:",
+    "@solidjs/vite-plugin": "catalog:",
     "tsrs": "catalog:",
     "typescript": "^7.0.2"
   }

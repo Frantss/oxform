@@ -164,6 +164,42 @@ settings:
 
 catalogs:
   default:
+    '@solidjs/compiler':
+      specifier: 2.0.5
+      version: 2.0.5
+    '@solidjs/vite-plugin':
+      specifier: 3.0.1
+      version: 3.0.1
+    '@solidjs/web':
+      specifier: 2.0.6
+      version: 2.0.6
+    '@tanstack/react-router':
+      specifier: 1.170.46
+      version: 1.170.46
+    '@tanstack/react-start':
+      specifier: 1.169.4
+      version: 1.169.4
+    '@vitejs/plugin-react':
+      specifier: 6.1.2
+      version: 6.1.2
+    '@vitest/browser-playwright':
+      specifier: 5.1.2
+      version: 5.1.2
+    '@vitest/coverage-v8':
+      specifier: 5.1.2
+      version: 5.1.2
+    playwright:
+      specifier: 1.64.1
+      version: 1.64.1
+    react:
+      specifier: 19.3.1
+      version: 19.3.1
+    react-dom:
+      specifier: 19.3.1
+      version: 19.3.1
+    solid-js:
+      specifier: 2.0.6
+      version: 2.0.6
     tsrs:
       specifier: 7.1.0
       version: 7.1.0
@@ -173,6 +209,9 @@ catalogs:
     vite-plus:
       specifier: 1.11.1
       version: 1.11.1
+    vitest:
+      specifier: 5.1.2
+      version: 5.1.2
 
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.4001
@@ -186,10 +225,10 @@ importers:
         specifier: ^3.0.3
         version: 3.0.3
       '@vitest/browser-playwright':
-        specifier: 5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.64.1)(vitest@5.1.2)
       '@vitest/coverage-v8':
-        specifier: 5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       deno:
         specifier: 2.9.10
@@ -198,7 +237,7 @@ importers:
         specifier: 2.3.3
         version: 2.3.3
       playwright:
-        specifier: 1.64.1
+        specifier: 'catalog:'
         version: 1.64.1
       typescript:
         specifier: ^7.0.2
@@ -210,7 +249,7 @@ importers:
         specifier: 'catalog:'
         version: 1.11.1(@arethetypeswrong/core@0.18.5)(@opentelemetry/api@1.9.1)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2004)(playwright@1.64.1)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1)
       vitest:
-        specifier: 5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))
 
   apps/docs:
@@ -228,13 +267,13 @@ importers:
         specifier: workspace:*
         version: link:../../packages/solid
       '@solidjs/web':
-        specifier: ^2.0.6
+        specifier: 'catalog:'
         version: 2.0.6(solid-js@2.0.6)
       '@tanstack/react-router':
-        specifier: 1.170.46
+        specifier: 'catalog:'
         version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-start':
-        specifier: 1.169.4
+        specifier: 'catalog:'
         version: 1.169.4(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.0.2)(yaml@2.9.1)
       fumadocs-core:
         specifier: 16.17.8
@@ -255,13 +294,13 @@ importers:
         specifier: ^1.62.0
         version: 1.62.0(@types/react@19.3.0)(react@19.3.1)
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       solid-js:
-        specifier: ^2.0.6
+        specifier: 'catalog:'
         version: 2.0.6
       zod:
         specifier: ^4.6.7
@@ -286,7 +325,7 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
-        specifier: ^6.1.2
+        specifier: 'catalog:'
         version: 6.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))
       cf:
         specifier: 1.0.0-beta.27
@@ -347,10 +386,10 @@ importers:
         specifier: workspace:*
         version: link:../kit
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@types/react':
@@ -360,7 +399,7 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
-        specifier: ^6.1.2
+        specifier: 'catalog:'
         version: 6.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))
       react-scan:
         specifier: 0.5.7
@@ -384,20 +423,20 @@ importers:
         specifier: workspace:*
         version: link:../../packages/solid
       '@solidjs/web':
-        specifier: ^2.0.6
+        specifier: 'catalog:'
         version: 2.0.6(solid-js@2.0.6)
       example-oxform-kit:
         specifier: workspace:*
         version: link:../kit
       solid-js:
-        specifier: ^2.0.6
+        specifier: 'catalog:'
         version: 2.0.6
     devDependencies:
       '@solidjs/compiler':
-        specifier: ^2.0.5
+        specifier: 'catalog:'
         version: 2.0.5
       '@solidjs/vite-plugin':
-        specifier: ^3.0.1
+        specifier: 'catalog:'
         version: 3.0.1(@arethetypeswrong/core@0.18.5)(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.6(solid-js@2.0.6))(@types/node@26.6.5)(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(solid-js@2.0.6)(typescript@7.0.2)(yaml@2.9.1)
       tsrs:
         specifier: 'catalog:'
@@ -418,10 +457,10 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@types/node':
@@ -434,10 +473,10 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
-        specifier: ^6.1.2
+        specifier: 'catalog:'
         version: 6.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))
       playwright:
-        specifier: 1.64.1
+        specifier: 'catalog:'
         version: 1.64.1
       tsrs:
         specifier: 'catalog:'
@@ -517,16 +556,16 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@vitejs/plugin-react':
-        specifier: ^6.1.2
+        specifier: 'catalog:'
         version: 6.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))
       publint:
         specifier: ^0.3.25
         version: 0.3.25
       react:
-        specifier: 19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: 19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       tsrs:
         specifier: 'catalog:'
@@ -547,13 +586,13 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@solidjs/compiler':
-        specifier: ^2.0.5
+        specifier: 'catalog:'
         version: 2.0.5
       '@solidjs/vite-plugin':
-        specifier: ^3.0.1
+        specifier: 'catalog:'
         version: 3.0.1(@arethetypeswrong/core@0.18.5)(@babel/core@7.29.7(supports-color@10.2.2))(@solidjs/web@2.0.6(solid-js@2.0.6))(@types/node@26.6.5)(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(publint@0.3.25)(solid-js@2.0.6)(typescript@7.0.2)(yaml@2.9.1)
       '@solidjs/web':
-        specifier: ^2.0.6
+        specifier: 'catalog:'
         version: 2.0.6(solid-js@2.0.6)
       '@standard-schema/spec':
         specifier: ^1.1.0
@@ -565,7 +604,7 @@ importers:
         specifier: ^0.3.25
         version: 0.3.25
       solid-js:
-        specifier: ^2.0.6
+        specifier: 'catalog:'
         version: 2.0.6
       tsrs:
         specifier: 'catalog:'
