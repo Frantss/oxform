@@ -18,6 +18,7 @@ overrides:
   vitest@*: 5.1.2
 
 allowBuilds:
+  deno: false
   esbuild: true
   workerd: true
   # The root prepare script installs the hooks.
