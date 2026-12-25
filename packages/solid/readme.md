@@ -1,28 +1,15 @@
 # @oxform/solid
 
-The Solid adapters of [Oxform](https://source.tanstack.com/@frantss/oxform), a framework-agnostic form library. They
-turn the slots of a form into Solid components and hooks. They know no extension.
+The Solid 2 adapter of [Oxform](https://source.tanstack.com/@frantss/oxform), a framework-agnostic form library. It
+turns the slots of a form into Solid components and hooks.
 
 ## Install
-
-```bash
-npm install @oxform/core @oxform/solid solid-js@1
-```
-
-`@oxform/core` and `solid-js` are peer dependencies. The package is ESM only.
-
-`@oxform/solid` needs Solid 1. For Solid 2, install Solid 2 and import from `@oxform/solid/v2`:
 
 ```bash
 npm install @oxform/core @oxform/solid solid-js@2 @solidjs/web@2
 ```
 
-## Entry points
-
-| Entry point        | Solid   | Holds                                               |
-| ------------------ | ------- | --------------------------------------------------- |
-| `@oxform/solid`    | Solid 1 | `createParts`, `usePart` and the types of the parts |
-| `@oxform/solid/v2` | Solid 2 | The same names, for Solid 2                         |
+Import `createParts`, `usePart` and the part types from `@oxform/solid`. Set `jsxImportSource` to `@solidjs/web`.
 
 ## Example
 

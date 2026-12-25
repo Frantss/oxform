@@ -4,7 +4,6 @@
     "paths": {
       "@standard-schema/spec": ["../../packages/core/node_modules/@standard-schema/spec"],
       "@oxform/core/*": ["../../packages/core/dist/*.d.ts"],
-      "@oxform/solid/v2": ["../../packages/solid/dist/v2/index.d.ts"],
       "@oxform/*": ["../../packages/*/dist/index.d.ts"]
     }
   },

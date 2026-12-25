@@ -57,14 +57,14 @@ the full chain in one call.
 | --------------------------------------------- | ----------------------------------------- | -------------------------------------- |
 | [`@oxform/core`](./packages/core/readme.md)   | `.`, `/behaviors`, `/presets`, `/adapter` | The main APIs, the built-in extensions |
 | [`@oxform/react`](./packages/react/readme.md) | `.`                                       | The React adapter. Peer: React 19      |
-| [`@oxform/solid`](./packages/solid/readme.md) | `.` (Solid 1), `/v2` (Solid 2)            | The Solid adapters                     |
+| [`@oxform/solid`](./packages/solid/readme.md) | `.` (Solid 2)                             | The Solid adapter                      |
 
 The packages are ESM only. An adapter lists `@oxform/core` as a peer dependency.
 
 ## Links
 
 - Documentation: [oxform.frantss.uy](https://oxform.frantss.uy). For agents: [llms.txt](https://oxform.frantss.uy/llms.txt).
-- Examples: [`examples/`](./examples) (React, Solid 1, Solid 2 and the shared kit). The docs
+- Examples: [`examples/`](./examples) (React, Solid 2 and the shared kit). The docs
   [playground](./apps/docs/README.md#playground) runs them.
 - Contributors: [`AGENTS.md`](./AGENTS.md) and the guides in [`docs/`](./docs).
 - Source: [source.tanstack.com/@frantss/oxform](https://source.tanstack.com/@frantss/oxform).

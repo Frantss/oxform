@@ -14,14 +14,13 @@
   ],
   "type": "module",
   "sideEffects": false,
+  "imports": {
+    "#*": "./src/*.ts"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    },
-    "./v2": {
-      "types": "./dist/v2/index.d.ts",
-      "default": "./dist/v2/index.js"
     },
     "./package.json": "./package.json"
   },
@@ -29,20 +28,23 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vp run @oxform/solid-v1#build && vp run @oxform/solid-v2#build && node scripts/assemble.ts",
-    "test": "vp run @oxform/solid-v1#test && vp run @oxform/solid-v2#test",
-    "test:ssr": "vp run @oxform/solid-v1#test:ssr && vp run @oxform/solid-v2#test:ssr",
-    "check:types": "tsrs --noEmit",
+    "build": "vp pack",
+    "test": "vp test && vp test --config vite.ssr.config.ts",
+    "test:ssr": "vp test --config vite.ssr.config.ts",
+    "check:types": "tsrs --noEmit && tsrs --noEmit -p tests/types",
     "check:package": "publint --strict && attw --pack --no-emoji --profile esm-only && pnpm run check:types:dist && pnpm run check:type-coverage",
-    "check:types:dist": "vp run @oxform/solid-v1#check:types:dist && vp run @oxform/solid-v2#check:types:dist",
-    "check:type-coverage": "vp run @oxform/solid-v1#check:type-coverage && vp run @oxform/solid-v2#check:type-coverage"
+    "check:types:dist": "tsrs --noEmit -p tests/types/tsconfig.dist.json",
+    "check:type-coverage": "node scripts/check-type-coverage.ts",
+    "test:dev": "vp test --watch"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
+    "@oxform/adapter-parity": "workspace:*",
     "@oxform/core": "workspace:*",
-    "@oxform/solid-v1": "workspace:*",
-    "@oxform/solid-v2": "workspace:*",
+    "@solidjs/compiler": "^2.0.5",
+    "@solidjs/vite-plugin": "^3.0.1",
     "@solidjs/web": "^2.0.6",
+    "@standard-schema/spec": "^1.1.0",
     "@types/node": "26.6.5",
     "publint": "^0.3.25",
     "solid-js": "^2.0.6",
@@ -52,11 +54,6 @@
   "peerDependencies": {
     "@oxform/core": "workspace:^",
     "@solidjs/web": "^2.0.0",
-    "solid-js": "^1.9.0 || ^2.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@solidjs/web": {
-      "optional": true
-    }
+    "solid-js": "^2.0.0"
   }
 }

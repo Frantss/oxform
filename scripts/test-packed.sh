@@ -24,7 +24,7 @@ check() {
   node consumer.mjs
 }
 
-consumer main "$dir"/*.tgz "$(peer react react)" "$(peer react @types/react)" "$(peer solid-v1 solid-js)"
+consumer main "$dir"/*.tgz "$(peer react react)" "$(peer react @types/react)" "$(peer solid solid-js)" "$(peer solid @solidjs/web)"
 cat > consumer.mts <<'TS'
 import { defineForm } from '@oxform/core';
 import { arrays } from '@oxform/core/behaviors';
@@ -43,6 +43,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 for (const name of ['core', 'react', 'solid']) {
   const base = `node_modules/@oxform/${name}`;
   const pkg = JSON.parse(readFileSync(`${base}/package.json`, 'utf8'));
+  if (name === 'solid') assert.ok(!('./v2' in pkg.exports));
   assert.equal(pkg.type, 'module');
   for (const file of readdirSync(`${base}/dist`, { recursive: true })) {
     assert.doesNotMatch(file, /\.(cjs|cts)(\.map)?$/);
@@ -53,15 +54,7 @@ for (const name of ['core', 'react', 'solid']) {
     if (key === './package.json') continue;
     assert.ok(!('require' in entry), specifier);
     assert.ok(readFileSync(`${base}/${entry.types}`).length);
-    if (key !== './v2') await import(specifier);
+    await import(specifier);
   }
 }
 JS
-
-consumer v2 "$dir"/oxform-core-*.tgz "$dir"/oxform-solid-*.tgz \
-  "$(peer solid-v2 solid-js)" "$(peer solid-v2 @solidjs/web)"
-cat > consumer.mts <<'TS'
-import { createParts } from '@oxform/solid/v2';
-if (!createParts) throw new Error('Missing Solid 2 export');
-TS
-check

@@ -16,8 +16,7 @@ pnpm exec playwright install --only-shell chromium
 - `pnpm run build` builds the libraries, the examples and the docs app (`vp run -r build`). Build before
   `check:package`, `check:parity` and `docs:check:agents`: they read `dist/`.
 - `pnpm run build:dev` passes `--watch` to the build tasks.
-- Libraries build with `vp pack` (tsdown). Output is ESM only. `@oxform/solid` builds both private adapters,
-  then assembles them (`scripts/assemble.ts`).
+- Libraries build with `vp pack` (tsdown). Output is ESM only.
 
 ## Docs and Examples
 
@@ -31,7 +30,6 @@ pnpm run docs:check:agents               # agent checks, after docs:build
 pnpm --dir apps/docs run playground:build  # rebuild the embedded previews after editing an example
 pnpm --dir examples/react run dev
 pnpm --dir examples/solid run dev
-pnpm --dir examples/solid-v2 run dev
 ```
 
 - The docs dev server listens on port 3002 (`apps/docs/vite.config.ts`). Pass `-- --port <port>` to change
@@ -47,16 +45,15 @@ pnpm --dir examples/solid-v2 run dev
 
 ## Tests
 
-- `pnpm run test` runs core, the parity fixtures, React, both Solid adapters and the example suites.
+- `pnpm run test` runs core, the parity fixtures, React, Solid 2 and the example suites.
 - `pnpm run test:coverage` reports the coverage of the core `unit` project. No threshold fails a run.
 - Run one core file: `pnpm --dir packages/core run test run src/behaviors/check.spec.ts`.
 - Filter core cases by name: `pnpm --dir packages/core run test -t "<case title>"`.
 - `pnpm --dir packages/core run test:dev` (and the same script in an adapter) runs in watch mode.
 - Core specs run in Node. Adapter and example specs run in headless Chromium through Playwright.
 - `pnpm --dir packages/react run test:ssr` runs the React server specs in Node. The React `test` runs it
-  after the browser suite. `@oxform/solid` has the same script for both Solid adapters.
-- Test one Solid adapter with `pnpm --dir packages/solid-v1 run test` or
-  `pnpm --dir packages/solid-v2 run test`. `solid-v2` also runs a mobile viewport.
+  after the browser suite.
+- Run `pnpm --dir packages/solid run test` for the Solid adapter, including its mobile viewport.
 
 See [Testing Patterns](./testing.md) for file placement, assertions and type tests.
 
@@ -80,7 +77,7 @@ See [Testing Patterns](./testing.md) for file placement, assertions and type tes
   `check:type-coverage` fails when an export has no type test, or is missing from
   `tests/types/inventory.json`.
 - `pnpm run check:parity` needs a build. It fails when the built adapters do not export the same names.
-- `pnpm run test:packed` installs the built tarballs in temporary npm projects and checks imports and types with React and both Solid versions.
+- `pnpm run test:packed` installs the built tarballs in temporary npm projects and checks imports and types with React and Solid 2.
 - `pnpm run test:e2e` runs the stress example in Chromium on port 5190.
 - `pnpm run verify` builds the workspaces first. It runs core units with coverage, integration tests, adapters, examples and the stress suite. It also checks formatting, lint, types, terms, packages, adapter parity and docs. After a successful build, it reports all failing checks together.
 

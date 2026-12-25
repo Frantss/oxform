@@ -42,7 +42,7 @@
     "bench:graph": "node bench/graph.ts",
     "verify": "sh scripts/verify.sh",
     "test:adapters": "vp run @oxform/adapter-parity#test && vp run @oxform/react#test && vp run @oxform/solid#test",
-    "test:examples": "vp run example-oxform-kit#test && vp run example-oxform-react#test && vp run example-oxform-solid#test && vp run example-oxform-solid-v2#test",
+    "test:examples": "vp run example-oxform-kit#test && vp run example-oxform-react#test && vp run example-oxform-solid#test",
     "test:e2e": "pnpm --dir examples/stress run test:e2e --workers=2 --reporter=dot",
     "test:integration": "vp run @oxform/core#test:integration"
   },

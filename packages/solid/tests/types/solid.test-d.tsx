@@ -13,7 +13,7 @@ import {
   type PartRender,
   type RootComponent,
   type RootProps,
-} from '@oxform/solid-v2';
+} from '@oxform/solid';
 import type { JSX } from '@solidjs/web';
 import type { Accessor } from 'solid-js';
 import { describe, expectTypeOf, it } from 'vite-plus/test';

@@ -101,23 +101,12 @@ const profiles: readonly { name: string; category: 'Core' | 'Adapters'; code: st
     `,
   },
   {
-    name: '@oxform/solid (v1) + standard preset',
+    name: '@oxform/solid + standard preset',
     category: 'Adapters',
     code: `
       import { defineForm } from '@oxform/core';
       import { standard } from '@oxform/core/presets';
       import { createParts } from '@oxform/solid';
-      const form = defineForm({ defaultValues: { email: '', items: [] } }).extend(standard);
-      export const parts = createParts(form);
-    `,
-  },
-  {
-    name: '@oxform/solid/v2 + standard preset',
-    category: 'Adapters',
-    code: `
-      import { defineForm } from '@oxform/core';
-      import { standard } from '@oxform/core/presets';
-      import { createParts } from '@oxform/solid/v2';
       const form = defineForm({ defaultValues: { email: '', items: [] } }).extend(standard);
       export const parts = createParts(form);
     `,
@@ -137,7 +126,6 @@ const measureEntry = async (entryPath: string, external: string[]) => {
         },
         { find: /^@oxform\/react$/u, replacement: resolve(root, 'packages/react/dist/index.js') },
         { find: /^@oxform\/solid$/u, replacement: resolve(root, 'packages/solid/dist/index.js') },
-        { find: /^@oxform\/solid\/v2$/u, replacement: resolve(root, 'packages/solid/dist/v2/index.js') },
       ],
     },
     build: {
@@ -175,7 +163,7 @@ const measureEntry = async (entryPath: string, external: string[]) => {
 export const runBundleBenchmarks = async (): Promise<BundleResult[]> => {
   mkdirSync(workDir, { recursive: true });
   const results: BundleResult[] = [];
-  const frameworkPeers = ['react', 'react-dom', 'react/jsx-runtime', 'solid-js', 'solid-js/web', '@solidjs/web'];
+  const frameworkPeers = ['react', 'react-dom', 'react/jsx-runtime', 'solid-js', '@solidjs/web'];
   const allExternal = [...frameworkPeers, '@tanstack/store', '@tanstack/react-store'];
 
   try {

@@ -2,24 +2,23 @@
 title: Adapters
 description: Find the adapter of your UI framework and the members that every adapter shares.
 type: overview
-entry: ['@oxform/react', '@oxform/solid', '@oxform/solid/v2']
+entry: ['@oxform/react', '@oxform/solid']
 principles: [reusable]
 examples: [E29]
 ---
 
 ## In short
 
-An adapter turns the slots of a form into the parts and the hooks of one UI framework. The three adapters have the
-same surface, so the same form renders in React, Solid 1 and Solid 2. Only the import and the rules of the
+An adapter turns the slots of a form into the parts and the hooks of one UI framework. The two adapters have the
+same surface, so the same form renders in React and Solid 2. Only the import and the rules of the
 framework change.
 
 ## The import that changes [#the-import-that-changes]
 
-| Framework | Entry point        | Install                                                            | Page                               |
-| --------- | ------------------ | ------------------------------------------------------------------ | ---------------------------------- |
-| React 19  | `@oxform/react`    | `npm install @oxform/core @oxform/react`                           | [React](/docs/adapters/react)      |
-| Solid 1   | `@oxform/solid`    | `npm install @oxform/core @oxform/solid solid-js@1`                | [Solid 1](/docs/adapters/solid)    |
-| Solid 2   | `@oxform/solid/v2` | `npm install @oxform/core @oxform/solid solid-js@2 @solidjs/web@2` | [Solid 2](/docs/adapters/solid-v2) |
+| Framework | Entry point     | Install                                                            | Page                            |
+| --------- | --------------- | ------------------------------------------------------------------ | ------------------------------- |
+| React 19  | `@oxform/react` | `npm install @oxform/core @oxform/react`                           | [React](/docs/adapters/react)   |
+| Solid 2   | `@oxform/solid` | `npm install @oxform/core @oxform/solid solid-js@2 @solidjs/web@2` | [Solid 2](/docs/adapters/solid) |
 
 `@oxform/core` is a peer dependency of each adapter, so an application has one copy of it. An adapter does not
 export the APIs of `@oxform/core`: import the form APIs from the core entry points.
@@ -42,20 +41,15 @@ match. The adapter knows no extension: everything a part does comes from its slo
 
 The sign-in form of the kit (E29) renders with the same parts in each framework:
 
-<Tabs groupId='framework' items={['React', 'Solid 1', 'Solid 2']}>
+<Tabs groupId='framework' items={['React', 'Solid 2']}>
   <Tab value='React'>
     <include meta='no-check="checked in the React example"'>
       ../../../../../examples/react/src/examples/sign-in.tsx
     </include>
   </Tab>
-  <Tab value='Solid 1'>
-    <include meta='no-check="checked in the Solid 1 example"'>
-      ../../../../../examples/solid/src/examples/sign-in.tsx
-    </include>
-  </Tab>
   <Tab value='Solid 2'>
     <include meta='no-check="solid 2 types, checked in the Solid 2 example"'>
-      ../../../../../examples/solid-v2/src/examples/sign-in.tsx
+      ../../../../../examples/solid/src/examples/sign-in.tsx
     </include>
   </Tab>
 </Tabs>
@@ -63,7 +57,6 @@ The sign-in form of the kit (E29) renders with the same parts in each framework:
 ## Related
 
 - [React](/docs/adapters/react)
-- [Solid 1](/docs/adapters/solid)
-- [Solid 2](/docs/adapters/solid-v2)
+- [Solid 2](/docs/adapters/solid)
 - [Quick start](/docs/quick-start)
 - [Slot groups](/docs/behaviors/slot-groups)

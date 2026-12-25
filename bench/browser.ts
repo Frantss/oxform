@@ -150,7 +150,7 @@ window.__bench = {
 
 const solidEntrySource = `
 import { For } from 'solid-js';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import { defineForm } from '@oxform/core';
 import { standard } from '@oxform/core/presets';
 import { createParts } from '@oxform/solid';
@@ -247,7 +247,7 @@ const buildApp = async (framework: 'react' | 'solid') => {
 
   const plugins: PluginOption[] = [];
   if (framework === 'solid') {
-    const solidPluginPath = resolve(root, 'examples/solid/node_modules/vite-plugin-solid/dist/esm/index.mjs');
+    const solidPluginPath = resolve(root, 'examples/solid/node_modules/@solidjs/vite-plugin/dist/esm/index.mjs');
     const solidPluginModule = (await import(pathToFileURL(solidPluginPath).href)) as { default: () => PluginOption };
     plugins.push(solidPluginModule.default());
   }
@@ -279,7 +279,7 @@ const buildApp = async (framework: 'react' | 'solid') => {
             ]
           : [
               { find: /^solid-js$/u, replacement: resolve(solidNm, 'solid-js/dist/solid.js') },
-              { find: /^solid-js\/web$/u, replacement: resolve(solidNm, 'solid-js/web/dist/web.js') },
+              { find: /^@solidjs\/web$/u, replacement: resolve(solidNm, '@solidjs/web/dist/web.js') },
             ]),
       ],
     },
@@ -395,7 +395,7 @@ export const runBrowserBenchmarks = async (): Promise<BrowserBenchReport> => {
 
   try {
     for (const framework of ['react', 'solid'] as const) {
-      const suite = framework === 'react' ? 'Browser — React 19' : 'Browser — Solid 1';
+      const suite = framework === 'react' ? 'Browser — React 19' : 'Browser — Solid 2';
       const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
       const errors: string[] = [];
       page.on('pageerror', err => errors.push(err.message));

@@ -1,5 +1,5 @@
 {
-  "@oxform/solid-v1": [
+  "@oxform/solid": [
     "FormHooks",
     "PartComponent",
     "PartComponents",

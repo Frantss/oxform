@@ -2,15 +2,7 @@
 title: Migrate from 0.x
 description: Move an application from Oxform 0.x to 0.7.0, one form at a time.
 type: overview
-entry:
-  [
-    '@oxform/core',
-    '@oxform/core/behaviors',
-    '@oxform/core/presets',
-    '@oxform/react',
-    '@oxform/solid',
-    '@oxform/solid/v2',
-  ]
+entry: ['@oxform/core', '@oxform/core/behaviors', '@oxform/core/presets', '@oxform/react', '@oxform/solid']
 principles: []
 examples: []
 ---
@@ -39,7 +31,7 @@ the sections in order, and change no code before section 2 is complete.
 | `@oxform/core/behaviors` | `check` and the other built-in extensions, and types: `FieldHandle`, `ArrayHandle`, `FormStatus`, `CheckEntry`                          |
 | `@oxform/core/presets`   | `standard`                                                                                                                              |
 | `@oxform/react`          | `createParts`, `usePart`                                                                                                                |
-| `@oxform/solid`, `/v2`   | `createParts`, `usePart`                                                                                                                |
+| `@oxform/solid`          | `createParts`, `usePart`                                                                                                                |
 
 ## 2. Detect 0.x usage [#detect]
 
@@ -114,7 +106,7 @@ React (`@oxform/react` 0.x). The new parts and hooks come from `createParts(form
 | a reset button                                                                     | `<Reset>`. It calls `reset.all()`: values, field state, entries and form status. An `onClick` of the part runs too.                                                                                                                                         |
 | props of shared components: `UseFieldReturn`, `{ form: AnyFormApi }`, a field name | `FieldHandle<ValuesOf<typeof form>, 'email', 'error'>` (no default for the values and the path), `Path<ValuesOf<typeof form>>` for a name, section 7 for any instance. A status component reads `useSelector` or takes the value as a prop.                 |
 
-Solid 0.x (`@oxform/solid`, `/v2`): `createForm`, `createField`, `createFieldApi`, `createArrayField`,
+Solid 0.x (`@oxform/solid`): `createForm`, `createField`, `createFieldApi`, `createArrayField`,
 `createFormStatus`, `createSubscribe`, `Field`, `ArrayField` and `Subscribe` take the React rows of `useForm`,
 `useField`, `useFieldApi`, `useArrayField`, `useFormStatus`, `useSubscribe`, `<Field>`, `<ArrayField>` and
 `<Subscribe>`, with `createParts` from the Solid entry. `createFormEffect` becomes `useSelector` and Solid's own

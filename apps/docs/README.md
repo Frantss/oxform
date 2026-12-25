@@ -42,7 +42,7 @@ Delete only the headings that the template marks optional.
 | `examples`    | Catalogue ids (`E01`). Guide, reference, extension and recipe pages need at least one |
 
 **Examples.** The example catalogue is the only source of examples. Each id (`E01` to `E33`, and so on) must
-appear in `examples/kit/src`, `examples/react/src`, `examples/solid/src` or `examples/solid-v2/src`. A page
+appear in `examples/kit/src`, `examples/react/src` or `examples/solid/src`. A page
 includes the example file and does not copy it:
 
 ```mdx
@@ -53,9 +53,7 @@ When the example file has relative imports, include it with `meta='no-check="che
 The kit type-checks and tests the file.
 
 **Code fences.** Each `ts` or `tsx` fence needs `twoslash`, or `no-check="<reason>"`, and an import from an
-`@oxform/` entry point. A snippet has 25 lines at most and no `---cut---`. A Solid 1 snippet starts with
-`// @jsxImportSource solid-js`. Solid 2 snippets cannot be checked in this app. Include them from
-`examples/solid-v2`.
+`@oxform/` entry point. A snippet has 25 lines at most and no `---cut---`. Include Solid 2 snippets from `examples/solid`.
 
 **Headings.** A heading that is not a fixed H2 needs an explicit id: `## Title [#id]`. After you add a
 heading, record the id and commit `scripts/heading-ids.json`:
@@ -97,7 +95,7 @@ Other notes:
 ## Playground
 
 Open [the playground](http://localhost:3002/playground) to try the five domain forms in
-React, Solid 1 or Solid 2. The page includes source files, a demo console,
+React or Solid 2. The page includes source files, a demo console,
 reset, and links that retain the framework and example.
 In development, turn on React Scan to highlight renders without resetting the React preview.
 

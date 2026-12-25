@@ -11,7 +11,7 @@ examples: []
 
 Oxform is a form library for TypeScript that does not depend on a UI framework. A form is a chain of extensions on
 `defineForm`, and each extension adds options, state, an api and slots. An adapter turns the slots of a form into
-parts for React, Solid 1 or Solid 2.
+parts for React or Solid 2.
 
 ## The model [#model]
 
@@ -57,8 +57,7 @@ The entry point of an import tells you the category of the API.
 | `@oxform/core/presets`   | Form presets       | `standard`                                                                        |
 | `@oxform/core/adapter`   | Adapter authors    | What an adapter reads from a form. Application code does not import it            |
 | `@oxform/react`          | Adapter            | `createParts`, `usePart` and their types, for React                               |
-| `@oxform/solid`          | Adapter            | The same adapter surface, for Solid 1                                             |
-| `@oxform/solid/v2`       | Adapter            | The same adapter surface, for Solid 2                                             |
+| `@oxform/solid`          | Adapter            | The same adapter surface, for Solid 2                                             |
 
 The packages are ESM only. `@oxform/core` is a peer dependency of each adapter, so an application has one copy of
 it.

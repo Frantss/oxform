@@ -8,7 +8,7 @@ workaround. It is not a public example and has no row in the example catalogue. 
 
 - In: the form below, built with `@oxform/core` public entry points and rendered with `@oxform/react`. Behavior
   specs and type tests in this workspace. No timing or render-count specs.
-- Later: the same form in `@oxform/solid` (Solid 1 and Solid 2), with the same behavior file.
+- Later: the same form in `@oxform/solid` (Solid 2), with the same behavior file.
 - Out: a real lender API, real postcode data, styling beyond what a test needs, and a catalogue row.
 
 ## Fixed inputs of every scenario

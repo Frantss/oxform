@@ -2,7 +2,7 @@
   {
     "row": "Frameworks",
     "library": "Oxform",
-    "value": "React, Solid 1, Solid 2",
+    "value": "React, Solid 2",
     "note": "",
     "source": "/docs/adapters#the-import-that-changes",
     "version": "0.7.0",

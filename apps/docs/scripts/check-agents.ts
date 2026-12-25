@@ -83,7 +83,7 @@ const inventoryExemptPages = new Set([
   'behaviors/scope.mdx',
 ]);
 
-const exampleSources = ['examples/{kit,react,solid,solid-v2}/src/**/*.{ts,tsx}'];
+const exampleSources = ['examples/{kit,react,solid}/src/**/*.{ts,tsx}'];
 
 interface Frontmatter {
   title: string;

@@ -2,7 +2,7 @@ import { createParts } from '@oxform/solid';
 import type { SignIn } from 'example-oxform-kit/schemas/sign-in';
 import { handleSignIn } from 'example-oxform-kit/sign-in-handler';
 import { signInPage } from 'example-oxform-kit/sign-in-page';
-import { renderToString } from 'solid-js/web';
+import { renderToString } from '@solidjs/web';
 import { SignInFields } from './sign-in';
 
 const { Root } = createParts(signInPage);

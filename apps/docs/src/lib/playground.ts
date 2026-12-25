@@ -1,16 +1,11 @@
 export const frameworks = [
   { id: 'react', label: 'React' },
-  { id: 'solid', label: 'Solid 1' },
-  { id: 'solid-v2', label: 'Solid 2' },
+  { id: 'solid', label: 'Solid 2' },
 ] as const;
 export type PlaygroundFramework = (typeof frameworks)[number]['id'];
 
 const appSources = import.meta.glob<string>(
-  [
-    '../../../../examples/react/src/examples/*.{ts,tsx}',
-    '../../../../examples/solid/src/examples/*.{ts,tsx}',
-    '../../../../examples/solid-v2/src/examples/*.{ts,tsx}',
-  ],
+  ['../../../../examples/react/src/examples/*.{ts,tsx}', '../../../../examples/solid/src/examples/*.{ts,tsx}'],
   { query: '?raw', import: 'default', eager: true },
 );
 

@@ -7,8 +7,6 @@ import { basename, dirname, join } from 'node:path';
 const members = ['core', 'react', 'solid'];
 const manifest = folder => JSON.parse(readFileSync(`packages/${folder}/package.json`, 'utf8'));
 const core = manifest('core');
-const solid = manifest('solid').peerDependencies;
-const [v1, v2] = solid['solid-js'].split(' || ');
 const root = mkdtempSync(join(tmpdir(), 'oxform-jsr-'));
 const imports = { '@standard-schema/spec': `npm:@standard-schema/spec@${core.dependencies['@standard-schema/spec']}` };
 
@@ -30,8 +28,7 @@ function stage(folder) {
   }
   if (folder === 'react') deps.react = `npm:react@${pkg.peerDependencies.react}`;
   if (folder === 'solid') {
-    deps['solid-js'] = `npm:solid-js@${v1}`;
-    deps['solid-js/web'] = `${deps['solid-js']}/web`;
+    for (const dep of ['solid-js', '@solidjs/web']) deps[dep] = `npm:${dep}@${pkg.peerDependencies[dep]}`;
   }
   const exports = {};
   for (const [key, target] of Object.entries(pkg.exports)) {
@@ -71,19 +68,11 @@ try {
     workspace: members.map(folder => `./${folder}`),
     imports,
     compilerOptions: { lib: ['deno.window', 'dom', 'dom.iterable'] },
-    scopes: {
-      './solid/dist/v2/': {
-        'solid-js': `npm:solid-js@${v2}`,
-        '@solidjs/web': `npm:@solidjs/web@${solid['@solidjs/web']}`,
-      },
-    },
   });
   deno('publish', '--dry-run', '--no-lock');
   copyFileSync('scripts/jsr/login.ts', join(root, 'login.ts'));
-  for (const file of ['main.ts', 'solid-v2.ts']) {
-    copyFileSync(`scripts/jsr/${file}`, join(root, file));
-    deno('run', '--check', '--no-lock', '--allow-env=NODE_ENV', file);
-  }
+  copyFileSync('scripts/jsr/main.ts', join(root, 'main.ts'));
+  deno('run', '--check', '--no-lock', '--allow-env=NODE_ENV', 'main.ts');
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

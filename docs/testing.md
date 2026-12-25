@@ -83,32 +83,30 @@ uses them. Type tests (`*.test-d.ts`) run no code, so they have no `setup`.
 
 ## File Placement
 
-| Files                                                         | What they test                                                    | Runner                            |
-| ------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------- |
-| `packages/core/src/**/*.spec.ts`                              | One module each, beside it (`paths.ts` and `paths.spec.ts`)       | `unit` project, Node, no `window` |
-| `packages/core/tests/*.spec.ts`                               | Flows across modules, imported only through the `#core*` barrels  | `integration` project, Node       |
-| `packages/core/tests/types/*.test-d.ts`                       | The public types, through the package names                       | `tsc`, no runtime                 |
-| `packages/{react,solid-v1,solid-v2}/src/`                     | Adapter specs, beside their module                                | Browser, Chromium                 |
-| `packages/{react,solid-v1,solid-v2}/tests/parity.spec.*`      | The parity scenarios of `packages/adapter-parity`, in the browser | Browser, Chromium                 |
-| `packages/{react,solid-v1,solid-v2}/tests/server/`            | The server parity scenarios                                       | `test:ssr`, Node                  |
-| `packages/{react,solid-v1,solid-v2}/tests/types/*.test-d.tsx` | The public types of each adapter, through the package names       | `tsc`, no runtime                 |
-| `examples/{react,solid,solid-v2}/tests/`                      | The example apps, one spec per example                            | Browser, Chromium                 |
-| `examples/kit/src/*.spec.ts`, `packages/adapter-parity/src/`  | Shared example code and adapter fixtures, beside their module     | Node                              |
+| Files                                                        | What they test                                                    | Runner                            |
+| ------------------------------------------------------------ | ----------------------------------------------------------------- | --------------------------------- |
+| `packages/core/src/**/*.spec.ts`                             | One module each, beside it (`paths.ts` and `paths.spec.ts`)       | `unit` project, Node, no `window` |
+| `packages/core/tests/*.spec.ts`                              | Flows across modules, imported only through the `#core*` barrels  | `integration` project, Node       |
+| `packages/core/tests/types/*.test-d.ts`                      | The public types, through the package names                       | `tsc`, no runtime                 |
+| `packages/{react,solid}/src/`                                | Adapter specs, beside their module                                | Browser, Chromium                 |
+| `packages/{react,solid}/tests/parity.spec.*`                 | The parity scenarios of `packages/adapter-parity`, in the browser | Browser, Chromium                 |
+| `packages/{react,solid}/tests/server/`                       | The server parity scenarios                                       | `test:ssr`, Node                  |
+| `packages/{react,solid}/tests/types/*.test-d.tsx`            | The public types of each adapter, through the package names       | `tsc`, no runtime                 |
+| `examples/{react,solid}/tests/`                              | The example apps, one spec per example                            | Browser, Chromium                 |
+| `examples/kit/src/*.spec.ts`, `packages/adapter-parity/src/` | Shared example code and adapter fixtures, beside their module     | Node                              |
 
 - Use `*.spec.ts` for code without JSX and `*.spec.tsx` for code with JSX.
-- `packages/solid` publishes the build of `solid-v1` and `solid-v2` and has no specs. Put a Solid spec in
-  the private workspace of its runtime.
 - A core module that holds only types (`types.ts`, `*-types.ts`) needs no sibling spec. Its type tests go in
   `tests/types/`.
 
 ## Runners
 
 Import test functions and assertions from `vite-plus/test`. The root `vite.config.ts` runs browser specs
-with Playwright in headless Chromium at 1280 × 720. `solid-v2` also runs a mobile instance at 390 × 844.
+with Playwright in headless Chromium at 1280 × 720. `solid` also runs a mobile instance at 390 × 844.
 Core runs in Node only.
 
 Browser specs render with `vitest-browser-react` (React examples), `createRoot` from `react-dom/client` (the
-React adapter), or `render` from `solid-js/web` or `@solidjs/web` (Solid). Use locators from `vite-plus/test/browser`, await renders and interactions, and use
+React adapter), or `render` from `@solidjs/web` (Solid). Use locators from `vite-plus/test/browser`, await renders and interactions, and use
 `expect.element` for a DOM assertion that may need to retry.
 
 ## Cases and Assertions
@@ -157,7 +155,7 @@ it('rejects an unknown path', () => {
 pnpm run test                                                # every workspace
 pnpm run test:coverage                                       # core unit coverage
 pnpm --dir packages/core run test src/main/context.spec.ts  # one core spec
-pnpm --dir packages/solid-v2 run test                        # one adapter, in the browser
+pnpm --dir packages/solid run test                        # one adapter, in the browser
 ```
 
 Vite+ runs tests once. Use a package's `pnpm run test:dev` for watch mode.

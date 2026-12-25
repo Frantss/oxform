@@ -8,7 +8,6 @@ const declarations: Record<string, string> =
     : {
         '@oxform/react': '../react/dist/index.d.ts',
         '@oxform/solid': '../solid/dist/index.d.ts',
-        '@oxform/solid/v2': '../solid/dist/v2/index.d.ts',
       };
 
 const findings: string[] = [];

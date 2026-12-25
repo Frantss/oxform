@@ -18,7 +18,6 @@ const entryPoints = [
   '@oxform/core/adapter',
   '@oxform/react',
   '@oxform/solid',
-  '@oxform/solid/v2',
 ] as const;
 
 const principles = ['composable', 'reusable', 'extensible', 'type-safe', 'lightweight'] as const;

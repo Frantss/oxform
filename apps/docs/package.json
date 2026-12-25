@@ -5,10 +5,10 @@
   "type": "module",
   "sideEffects": false,
   "scripts": {
-    "dev": "pnpm run comparison:generate && pnpm --dir ../../examples/react exec vp build --mode scan && vp run example-oxform-solid#build && vp run example-oxform-solid-v2#build && cf dev",
+    "dev": "pnpm run comparison:generate && pnpm --dir ../../examples/react exec vp build --mode scan && vp run example-oxform-solid#build && cf dev",
     "build": "pnpm run comparison:generate && pnpm run playground:build && cf build",
     "comparison:generate": "node scripts/generate-comparison.ts",
-    "playground:build": "vp run example-oxform-react#build && vp run example-oxform-solid#build && vp run example-oxform-solid-v2#build",
+    "playground:build": "vp run example-oxform-react#build && vp run example-oxform-solid#build",
     "preview": "vp preview",
     "deploy": "pnpm run build && cf deploy --prebuilt --mode production",
     "check:types": "fumadocs-mdx && tsrs --noEmit",
@@ -20,6 +20,7 @@
     "@oxform/core": "workspace:*",
     "@oxform/react": "workspace:*",
     "@oxform/solid": "workspace:*",
+    "@solidjs/web": "^2.0.6",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-start": "1.169.4",
     "fumadocs-core": "16.17.8",
@@ -30,7 +31,7 @@
     "lucide-react": "^1.62.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "solid-js": "^1.9.17",
+    "solid-js": "^2.0.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -44,7 +45,6 @@
     "cf": "1.0.0-beta.27",
     "example-oxform-react": "workspace:*",
     "example-oxform-solid": "workspace:*",
-    "example-oxform-solid-v2": "workspace:*",
     "tailwindcss": "^4.3.3",
     "tsrs": "catalog:",
     "typescript": "^7.0.2",

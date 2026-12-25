@@ -1,4 +1,4 @@
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import { connectPlayground } from '../../playground-runtime';
 import { exampleOf } from './examples';
 import '../../playground.css';

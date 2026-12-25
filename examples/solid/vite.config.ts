@@ -1,6 +1,6 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite-plus';
-import solid from 'vite-plugin-solid';
+import solid from '@solidjs/vite-plugin';
 import { base } from '../../vite.config';
 
 const source = (path: string) => fileURLToPath(new URL(`../../packages/${path}`, import.meta.url));
@@ -17,15 +17,28 @@ export default defineConfig({
     },
   },
   plugins: [solid()],
-  optimizeDeps: { include: ['solid-js', 'solid-js/web', 'vite-plus/test/browser'] },
-  // The server tests run in Node with the server build of Solid (`vite.ssr.config.ts`).
-  test: { ...base.test, environment: 'node', exclude: ['tests/server/**', 'node_modules/**'] },
+  optimizeDeps: { include: ['solid-js', '@solidjs/web', 'vite-plus/test/browser'] },
+  test: {
+    ...base.test,
+    environment: 'node',
+    // The server tests run in Node with the server build of Solid (`vite.ssr.config.ts`).
+    exclude: ['tests/server/**', 'node_modules/**'],
+    // As in `packages/solid`, the flows also run at the size of a phone (03-testing.md).
+    browser: {
+      ...base.test?.browser,
+      instances: [
+        { browser: 'chromium', name: 'desktop', viewport: { width: 1280, height: 720 } },
+        { browser: 'chromium', name: 'mobile', viewport: { width: 390, height: 844 } },
+      ],
+    },
+  },
   resolve: {
+    dedupe: ['solid-js', '@solidjs/web'],
     // The sources of the packages, so the app needs no build of them. Each entry point is matched whole.
     alias: [
       { find: /^@oxform\/core$/u, replacement: source('core/export/index.ts') },
       { find: /^@oxform\/core\/(adapter|behaviors|presets)$/u, replacement: source('core/export/$1.ts') },
-      { find: /^@oxform\/solid$/u, replacement: source('solid-v1/export/index.ts') },
+      { find: /^@oxform\/solid$/u, replacement: source('solid/export/index.ts') },
     ],
   },
 });

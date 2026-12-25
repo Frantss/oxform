@@ -1,5 +1,4 @@
-import { createSignal, For } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import { createSignal, For, Show } from 'solid-js';
 import { exampleOf, examples } from './examples';
 
 /** The five domain forms, one at a time. The id of the shown form is in the address, as in the playground. */
@@ -28,7 +27,9 @@ export const App = () => {
       </nav>
       <main>
         <h1>{shown().label}</h1>
-        <Dynamic component={shown().Component} />
+        <Show when={shown()} keyed>
+          {example => <example.Component />}
+        </Show>
       </main>
     </>
   );

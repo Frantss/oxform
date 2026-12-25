@@ -3,9 +3,9 @@
   "compilerOptions": {
     "noEmit": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "paths": {
-      "@oxform/solid-v1": ["../../export/index.ts"]
+      "@oxform/solid": ["../../export/index.ts"]
     }
   },
   "include": ["./*.test-d.tsx"]

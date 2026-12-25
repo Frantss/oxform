@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite-plus';
-import solid from 'vite-plugin-solid';
+import solid from '@solidjs/vite-plugin';
 import app from './vite.config';
 
 /** The server tests: Solid renders to a string in Node, with its server build and no browser. */

@@ -1,6 +1,6 @@
 ---
-title: Solid 1
-description: Render the slots of a form as Solid 1 components and read its state with the adapter hooks of @oxform/solid.
+title: Solid 2
+description: Render the slots of a form as Solid 2 components and read its state with the adapter hooks of @oxform/solid.
 type: adapter
 entry: ['@oxform/solid']
 principles: [type-safe]
@@ -9,14 +9,26 @@ examples: [E29, E30, E31, E32, E33, E26, E27]
 
 ## Install
 
+Install Solid 2, its web renderer and its Vite support:
+
 ```bash
-npm install @oxform/core @oxform/solid solid-js@1
+npm install @oxform/core @oxform/solid solid-js@2 @solidjs/web@2
+npm install -D @solidjs/vite-plugin@3
 ```
 
-`@oxform/core` and Solid 1.9 are peer dependencies. The package is ESM only. `@oxform/solid` exports
-the same names as `@oxform/react`: `createParts`, `usePart`, and the types `PartElements`, `PartRender`,
-`PartProps`, `PartComponent`, `PartComponents`, `RootProps`, `RootComponent` and `FormHooks`. For Solid 2, import
-from `@oxform/solid/v2` (see [Solid 2](/docs/adapters/solid-v2)).
+Import from `@oxform/solid`. Set up the Solid 2 compiler:
+
+- Add `solid()` of `@solidjs/vite-plugin` to `plugins` in the Vite configuration. For a server build, use
+  `solid({ ssr: true })`.
+- Give Vite `resolve: { dedupe: ['solid-js', '@solidjs/web'] }`, so the application and the adapter share one copy
+  of Solid.
+- In `tsconfig.json`, take JSX from `@solidjs/web`:
+
+```json
+{ "compilerOptions": { "jsx": "preserve", "jsxImportSource": "@solidjs/web" } }
+```
+
+Import `JSX`, `render`, `hydrate` and `renderToString` from `@solidjs/web`.
 
 ## Create the parts
 
@@ -25,20 +37,15 @@ component has the capitalized slot name: the slot `fieldError` gives `FieldError
 per form object. The second argument changes the element that a slot declares, by slot name. An unknown name throws
 `oxform: the form has no part "name".`
 
-<Tabs groupId='framework' items={['React', 'Solid 1', 'Solid 2']}>
+<Tabs groupId='framework' items={['React', 'Solid 2']}>
   <Tab value='React'>
     <include meta='no-check="checked in the React example"'>
       ../../../../../examples/react/src/examples/sign-in.tsx
     </include>
   </Tab>
-  <Tab value='Solid 1'>
-    <include meta='no-check="checked in the Solid 1 example"'>
-      ../../../../../examples/solid/src/examples/sign-in.tsx
-    </include>
-  </Tab>
   <Tab value='Solid 2'>
     <include meta='no-check="solid 2 types, checked in the Solid 2 example"'>
-      ../../../../../examples/solid-v2/src/examples/sign-in.tsx
+      ../../../../../examples/solid/src/examples/sign-in.tsx
     </include>
   </Tab>
 </Tabs>
@@ -88,20 +95,15 @@ that the hook follows.
 `useSelector` returns an accessor of what the selector reads. Call it in JSX or in another reactive scope. The
 order summary reads the country only, so its text updates only when the country changes (E32).
 
-<Tabs groupId='framework' items={['React', 'Solid 1', 'Solid 2']}>
+<Tabs groupId='framework' items={['React', 'Solid 2']}>
   <Tab value='React'>
     <include meta='no-check="checked in the React example"'>
       ../../../../../examples/react/src/examples/order-summary.tsx
     </include>
   </Tab>
-  <Tab value='Solid 1'>
-    <include meta='no-check="checked in the Solid 1 example"'>
-      ../../../../../examples/solid/src/examples/order-summary.tsx
-    </include>
-  </Tab>
   <Tab value='Solid 2'>
     <include meta='no-check="solid 2 types, checked in the Solid 2 example"'>
-      ../../../../../examples/solid-v2/src/examples/order-summary.tsx
+      ../../../../../examples/solid/src/examples/order-summary.tsx
     </include>
   </Tab>
 </Tabs>
@@ -127,20 +129,15 @@ export const useCountry = () => useSelector(state => state.values.country);
 `useScope('billing')` gives the scope of the billing address. `AddressFields` passes it to each part as `scope`, so
 the names of its parts are paths of the address (E31). It reads `props.scope`, not a destructured `scope`.
 
-<Tabs groupId='framework' items={['React', 'Solid 1', 'Solid 2']}>
+<Tabs groupId='framework' items={['React', 'Solid 2']}>
   <Tab value='React'>
     <include meta='no-check="checked in the React example"'>
       ../../../../../examples/react/src/examples/address-fields.tsx
     </include>
   </Tab>
-  <Tab value='Solid 1'>
-    <include meta='no-check="checked in the Solid 1 example"'>
-      ../../../../../examples/solid/src/examples/address-fields.tsx
-    </include>
-  </Tab>
   <Tab value='Solid 2'>
     <include meta='no-check="solid 2 types, checked in the Solid 2 example"'>
-      ../../../../../examples/solid-v2/src/examples/address-fields.tsx
+      ../../../../../examples/solid/src/examples/address-fields.tsx
     </include>
   </Tab>
 </Tabs>
@@ -152,20 +149,15 @@ with its item (E33). A row is not rendered again when it moves, so it takes its 
 accessor of its index. The id of a field follows its path, not its item: after a move, `members.0.email` is the
 field of the member that is now first.
 
-<Tabs groupId='framework' items={['React', 'Solid 1', 'Solid 2']}>
+<Tabs groupId='framework' items={['React', 'Solid 2']}>
   <Tab value='React'>
     <include meta='no-check="checked in the React example"'>
       ../../../../../examples/react/src/examples/member-list.tsx
     </include>
   </Tab>
-  <Tab value='Solid 1'>
-    <include meta='no-check="checked in the Solid 1 example"'>
-      ../../../../../examples/solid/src/examples/member-list.tsx
-    </include>
-  </Tab>
   <Tab value='Solid 2'>
     <include meta='no-check="solid 2 types, checked in the Solid 2 example"'>
-      ../../../../../examples/solid-v2/src/examples/member-list.tsx
+      ../../../../../examples/solid/src/examples/member-list.tsx
     </include>
   </Tab>
 </Tabs>
@@ -174,23 +166,18 @@ field of the member that is now first.
 
 `usePart(form, slot, slotProps, props, tag)` renders one slot of the form in another element, inside a `Root` of the
 same form object. `slotProps` are the props of the slot, such as `{ name: 'country' }`. `props` are the props of
-the part for that element, so a wrapper can take `PartProps<'select'>` and pass them on with `mergeProps`. The
+the part for that element, so a wrapper can take `PartProps<'select'>` and pass them on with `merge` from `solid-js`. The
 country select renders the `field` slot in a `select` (E30).
 
-<Tabs groupId='framework' items={['React', 'Solid 1', 'Solid 2']}>
+<Tabs groupId='framework' items={['React', 'Solid 2']}>
   <Tab value='React'>
     <include meta='no-check="checked in the React example"'>
       ../../../../../examples/react/src/examples/country-select.tsx
     </include>
   </Tab>
-  <Tab value='Solid 1'>
-    <include meta='no-check="checked in the Solid 1 example"'>
-      ../../../../../examples/solid/src/examples/country-select.tsx
-    </include>
-  </Tab>
   <Tab value='Solid 2'>
     <include meta='no-check="solid 2 types, checked in the Solid 2 example"'>
-      ../../../../../examples/solid-v2/src/examples/country-select.tsx
+      ../../../../../examples/solid/src/examples/country-select.tsx
     </include>
   </Tab>
 </Tabs>
@@ -200,7 +187,7 @@ For one use, the `render` prop of a part is enough: `<Field name='region' render
 ## Server rendering
 
 The rules of [Server rendering](/docs/concepts/server-rendering) apply. Keep the form at module scope, and let
-each render make its own instance. Render with `renderToString` of `solid-js/web` in the server build of Solid,
+each render make its own instance. Render with `renderToString` of `@solidjs/web` in the server build of Solid,
 and start the client with `hydrate`. The first HTML has the state at creation: the values, the `aria-*` and
 `data-*` attributes, and `disabled`. No state is serialized: the client makes its own instance from the same
 options.
@@ -211,20 +198,15 @@ options.
 - A request handler can make an instance, submit it, and give it to `Root` as `form`. The HTML then has the posted
   values and their errors (E27). See [A form without JavaScript](/docs/recipes/form-without-javascript).
 
-<Tabs groupId='framework' items={['React', 'Solid 1', 'Solid 2']}>
+<Tabs groupId='framework' items={['React', 'Solid 2']}>
   <Tab value='React'>
     <include meta='no-check="checked in the React example"'>
       ../../../../../examples/react/src/examples/sign-in-server.tsx
     </include>
   </Tab>
-  <Tab value='Solid 1'>
-    <include meta='no-check="checked in the Solid 1 example"'>
-      ../../../../../examples/solid/src/examples/sign-in-server.tsx
-    </include>
-  </Tab>
   <Tab value='Solid 2'>
     <include meta='no-check="solid 2 types, checked in the Solid 2 example"'>
-      ../../../../../examples/solid-v2/src/examples/sign-in-server.tsx
+      ../../../../../examples/solid/src/examples/sign-in-server.tsx
     </include>
   </Tab>
 </Tabs>
@@ -234,7 +216,7 @@ options.
 The export names and the parts are the same as in [React](/docs/adapters/react). These are the differences, and
 the reason for each.
 
-| Item                          | React                                       | Solid 1                                                                                     | Reason                                                                  |
+| Item                          | React                                       | Solid 2                                                                                     | Reason                                                                  |
 | ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `useSelector` result          | `Selected`                                  | `Accessor<Selected>`                                                                        | A Solid component runs once. A plain value is never updated             |
 | `useField`, `useArray` result | The handle. The component renders again     | The handle. `state`, `get()` and `ids` track when read in a reactive scope                  | No second render                                                        |
@@ -243,14 +225,14 @@ the reason for each.
 | `render`                      | Element or function                         | Function only: `(props, state: Accessor<State>) => JSX.Element`                             | A Solid JSX element is a DOM node. It cannot be cloned with new props   |
 | Part props                    | Read per render                             | Read through the props object inside reactive scopes. No destructuring                      | Solid props are getters                                                 |
 | Absent part                   | Returns `null`                              | Conditional rendering. The element is created and disposed, and `bind` follows it           | No second render                                                        |
-| `Root` options                | Layout effect on each render                | A computation that tracks the props                                                         | A component runs once                                                   |
+| `Root` options                | Layout effect on each render                | `createEffect(compute, effect)`                                                             | Solid 2 separates reads and writes and skips the effect on the server   |
 | Form id                       | `useId`                                     | `createUniqueId`                                                                            | Each is the hydration-safe id of the framework                          |
 | Store on the server           | `useSyncExternalStore` server snapshot      | Reads `store.state` directly. No subscription on the server                                 | Nothing updates on the server                                           |
 | Cleanup                       | Effect cleanup                              | `onCleanup` of the owner. Every hook needs an owner                                         | Solid runs cleanups with the owner                                      |
-| Element creation              | `createElement(tag)`                        | The `Dynamic` element of `solid-js/web`                                                     | The tag is data                                                         |
+| Element creation              | `createElement(tag)`                        | The `Dynamic` element of `@solidjs/web`                                                     | The tag is data                                                         |
 | Multiple select value         | React selects the options of a list `value` | The part sets `selected` on each option                                                     | Solid sets `value` as a property, which takes no list                   |
 | Focus across a list move      | React moves one node of a swap              | The part puts the focus back after a store write, and drops the events that the write fires | Solid moves both nodes of a swap, and the browser blurs a moved element |
-| Boolean `aria-*` value        | `"true"` or `"false"`                       | The same                                                                                    | Solid 1 writes a boolean value as the string `"true"` or `"false"`      |
+| Boolean `aria-*` value        | `"true"` or `"false"`                       | The part writes the boolean as a string                                                     | Solid 2 treats booleans as attribute presence                           |
 | `'use client'`                | Yes                                         | No                                                                                          | It is for React Server Components only                                  |
 
 ## Common mistakes
@@ -268,6 +250,5 @@ the reason for each.
 
 - [Adapters](/docs/adapters)
 - [React](/docs/adapters/react)
-- [Solid 2](/docs/adapters/solid-v2)
 - [Quick start](/docs/quick-start)
 - [A part with another element](/docs/recipes/another-element)

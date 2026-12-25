@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 
 const examplesRoot = fileURLToPath(new URL('../../examples/', import.meta.url));
-const frameworks = ['react', 'solid', 'solid-v2'] as const;
+const frameworks = ['react', 'solid'] as const;
 const contentTypes: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

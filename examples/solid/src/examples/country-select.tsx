@@ -1,6 +1,6 @@
 import { usePart, type PartProps } from '@oxform/solid';
 import { countries } from 'example-oxform-kit/schemas/checkout';
-import { For, mergeProps } from 'solid-js';
+import { For, merge } from 'solid-js';
 import { checkoutForm } from './checkout-form';
 
 /** E30. The country is a `select`, and the `field` part renders an `input`, so this renders the slot in a `select`. */
@@ -9,7 +9,7 @@ export const CountrySelect = (props: PartProps<'select'>) =>
     checkoutForm,
     'field',
     { name: 'country' },
-    mergeProps(props, {
+    merge(props, {
       children: (
         <>
           <option value=''>Choose a country</option>
