@@ -67,4 +67,4 @@ jobs:
 
       - name: Run tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: pnpm run test
+        run: pnpm run test:integration && pnpm run test:adapters && pnpm run test:examples
