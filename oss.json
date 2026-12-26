@@ -1,0 +1,9 @@
+{
+  "versioning": "pride",
+  "versions": "together",
+  "publish": {
+    "@oxform/core": ["npm"],
+    "@oxform/react": ["npm"],
+    "@oxform/solid": ["npm"]
+  }
+}
