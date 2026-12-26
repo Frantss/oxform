@@ -72,7 +72,7 @@ try {
   deno('publish', '--dry-run', '--no-lock');
   copyFileSync('scripts/jsr/login.ts', join(root, 'login.ts'));
   copyFileSync('scripts/jsr/main.ts', join(root, 'main.ts'));
-  deno('run', '--check', '--no-lock', '--allow-env=NODE_ENV', 'main.ts');
+  deno('check', '--no-lock', 'main.ts');
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

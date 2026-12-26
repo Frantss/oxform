@@ -25,6 +25,8 @@ check() {
 }
 
 consumer main "$dir"/*.tgz "$(peer react react)" "$(peer react @types/react)" "$(peer solid solid-js)" "$(peer solid @solidjs/web)"
+cp "$root"/scripts/jsr/*.ts .
+node main.ts
 node "$root/scripts/test-bundles.mjs"
 cat > consumer.mts <<'TS'
 import { defineForm } from '@oxform/core';
