@@ -41,7 +41,15 @@ export default defineWorkflow('ci', {
   steps: [
     setup.node(),
     setup.pnpm(),
-    { name: 'Audit dependencies', run: 'pnpm audit && pnpm audit signatures' },
+    {
+      name: 'Audit dependencies',
+      run: `pnpm audit &
+        advisories=$!
+        result=0
+        pnpm audit signatures || result=$?
+        wait "$advisories" || result=$?
+        exit "$result"`,
+    },
     { name: 'Install', run: 'pnpm install --frozen-lockfile' },
     {
       name: 'Build workspace',
