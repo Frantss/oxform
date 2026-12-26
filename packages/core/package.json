@@ -1,7 +1,11 @@
 {
   "name": "@oxform/core",
   "version": "0.7.0",
-  "description": "Oxform is a lean and flexible framework-agnostic form library.",
+  "description": "Framework-independent form state, validation and extensions for TypeScript.",
+  "homepage": "https://source.tanstack.com/@frantss/oxform/tree/main/packages/core",
+  "bugs": {
+    "url": "https://source.tanstack.com/@frantss/oxform/issues"
+  },
   "license": "MIT",
   "author": "Frantss <frantss.bongiovanni@gmail.com>",
   "repository": {

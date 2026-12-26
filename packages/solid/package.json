@@ -2,6 +2,10 @@
   "name": "@oxform/solid",
   "version": "0.7.0",
   "description": "Solid bindings for Oxform.",
+  "homepage": "https://source.tanstack.com/@frantss/oxform/tree/main/packages/solid",
+  "bugs": {
+    "url": "https://source.tanstack.com/@frantss/oxform/issues"
+  },
   "license": "MIT",
   "author": "Frantss <frantss.bongiovanni@gmail.com>",
   "repository": {

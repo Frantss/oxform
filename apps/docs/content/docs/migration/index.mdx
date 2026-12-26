@@ -1,6 +1,6 @@
 ---
 title: Migrate from 0.x
-description: Move an application from Oxform 0.x to 0.7.0, one form at a time.
+description: Migrate to the extension API in Oxform 0.8.0, one form at a time.
 type: overview
 entry: ['@oxform/core', '@oxform/core/behaviors', '@oxform/core/presets', '@oxform/react', '@oxform/solid']
 principles: []
@@ -10,18 +10,24 @@ examples: []
 ## In short
 
 This guide is for a coding agent that moves an application from Oxform 0.x (`@oxform/core` 0.6.0, `@oxform/react`
-0.6.0, `@oxform/solid` 0.2.0) to 0.7.0 on the `standard` preset. No codemod and no compatibility layer ship. Follow
+0.6.0, `@oxform/solid` 0.2.0) to 0.8.0 on the `standard` preset. No codemod and no compatibility layer ship. Follow
 the sections in order, and change no code before section 2 is complete.
 
 ## 1. Preconditions and packages [#packages]
 
 1. Start from a clean working tree where the type check and the tests pass.
 2. The packages are ESM only. Convert each `require('@oxform/...')` consumer to ESM before you continue.
-3. Replace the packages. Add `@oxform/core` to `dependencies`: it is now a peer dependency of each adapter.
+3. Choose the command for your adapter. Both adapters require `@oxform/core` as a peer dependency.
 
    ```bash
-   pnpm add @oxform/core@0.7.0 @oxform/react@0.7.0   # Solid: @oxform/solid@0.7.0
+   # React
+   pnpm add @oxform/core@0.8.0 @oxform/react@0.8.0
+   # Solid
+   pnpm add @oxform/core@0.8.0 @oxform/solid@0.8.0 solid-js@2 @solidjs/web@2
    ```
+
+   For Solid, replace `@oxform/solid/v2` imports with `@oxform/solid`. Set `jsxImportSource` to `@solidjs/web`.
+   With Vite, use `@solidjs/vite-plugin@3`.
 
 4. Import by category. An adapter no longer re-exports `formOptions` or core types.
 
@@ -153,7 +159,7 @@ Migrate one form at a time. Keep the type check green between forms.
 
 Before (0.x). `invite` is application code.
 
-```tsx no-check="0.x code: the docs app installs only 0.7.0"
+```tsx no-check="legacy API example"
 import { Field, useForm } from '@oxform/react';
 import z from 'zod';
 
@@ -248,7 +254,7 @@ export function TeamInvites() {
 Do not:
 
 - write a compatibility shim or wrapper that restores a 0.x name;
-- keep 0.x and `0.7.0` installed together, or keep two copies of `@oxform/core`;
+- keep an older release and `0.8.0` installed together, or keep two copies of `@oxform/core`;
 - hand-edit generated types or declaration files to make the type check pass.
 
 For a 0.x feature with no replacement, apply section 7.
