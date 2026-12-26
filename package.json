@@ -26,7 +26,7 @@
     "fix:format": "vp fmt --write",
     "fix:all": "pnpm run fix:rules && pnpm run fix:format",
     "version:add": "changeset add",
-    "version:bump": "changeset version",
+    "version:bump": "changeset version && pnpm install --lockfile-only --ignore-scripts && vp fmt --write packages/*/package.json packages/*/CHANGELOG.md",
     "publish": "changeset publish",
     "prepublish": "pnpm run verify",
     "prepare": "node scripts/install-hooks.mjs",
@@ -45,7 +45,8 @@
     "test:adapters": "vp run @oxform/adapter-parity#test && vp run @oxform/react#test && vp run @oxform/solid#test",
     "test:examples": "vp run example-oxform-kit#test && vp run example-oxform-react#test && vp run example-oxform-solid#test",
     "test:e2e": "pnpm --dir examples/stress run test:e2e --workers=2 --reporter=dot",
-    "test:integration": "vp run @oxform/core#test:integration"
+    "test:integration": "vp run @oxform/core#test:integration",
+    "version:status": "changeset status"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",
