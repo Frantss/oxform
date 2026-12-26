@@ -29,6 +29,8 @@ catalog:
   vitest: 5.1.2
 
 overrides:
+  '@cloudflare/vite-plugin>ws@8.21.0': 8.23.4
+  'miniflare>ws@8.21.0': 8.23.4
   vite@*: 'catalog:'
   vitest@*: 5.1.2
 
