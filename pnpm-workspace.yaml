@@ -15,6 +15,7 @@ catalog:
   '@vitest/browser-playwright': 5.1.2
   '@vitest/coverage-v8': 5.1.2
   deno: 2.9.10
+  esbuild: 0.28.2
   lefthook: 2.3.3
   playwright: 1.64.1
   publint: 0.3.25

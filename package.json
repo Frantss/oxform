@@ -53,6 +53,7 @@
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "deno": "catalog:",
+    "esbuild": "catalog:",
     "lefthook": "catalog:",
     "playwright": "catalog:",
     "typescript": "catalog:",

@@ -197,6 +197,9 @@ catalogs:
     deno:
       specifier: 2.9.10
       version: 2.9.10
+    esbuild:
+      specifier: 0.28.2
+      version: 0.28.2
     lefthook:
       specifier: 2.3.3
       version: 2.3.3
@@ -251,6 +254,9 @@ importers:
       deno:
         specifier: 'catalog:'
         version: 2.9.10
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.28.2
       lefthook:
         specifier: 'catalog:'
         version: 2.3.3
