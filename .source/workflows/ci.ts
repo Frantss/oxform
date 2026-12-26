@@ -1,6 +1,36 @@
 // @ts-expect-error Source provides this module when it plans the workflow.
 import { defineWorkflow, pullRequest, push, setup } from '@tanstack-source/ci';
 
+const shared = [
+  '.source/workflows/**',
+  '.node-version',
+  '.gitignore',
+  'package.json',
+  'pnpm-lock.yaml',
+  'pnpm-workspace.yaml',
+  'tsconfig.json',
+  'vite.config.ts',
+  'packages/adapter-parity/*.*',
+  'packages/adapter-parity/scripts/**',
+  'packages/adapter-parity/src/**',
+  'examples/*.*',
+];
+
+const tests = [
+  ...shared,
+  'packages/*/*.*',
+  'packages/*/export/**',
+  'packages/*/src/**',
+  'packages/*/tests/**',
+  'packages/*/scripts/**',
+  'examples/*/*.*',
+  'examples/*/src/**',
+  'examples/*/tests/**',
+  'examples/*/public/**',
+  'examples/stress/server/**',
+  'scripts/**',
+];
+
 export default defineWorkflow('ci', {
   on: [pullRequest({ branches: ['main'] }), push()],
 }).job('verify', {
@@ -14,34 +44,51 @@ export default defineWorkflow('ci', {
     { name: 'Audit dependencies', run: 'pnpm audit && pnpm audit signatures' },
     { name: 'Install', run: 'pnpm install --frozen-lockfile' },
     {
-      name: 'Verify packages, examples and docs',
-      run: 'pnpm run verify',
+      name: 'Build workspace',
+      run: 'pnpm run build',
+      cache: {
+        package: 'apps/docs',
+        inputs: shared,
+        outputs: [
+          'packages/core/dist',
+          'packages/react/dist',
+          'packages/solid/dist',
+          'examples/react/dist',
+          'examples/solid/dist',
+          'apps/docs/.cloudflare/output/v0/workers/default/assets',
+        ],
+      },
+    },
+    {
+      name: 'Validate packages and docs',
+      run: 'sh scripts/verify.sh checks',
       cache: {
         package: 'apps/docs',
         inputs: [
+          ...shared,
+          'examples/stress/*.*',
+          'examples/stress/src/**',
+          'examples/stress/server/**',
+          'examples/stress/tests/**',
           '.changeset/**',
           '.claude/launch.json',
           '.github/**',
-          '.gitignore',
-          '.node-version',
           'AGENTS.md',
           'bench/**',
           'docs/**',
-          'examples/playground-runtime.ts',
-          'examples/playground.css',
-          'examples/stress/*.*',
-          'examples/stress/server/**',
-          'examples/stress/src/**',
-          'examples/stress/tests/**',
           'lefthook.yml',
+          'oss.json',
           'license.md',
           'readme.md',
           'reports/**',
           'scripts/**',
-          'tsconfig.json',
-          'vite.config.ts',
         ],
       },
+    },
+    {
+      name: 'Run tests',
+      run: 'sh scripts/verify.sh tests',
+      cache: { inputs: tests },
     },
   ],
 });
