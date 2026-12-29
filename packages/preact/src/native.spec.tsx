@@ -190,6 +190,18 @@ describe('native behavior', () => {
     }
   });
 
+  it.each([
+    { name: 'another element', render: <div /> },
+    { name: 'no element', render: () => <output>custom</output> },
+  ])('accepts an array value on a custom field with $name', async ({ render: custom }) => {
+    using subject = setup();
+    subject.mount(<Field name='tags' render={custom} />);
+
+    await act(() => void subject.instance.values.set('tags', ['a', 'c']));
+
+    expect(subject.instance.values.get('tags')).toEqual(['a', 'c']);
+  });
+
   it('runs the cleanups of its instance and lets go of the element when Root leaves at once', () => {
     const container = document.body.appendChild(document.createElement('div'));
     let instance!: ReturnType<ReturnType<typeof createParts<typeof form>>['useForm']>;

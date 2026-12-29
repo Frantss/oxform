@@ -122,7 +122,8 @@ export const PartView = ({
     const value = view?.attrs.value;
     latestValueRef.current = value;
     // Preact writes the value of a single select itself.
-    if (Array.isArray(value)) selectOptions(elementRef.current as HTMLSelectElement, value);
+    const element = elementRef.current;
+    if (Array.isArray(value) && element instanceof HTMLSelectElement) selectOptions(element, value);
   });
 
   const attach = useCallback(
