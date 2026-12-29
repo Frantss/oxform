@@ -14,6 +14,8 @@ const shared = [
   'packages/adapter-parity/scripts/**',
   'packages/adapter-parity/src/**',
   'examples/*.*',
+  // `apps/docs` does not depend on this adapter, so its `package` inputs leave it out.
+  'packages/preact/**',
 ];
 
 const tests = [
