@@ -43,7 +43,7 @@
     "check:client-directive": "node scripts/check-client-directive.ts"
   },
   "dependencies": {
-    "@tanstack/react-store": "^0.11.2"
+    "@tanstack/react-store": "^0.11.4"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
