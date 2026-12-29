@@ -7,6 +7,7 @@ for (const [specifier, budgets] of Object.entries({
   '@oxform/core/behaviors': { '*': 7544, status: 1994 },
   '@oxform/core/presets': { '*': 7562 },
   '@oxform/core/adapter': { '*': 914, joinPath: 442 },
+  '@oxform/preact': { '*': 2955, createParts: 2905 },
   '@oxform/react': { '*': 3785, createParts: 3734 },
   '@oxform/solid': { '*': 2739, createParts: 2692 },
 })) {
@@ -20,7 +21,7 @@ for (const [specifier, budgets] of Object.entries({
       write: false,
       format: 'esm',
       target: 'es2022',
-      external: ['react', 'react-dom', 'solid-js', '@solidjs/web'],
+      external: ['preact', 'react', 'react-dom', 'solid-js', '@solidjs/web'],
       legalComments: 'none',
       logLevel: 'silent',
     });

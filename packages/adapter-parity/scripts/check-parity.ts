@@ -6,6 +6,7 @@ const declarations: Record<string, string> =
   process.argv.length > 2
     ? Object.fromEntries(process.argv.slice(2).map(pair => pair.split('=') as [string, string]))
     : {
+        '@oxform/preact': '../preact/dist/index.d.ts',
         '@oxform/react': '../react/dist/index.d.ts',
         '@oxform/solid': '../solid/dist/index.d.ts',
       };

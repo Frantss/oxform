@@ -3,6 +3,7 @@
   "versions": "together",
   "publish": {
     "@oxform/core": ["npm"],
+    "@oxform/preact": ["npm"],
     "@oxform/react": ["npm"],
     "@oxform/solid": ["npm"]
   }

@@ -59,6 +59,7 @@ export default defineWorkflow('ci', {
         inputs: shared,
         outputs: [
           'packages/core/dist',
+          'packages/preact/dist',
           'packages/react/dist',
           'packages/solid/dist',
           'examples/react/dist',

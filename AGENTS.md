@@ -4,8 +4,8 @@ Read [the Home Repo instructions](../AGENTS.md) first. For a standalone checkout
 
 ## Oxform-specific guidance
 
-Oxform is a TypeScript monorepo for a framework-agnostic form library with React and Solid
-bindings, using pnpm workspaces. Use pnpm for development.
+Oxform is a TypeScript monorepo for a framework-agnostic form library with Preact, React
+and Solid bindings, using pnpm workspaces. Use pnpm for development.
 
 Read `readme.md`, then the relevant package readme and code. This file defines how
 to work; the guides below document the project.
@@ -30,7 +30,7 @@ to work; the guides below document the project.
   - [Code style](./docs/code-style.md): formatting, naming, and the [glossary](./docs/code-style.md#glossary).
 - Use the glossary words in code, tests, and documents. `pnpm run check:terms` enforces them.
 - Entry-point rule: public code and documentation import from `@oxform/core`, `@oxform/core/behaviors`,
-  `@oxform/core/presets`, `@oxform/react`, or `@oxform/solid`. Only an adapter imports
+  `@oxform/core/presets`, `@oxform/preact`, `@oxform/react`, or `@oxform/solid`. Only an adapter imports
   `@oxform/core/adapter`.
 - Example rule: each public example is one row of the example catalogue, with an `E` id. It lives in
   `examples/kit/src` (framework-neutral) or in an example app, and its specs run in that workspace. A

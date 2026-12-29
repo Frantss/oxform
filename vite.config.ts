@@ -60,12 +60,12 @@ export const base = defineConfig({
         ['#main/*', '#behaviors/*', '#internal/*', './**', '../**'],
       ),
       restrictImports(['packages/core/tests/**'], ['#main/*', '#behaviors/*', '#presets/*', '#internal/*']),
-      restrictImports(['packages/{react,solid}/src/**'], ['@oxform/core/presets', '@oxform/core/behaviors'], {
+      restrictImports(['packages/{preact,react,solid}/src/**'], ['@oxform/core/presets', '@oxform/core/behaviors'], {
         allowTypeImports: true,
       }),
       // A spec of an adapter may build its form with the built-in behaviors. It is not shipped.
       {
-        files: ['packages/{react,solid}/src/**/*.spec.{ts,tsx}'],
+        files: ['packages/{preact,react,solid}/src/**/*.spec.{ts,tsx}'],
         rules: { 'no-restricted-imports': 'off' },
       },
       restrictImports(
@@ -75,6 +75,9 @@ export const base = defineConfig({
           'react/*',
           'react-dom',
           'react-dom/*',
+          'preact',
+          'preact/*',
+          '@oxform/preact',
           'solid-js',
           'solid-js/*',
           '@solidjs/*',

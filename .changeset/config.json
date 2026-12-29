@@ -4,7 +4,7 @@
   "commit": false,
   "access": "public",
   "baseBranch": "main",
-  "fixed": [["@oxform/core", "@oxform/react", "@oxform/solid"]],
+  "fixed": [["@oxform/core", "@oxform/preact", "@oxform/react", "@oxform/solid"]],
   "privatePackages": {
     "version": false,
     "tag": false

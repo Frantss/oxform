@@ -1,6 +1,6 @@
 # Oxform
 
-Define a form in TypeScript and render it in React 19 or Solid 2.
+Define a form in TypeScript and render it in Preact 11, React 19 or Solid 2.
 
 Oxform infers field types from a [Standard Schema](https://standardschema.dev/) validator. Start with the `standard` preset or compose just the behaviors your form needs.
 
@@ -44,17 +44,18 @@ Run `bun sign-in.ts`. You should see `Check the form` followed by `Signing in as
 
 ## Packages
 
-| Package                                       | Entry points                              | Purpose                                |
-| --------------------------------------------- | ----------------------------------------- | -------------------------------------- |
-| [`@oxform/core`](./packages/core/readme.md)   | `.`, `/behaviors`, `/presets`, `/adapter` | The main APIs, the built-in extensions |
-| [`@oxform/react`](./packages/react/readme.md) | `.`                                       | The React adapter. Peer: React 19      |
-| [`@oxform/solid`](./packages/solid/readme.md) | `.` (Solid 2)                             | The Solid adapter                      |
+| Package                                         | Entry points                              | Purpose                                |
+| ----------------------------------------------- | ----------------------------------------- | -------------------------------------- |
+| [`@oxform/core`](./packages/core/readme.md)     | `.`, `/behaviors`, `/presets`, `/adapter` | The main APIs, the built-in extensions |
+| [`@oxform/preact`](./packages/preact/readme.md) | `.`                                       | The Preact adapter. Peer: Preact 11    |
+| [`@oxform/react`](./packages/react/readme.md)   | `.`                                       | The React adapter. Peer: React 19      |
+| [`@oxform/solid`](./packages/solid/readme.md)   | `.` (Solid 2)                             | The Solid adapter                      |
 
 Install the adapter alongside `@oxform/core`. All packages use ES modules. The scoped packages replace the deprecated `oxform-core` and `oxform-react`.
 
 ## Documentation and playground
 
-To render the same form, pass `signIn` to `createParts` from your adapter. Use `Root` for the form, `Field` for each input, `FieldError` for its message and `Submit` for the button. The [React](packages/react/readme.md) and [Solid](packages/solid/readme.md) guides show the markup.
+To render the same form, pass `signIn` to `createParts` from your adapter. Use `Root` for the form, `Field` for each input, `FieldError` for its message and `Submit` for the button. The [Preact](packages/preact/readme.md), [React](packages/react/readme.md) and [Solid](packages/solid/readme.md) guides show the markup.
 
 The [sign-in example](examples/kit/src/sign-in.ts) builds the chain one behavior at a time. It leaves out arrays and reset because the page needs neither. Try the [framework examples](examples) in the [documentation playground](https://oxform.frantss.uy/playground).
 

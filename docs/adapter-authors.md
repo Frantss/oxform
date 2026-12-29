@@ -45,7 +45,7 @@ slots of any form. An adapter lists `@oxform/core` as a peer dependency and does
 
 - Import from `@oxform/core` and its entry points only. Never import core source, `Symbol.for` keys or any
   other private name.
-- The two adapters (`@oxform/react` and `@oxform/solid`) export the same names.
+- The adapters (`@oxform/preact`, `@oxform/react` and `@oxform/solid`) export the same names.
   `pnpm run check:parity` fails otherwise. The parity scenarios of `packages/adapter-parity` must pass for
   each adapter, in the browser and on a server. See [Testing](./testing.md).
 - The lint rules in the root `vite.config.ts` stop an adapter from importing `@oxform/core/presets` or

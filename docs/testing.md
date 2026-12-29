@@ -88,10 +88,10 @@ uses them. Type tests (`*.test-d.ts`) run no code, so they have no `setup`.
 | `packages/core/src/**/*.spec.ts`                             | One module each, beside it (`paths.ts` and `paths.spec.ts`)       | `unit` project, Node, no `window` |
 | `packages/core/tests/*.spec.ts`                              | Flows across modules, imported only through the `#core*` barrels  | `integration` project, Node       |
 | `packages/core/tests/types/*.test-d.ts`                      | The public types, through the package names                       | `tsc`, no runtime                 |
-| `packages/{react,solid}/src/`                                | Adapter specs, beside their module                                | Browser, Chromium                 |
-| `packages/{react,solid}/tests/parity.spec.*`                 | The parity scenarios of `packages/adapter-parity`, in the browser | Browser, Chromium                 |
-| `packages/{react,solid}/tests/server/`                       | The server parity scenarios                                       | `test:ssr`, Node                  |
-| `packages/{react,solid}/tests/types/*.test-d.tsx`            | The public types of each adapter, through the package names       | `tsc`, no runtime                 |
+| `packages/{preact,react,solid}/src/`                         | Adapter specs, beside their module                                | Browser, Chromium                 |
+| `packages/{preact,react,solid}/tests/parity.spec.*`          | The parity scenarios of `packages/adapter-parity`, in the browser | Browser, Chromium                 |
+| `packages/{preact,react,solid}/tests/server/`                | The server parity scenarios                                       | `test:ssr`, Node                  |
+| `packages/{preact,react,solid}/tests/types/*.test-d.tsx`     | The public types of each adapter, through the package names       | `tsc`, no runtime                 |
 | `examples/{react,solid}/tests/`                              | The example apps, one spec per example                            | Browser, Chromium                 |
 | `examples/kit/src/*.spec.ts`, `packages/adapter-parity/src/` | Shared example code and adapter fixtures, beside their module     | Node                              |
 
@@ -106,7 +106,7 @@ with Playwright in headless Chromium at 1280 × 720. `solid` also runs a mobile 
 Core runs in Node only.
 
 Browser specs render with `vitest-browser-react` (React examples), `createRoot` from `react-dom/client` (the
-React adapter), or `render` from `@solidjs/web` (Solid). Use locators from `vite-plus/test/browser`, await renders and interactions, and use
+React adapter), `render` from `preact` (the Preact adapter), or `render` from `@solidjs/web` (Solid). Use locators from `vite-plus/test/browser`, await renders and interactions, and use
 `expect.element` for a DOM assertion that may need to retry.
 
 ## Cases and Assertions

@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 
-const members = ['core', 'react', 'solid'];
+const members = ['core', 'preact', 'react', 'solid'];
 const manifest = folder => JSON.parse(readFileSync(`packages/${folder}/package.json`, 'utf8'));
 const core = manifest('core');
 const root = mkdtempSync(join(tmpdir(), 'oxform-jsr-'));
@@ -25,6 +25,9 @@ function stage(folder) {
     assert.equal(pkg.peerDependencies[core.name], 'workspace:^');
     for (const suffix of ['', '/adapter', '/behaviors'])
       deps[core.name + suffix] = `jsr:${core.name}@^${version}${suffix}`;
+  }
+  if (folder === 'preact') {
+    for (const suffix of ['', '/hooks']) deps[`preact${suffix}`] = `npm:preact@${pkg.peerDependencies.preact}${suffix}`;
   }
   if (folder === 'react') deps.react = `npm:react@${pkg.peerDependencies.react}`;
   if (folder === 'solid') {

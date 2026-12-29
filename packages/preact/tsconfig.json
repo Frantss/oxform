@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "export/**/*.ts", "tests/**/*.ts", "tests/**/*.tsx"],
+  "exclude": ["dist", "vite.config.ts", "vite.ssr.config.ts", "tests/types"]
+}

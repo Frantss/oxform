@@ -1,0 +1,63 @@
+{
+  "name": "@oxform/preact",
+  "version": "0.7.0",
+  "description": "Preact bindings for Oxform.",
+  "homepage": "https://source.tanstack.com/@frantss/oxform/tree/main/packages/preact",
+  "bugs": {
+    "url": "https://source.tanstack.com/@frantss/oxform/issues"
+  },
+  "license": "MIT",
+  "author": "Frantss <frantss.bongiovanni@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://source.tanstack.com/@frantss/oxform.git",
+    "directory": "packages/preact"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "imports": {
+    "#*": "./src/*.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "test": "vp test && vp test --config vite.ssr.config.ts",
+    "check:types": "tsrs --noEmit && tsrs --noEmit -p tests/types",
+    "check:package": "publint --strict && attw --pack --no-emoji --profile esm-only && pnpm run check:types:dist && pnpm run check:type-coverage",
+    "test:ssr": "vp test --config vite.ssr.config.ts",
+    "check:types:dist": "tsrs --noEmit -p tests/types/tsconfig.dist.json",
+    "check:type-coverage": "node scripts/check-type-coverage.ts",
+    "test:dev": "vp test --watch"
+  },
+  "dependencies": {
+    "@tanstack/preact-store": "^0.13.6"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "catalog:",
+    "@oxform/adapter-parity": "workspace:*",
+    "@oxform/core": "workspace:*",
+    "@standard-schema/spec": "^1.1.0",
+    "@types/node": "26.6.5",
+    "preact": "catalog:",
+    "preact-render-to-string": "catalog:",
+    "publint": "catalog:",
+    "tsrs": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@oxform/core": "workspace:^",
+    "preact": "^11.0.0"
+  }
+}

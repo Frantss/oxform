@@ -3,7 +3,7 @@ set -eu
 root=$PWD
 dir=$(mktemp -d "${TMPDIR:-/tmp}/oxform-packed.XXXXXXXX")
 trap 'rm -rf "$dir"' EXIT
-for package in core react solid; do
+for package in core preact react solid; do
   (cd "packages/$package" && pnpm pack --pack-destination "$dir" >/dev/null)
 done
 
@@ -24,7 +24,7 @@ check() {
   node consumer.mjs
 }
 
-consumer main "$dir"/*.tgz "$(peer react react)" "$(peer react @types/react)" "$(peer solid solid-js)" "$(peer solid @solidjs/web)"
+consumer main "$dir"/*.tgz "$(peer preact preact)" "$(peer react react)" "$(peer react @types/react)" "$(peer solid solid-js)" "$(peer solid @solidjs/web)"
 cp "$root"/scripts/jsr/*.ts .
 node main.ts
 node "$root/scripts/test-bundles.mjs"
@@ -32,18 +32,27 @@ cat > consumer.mts <<'TS'
 import { defineForm } from '@oxform/core';
 import { arrays } from '@oxform/core/behaviors';
 import { standard } from '@oxform/core/presets';
+import { createParts as preact } from '@oxform/preact';
 import { createParts as react } from '@oxform/react';
 import { createParts as solid } from '@oxform/solid';
 
-if (!defineForm || !arrays || !standard || !react || !solid) throw new Error('Missing Oxform export');
+if (!defineForm || !arrays || !standard || !preact || !react || !solid) throw new Error('Missing Oxform export');
 TS
 check
+
+# A Preact application installs no React package. Its JSX and types resolve with the Preact import source.
+consumer preact "$dir"/oxform-core-*.tgz "$dir"/oxform-preact-*.tgz "$(peer preact preact)" "$(peer preact preact-render-to-string)"
+cp "$root/scripts/packed/preact.tsx" consumer.tsx
+"$root/node_modules/.bin/tsc" --strict --module NodeNext --target ES2022 --jsx react-jsx --jsxImportSource preact consumer.tsx
+node consumer.js
+if ls -d node_modules/react node_modules/@types/react 2>/dev/null; then exit 1; fi
+cd ../main
 
 node --input-type=module <<'JS'
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
-for (const name of ['core', 'react', 'solid']) {
+for (const name of ['core', 'preact', 'react', 'solid']) {
   const base = `node_modules/@oxform/${name}`;
   const pkg = JSON.parse(readFileSync(`${base}/package.json`, 'utf8'));
   if (name === 'solid') assert.ok(!('./v2' in pkg.exports));

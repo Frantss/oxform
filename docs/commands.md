@@ -93,5 +93,5 @@ browser console. Report blocked or skipped checks.
 - `pnpm run version:add` adds a changeset (interactive).
 - `pnpm run version:status` shows the pending versions without applying them.
 - `pnpm run version:bump` updates versions, changelogs and the lockfile. Review and commit the result before publishing.
-- `pnpm run publish` publishes to npm. `pnpm run prepublish` runs first: `verify`. `@oxform/core`, `@oxform/react` and `@oxform/solid` are versioned together
+- `pnpm run publish` publishes to npm. `pnpm run prepublish` runs first: `verify`. `@oxform/core` and the adapters are versioned together
   (`.changeset/config.json`).
