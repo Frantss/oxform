@@ -3,7 +3,7 @@ import { defineExtension, defineForm, type Extendable } from '@oxform/core';
 import { standard } from '@oxform/core/presets';
 import { hydrate, render, type ComponentChildren } from 'preact';
 import { renderToString } from 'preact-render-to-string';
-import { useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import { act } from 'preact/test-utils';
 import { describe, expect, it, vi } from 'vite-plus/test';
 import { userEvent } from 'vite-plus/test/browser';
@@ -128,6 +128,66 @@ describe('native behavior', () => {
     subject.mount(<Tags />);
 
     expect(selected(select)).toEqual(['a', 'c']);
+  });
+
+  it.each([
+    { name: 'multiple', multiple: true },
+    { name: 'single', multiple: false },
+  ])('selects an option of a $name select that a child adds with its own render', async ({ multiple }) => {
+    using subject = setup();
+    let add!: () => void;
+    /** Only this component renders when the option arrives, not the part around it. */
+    const LateOption = () => {
+      const [ready, setReady] = useState(false);
+      useLayoutEffect(() => void (add = () => setReady(true)), []);
+      return (
+        <>
+          <option value='a'>a</option>
+          {ready && <option value='z'>z</option>}
+        </>
+      );
+    };
+    const name = multiple ? 'tags' : 'name';
+    await act(() => void subject.instance.values.set(name, multiple ? ['a', 'z'] : 'z'));
+    subject.mount(
+      <Field name={name} aria-label='Late' render={<select multiple={multiple} />}>
+        <LateOption />
+      </Field>,
+    );
+    const select = subject.control<HTMLSelectElement>('Late');
+
+    await act(() => add());
+
+    await vi.waitFor(() => expect(selected(select)).toEqual(multiple ? ['a', 'z'] : ['z']));
+  });
+
+  it('gives separate roots the same ids, and distinct ids with an id option that hydrates', async () => {
+    const containers = [0, 1].map(() => document.body.appendChild(document.createElement('div')));
+    const idsOf = () => containers.map(container => container.querySelector('input')!.id);
+    const view = (id?: string) => (
+      <Root options={id ? { id } : {}}>
+        <Field name='name' />
+      </Root>
+    );
+    for (const container of containers) await act(() => render(view(), container));
+    const [first, second] = idsOf();
+
+    expect(first).toBe(second);
+
+    for (const container of containers) await act(() => render(null, container));
+    const names = ['billing', 'shipping'];
+    containers.forEach((container, index) => (container.innerHTML = renderToString(view(names[index]))));
+    const served = idsOf();
+    for (const [index, container] of containers.entries()) await act(() => hydrate(view(names[index]), container));
+
+    expect([served, idsOf()]).toEqual([
+      ['billing-name', 'shipping-name'],
+      ['billing-name', 'shipping-name'],
+    ]);
+    for (const container of containers) {
+      await act(() => render(null, container));
+      container.remove();
+    }
   });
 
   it('runs the cleanups of its instance and lets go of the element when Root leaves at once', () => {

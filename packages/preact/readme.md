@@ -41,6 +41,15 @@ export const SignIn = () => (
 
 The form `signInPage` is a chain of `@oxform/core` extensions. See `examples/kit/src/sign-in.ts`.
 
+## Several roots on one page
+
+Preact ids are unique inside one `render` or `hydrate` root, not across roots. When one page has several roots with
+the same form, as with islands, give each `Root` its own `id`. Use the same `id` on the server and in the browser.
+
+```tsx
+<Root options={{ id: 'billing-sign-in' }}>
+```
+
 ## Documentation
 
 - [Documentation site](https://oxform.frantss.uy)
