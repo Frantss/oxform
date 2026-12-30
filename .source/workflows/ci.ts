@@ -43,7 +43,7 @@ export default defineWorkflow('ci', {
   runsOn: 'ravion',
   image: 'mcr.microsoft.com/playwright:v1.64.1-noble',
   size: 'small',
-  egress: ['registry.npmjs.org', 'github.com', 'release-assets.githubusercontent.com'],
+  egress: ['registry.npmjs.org', 'nodejs.org', 'github.com', 'release-assets.githubusercontent.com'],
   steps: [
     setup.node(),
     setup.pnpm(),
